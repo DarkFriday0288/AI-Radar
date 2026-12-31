@@ -2,6 +2,30 @@
 
 **一台电脑上的个人信息工作台。** 点一次更新，Python 会采集订阅、合并重复资料、逐条评分，生成可离线阅读的网页和 Markdown 简报。遇到值得跟进的问题，可以追踪课题、找原文、核对论文页码，再把结论和出处一起留在知识库。
 
+## 运行新版资讯雷达
+
+Windows 上准备 Python 3.10 以上版本、Node.js 24.22.1 或更高版本和 Git。推荐使用 Node.js 26。第一次安装时在 PowerShell 中运行以下命令。
+
+```powershell
+git clone https://github.com/DarkFriday0288/AI-Radar.git
+cd AI-Radar/website
+npm ci --ignore-scripts --no-audit --no-fund
+npm run build
+npm start
+```
+
+打开 [中文精选](http://127.0.0.1:18750/) 后，点「手动更新」采集第一批资讯。下次进入 `website` 目录运行 `npm start` 即可。没有安装像素启动台也可以独立使用。程序只在本机提供服务，个人订阅、模型和密钥需自行配置。
+
+未采集新闻时也能查看[主题目录](http://127.0.0.1:18750/topics)。仓库内置 76 个主题和 350 条中文历史记录，分为公司、产品、模型、技术与协议，记录附公开来源。手动更新后，「相关动态」列出全部匹配报道，「精选归档」保留筛选结果。
+
+![资讯雷达的中文主题页，支持按公司、产品、模型、技术与协议筛选](docs/topics.png)
+
+### 已有启动台和本地数据
+
+安装了像素启动台 1.5.1 的电脑，选择「资讯雷达」后点击「启动」或「打开」，进入[中文精选](http://127.0.0.1:18750/)。在[全部 AI 动态](http://127.0.0.1:18750/all)中点标题可切换个人频道，点「中文」可切换到全部语言并补译现有资料。在「GitHub 榜单」里选周榜、总榜、日榜或月榜。只有按下「手动更新」才会发起一轮采集。
+
+网页版直接使用 [AIHOT 的开源前端](https://github.com/KKKKhazix/AIHOT)，沿用本项目的本地采集、去重、评分及数据文件。首次从源码安装需先按[网页构建与接口说明](website/README.md)完成构建。离线工作台仍提供深度研究、知识库及问答，下面的截图和操作说明对应这个独立窗口。
+
 [快速体验](#快速体验) · [用户手册](使用说明.md) · [系统架构](docs/architecture.md) · [采集与评分](docs/collection-and-ranking.md) · [深度研究与问答](docs/research-and-qa.md)
 
 ![用合成数据生成的资讯雷达首页，左侧为八个频道，中间为今日速览、行业趋势和带评分的资料卡片](docs/workbench.png)
@@ -123,7 +147,9 @@ python -m pip install --target .engine/fulltext -r requirements-pdf.txt
 
 ## 开发与验证
 
-在独立工作副本里先生成示例，再运行下列命令。前端测试使用 Node.js 内置测试运行器，无需安装 npm 依赖。
+新版网页在 `website` 目录安装依赖后运行 `npm test` 和 `npm run typecheck`。完整的浏览器检查见[网页测试说明](website/README.md#验证与排查)。
+
+离线工作台的测试从独立工作副本的根目录运行。下面两项前端测试使用 Node.js 内置测试运行器，无需安装 npm 依赖。
 
 ```powershell
 python -X utf8 -B radar.py --snapshot examples/demo-snapshot.json

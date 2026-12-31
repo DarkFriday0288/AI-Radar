@@ -1,0 +1,115 @@
+{
+  "mistral": [
+    ["2023-05","Mistral AI 在法国注册成立","来自 DeepMind 和 Meta 的研究人员在巴黎组建团队，投入开放语言模型研发。","TechCrunch","https://techcrunch.com/2024/02/26/mistral-ai-releases-new-model-to-rival-gpt-4-and-its-own-chat-assistant/"],
+    ["2023-09-27","Mistral 7B 开放下载","开发者可以把这个小型语言模型部署到自己的服务器上，按需调整模型。","Mistral AI","https://mistral.ai/news/announcing-mistral-7b/"],
+    ["2023-12-11","Mixtral 引入混合专家架构","模型处理每个词元时只调用八个专家网络中的两个，扩大模型容量的同时控制计算量。","Mistral AI","https://mistral.ai/news/mixtral-of-experts/"],
+    ["2024-02-26","Le Chat 开放网页对话","用户打开浏览器就能直接试用多款 Mistral 模型，无需自己部署。","Mistral AI","https://docs.mistral.ai/resources/release-notes/2024-02-26-le-chat-launch"],
+    ["2026-12-17","Mistral 5 Nano 和 Flash 开放预览","两款模型每次只用一部分参数参与计算，让开发者能在回答质量和运行成本之间做选择。","Mistral AI","https://mistral.ai/news/mistral-5/"]
+  ],
+  "cohere": [
+    ["2019","Cohere 在多伦多成立","团队专注于把语言模型用到企业的实际工作中。","Cohere","https://cohere.com/about"],
+    ["2024-03","Command R 面向企业知识检索","模型能先检索长篇文档再作答，也能按任务需要调用外部工具。","Cohere","https://docs.cohere.com/changelog/command-r-retrieval-augmented-generation-at-production-scale"],
+    ["2025-03-13","Cohere 发布 Command A","新模型加强了多语言问答、检索和工具调用，企业可以用它串联多个工作步骤。","Cohere","https://docs.cohere.com/changelog/command-a"],
+    ["2026-12-07","Cohere 开放两款 Transcribe 2 语音模型权重","标准版侧重多语言和长录音转写，更小的 Nano 版适合在手机和笔记本上运行。","Cohere","https://docs.cohere.com/changelog/transcribe-2"]
+  ],
+  "perplexity": [
+    ["2022-12","Perplexity 发布问答引擎 Ask","公司在 2022 年 8 月成立，四个月后推出能直接回答用户问题的搜索产品。","Perplexity","https://www.perplexity.ai/de/hub/blog/ankuendigung-unserer-serie-a-finanzierungsrunde-und-einfuehrung-der-mobilen-app"],
+    ["2024-05-30","Pages 把搜索结果整理成文章","用户可以调整章节和配图，再把整理好的研究结果分享给他人。","Perplexity","https://www.perplexity.ai/en-GB/hub/blog/perplexity-pages"],
+    ["2025-02-14","Perplexity 推出深度研究","系统会围绕一个问题反复检索和阅读不同资料，再汇总成研究报告。","Perplexity","https://www.perplexity.ai/en-GB/hub/blog/introducing-perplexity-deep-research"],
+    ["2025-05","Labs 把研究结果做成可用文件","用户描述任务后，系统能结合搜索和代码执行，生成表格、图表或小型应用。","Perplexity","https://www.perplexity.ai/en-GB/hub/blog/introducing-perplexity-labs"],
+    ["2026-12-27","Perplexity 支持多个模型协作编程","开发者可以在对话中切换模型，也能让几个模型分别检查同一份代码改动。","Perplexity","https://community.perplexity.ai/t/code-with-multiple-models-at-once-in-perplexity/7184"]
+  ],
+  "midjourney": [
+    ["2022-07","Midjourney 在 Discord 开放公测","用户在聊天频道里输入文字，就能让机器人生成图片。","VentureBeat","https://venturebeat.com/infrastructure/2023-data-ml-and-ai-landscape-chatgpt-generative-ai-and-more"],
+    ["2025-04-04","V7 开始测试草稿模式","创作者可以先快速生成草图来挑选构图，再细化选中的画面。","Midjourney","https://updates.midjourney.com/v7-alpha/"],
+    ["2025-06-18","Midjourney 发布首款视频模型 V1","创作者可以将静态图片作为起始画面，再用文字描述想要的运动。","Midjourney","https://updates.midjourney.com/introducing-our-v1-video-model/"],
+    ["2026-12-09","Midjourney 将默认图像模型切换为 V9","新版支持更长的提示词，改进了画面中的文字、纹理和人物细节。","Midjourney","https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version"]
+  ],
+  "elevenlabs": [
+    ["2023-01-23","ElevenLabs 开放语音平台测试","用户可以把文字转成接近真人朗读的音频，试做旁白和有声读物。","ElevenLabs","https://elevenlabs.io/blog/elevenlabs-raises-2m-pre-seed-and-announces-ai-speech-platform-promising-to-revolutionize-audio-storytelling"],
+    ["2023-08-22","Multilingual v2 支持 29 种语言","同一份语音素材可以用于多种语言的配音，便于制作不同地区的版本。","ElevenLabs","https://elevenlabs.io/blog/eleven-multilingual-v2"],
+    ["2025-06-03","Eleven v3 引入声音标签","写脚本时可以标明耳语、笑声等表演指令，让合成声音更贴合情境。","ElevenLabs","https://elevenlabs.io/blog/eleven-v3"],
+    ["2026-12-17","ElevenLabs 推出视频口型同步模型","Eleven Lipsync 能按译制后的配音调整视频里人物的口型，减少多语言版本的重拍工作。","ElevenLabs","https://elevenlabs.io/blog/eleven-lipsync"]
+  ],
+  "suno": [
+    ["2023-12-19","微软 Copilot 接入 Suno","用户可以在对话里描述歌曲内容，让 Suno 把想法变成音乐。","TechCrunch","https://techcrunch.com/2023/12/19/microsoft-copilot-gets-a-music-creation-feature-via-suno-integration/"],
+    ["2024-03-21","Suno 向所有用户开放 v3","用户用几个词描述主题和风格，就能生成一首两分钟左右的完整歌曲。","Suno","https://suno.com/blog/v3"],
+    ["2024-11-19","Suno 发布 v4 音乐模型","新版改善了声音清晰度和歌曲段落变化，也增加了辅助创作歌词的方式。","Suno","https://suno.com/blog/v4"],
+    ["2026-12-14","Suno 向付费用户开放 v6.1 和 v6.1-wild","前者更贴合编曲和对唱要求，后者让同一段提示词生成更多风格不同的版本。","Suno","https://suno.com/release-notes/v6-1-based-on-your-feedback"]
+  ],
+  "cognition": [
+    ["2024-03-12","Cognition 首次展示 Devin","团队演示了编程助手如何使用编辑器、终端和浏览器完成代码修改与测试。","Cognition","https://cognition.com/blog/introducing-devin"],
+    ["2024-12-10","Devin 正式开放使用","开发团队可以把修复问题、编写测试等工作交给 Devin，再审查它提交的改动。","Cognition","https://cognition.com/blog/devin-generally-available"],
+    ["2025-04-03","Devin 2.0 加入协作开发界面","开发者可以在同一界面查看任务计划、跟进代码变化并参与修改。","Cognition","https://cognition.com/blog/devin-2"],
+    ["2026-12-16","Cognition 宣布收购 Zellic 和 V12","两支安全研究团队将加入 Devin Security，帮助开发团队发现并修复软件问题。","Cognition","https://cognition.com/blog/zellic-joining-cognition"]
+  ],
+  "luma-ai": [
+    ["2024-06-12","Luma AI 发布 Dream Machine","创作者可以从文字描述或一张图片出发，生成一段有运动感的视频。","Luma AI","https://www.youtube.com/watch?v=Zb3tffmBPRE"],
+    ["2024-11-20","Dream Machine 改版并打通移动端与网页","用户可以跨设备管理创作项目，用关键帧和镜头控制调整视频。","Luma AI","https://lumalabs.ai/changelog/welcome-to-the-all-new-dream-machine"],
+    ["2025-01-15","Ray2 改进视频中的连续动作","新模型着重让画面跟随文字指令，改善人物和物体运动的连贯性。","Luma AI","https://lumalabs.ai/changelog/introducing-ray2"],
+    ["2025-09-18","Ray3 支持高动态范围视频","创作者可以输出适合后期调色的画面，保留更多高光和暗部细节。","Luma AI","https://lumalabs.ai/news/ray3"],
+    ["2026-12-21","Luma Build 上线创意工具商店","创作者可以在画布上直接使用 Motion Studio 等工具，也可以用文字描述自己需要的新功能。","Luma AI","https://lumalabs.ai/news/introducing-luma-build"]
+  ],
+  "pixverse": [
+    ["2023","PixVerse 成立","团队开始研发视频生成模型，让普通用户也能用文字或图片制作短片。","PixVerse","https://pixverse.ai/en/ai-info-page"],
+    ["2025-06-21","新增镜头控制、对口型和视频延长","开发者可以调整镜头运动，让画面中的人物配合语音开口，并延长镜头。","PixVerse","https://docs.platform.pixverse.ai/changelog-2394996m0"],
+    ["2025-09-10","PixVerse 宣布完成 6000 万美元 B 轮融资","公司计划用这笔资金扩大视频生成工具的国际业务。","PixVerse","https://pixverse.ai/en/blog/pixverse-announces-series-b-international-expansion-ai-video"],
+    ["2026-03-30","PixVerse V6 支持多镜头音画生成","创作者可以更细致地安排镜头和角色表演，把有声音的多个片段串联起来。","PixVerse","https://pixverse.ai/en/blog/pixverse-launches-v6-advancing-ai-video-generation"],
+    ["2026-12-15","PixVerse V7 测试一分钟音画同步生成","创作者能按时间点指定台词、动作和切镜位置，一次生成最长 60 秒的有声视频。","PixVerse","https://pixverse.ai/en/blog/pixverse-unveils-v7"]
+  ],
+  "figure-ai": [
+    ["2024-08-06","宝马公布 Figure 02 产线测试结果","人形机器人在真实工厂里把金属板件放入指定夹具，协助装配汽车底盘。","宝马集团","https://newsroom.bmwgroup.com/global/successful-test-of-humanoid-robots-at-bmw-group-plant-spartanburg"],
+    ["2025-02-20","Figure 展示机器人控制模型 Helix","模型把摄像头画面和语言指令转成动作，同时控制机器人上身和手指。","Figure","https://www.figure.ai/news/helix"],
+    ["2025-10-09","Figure 03 配备新的触觉手指","更柔软的指尖能贴合不同形状的物品，帮助机器人在家中抓稳日用品。","Figure","https://www.figure.ai/news/introducing-figure-03"],
+    ["2026-12-22","Figure 公布真实环境训练设施 The Loop","400 台机器人在模拟家庭的水槽和洗碗机旁反复操作，共享每次尝试的经验。","Figure","https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale"]
+  ],
+  "physical-intelligence": [
+    ["2024-10-31","Physical Intelligence 展示机器人模型 π0","模型根据视觉信息和指令控制机械臂，团队展示了叠衣服、收拾桌面等任务。","Physical Intelligence","https://www.pi.website/blog/pi0"],
+    ["2025-02-04","π0 开放代码与模型权重","研究者可以在自己的机器人上微调模型，尝试让它适应新的动作和任务。","Physical Intelligence","https://www.pi.website/blog/openpi"],
+    ["2025-04-22","π0.5 在陌生住宅中测试家务任务","团队让机器人在训练时没见过的住宅里整理物品，检验换了环境后还能否完成工作。","Physical Intelligence","https://www.pi.website/blog/pi05"],
+    ["2026-12-16","π1 把机器人动作纳入预训练","模型同时学习动作、图像、视频和语言，把理解任务与实际操作联系起来。","Physical Intelligence","https://www.pi.website/blog/pi1"]
+  ],
+  "world-labs": [
+    ["2024-09-13","李飞飞联合创办的 World Labs 公开亮相","团队宣布研发大型世界模型，希望帮助设计师和工程师创建三维空间。","TechCrunch","https://techcrunch.com/2024/09/13/fei-fei-lis-world-labs-comes-out-of-stealth-with-230m-in-funding/"],
+    ["2024-12-02","World Labs 展示单图生成三维场景","用户可以在浏览器里移动视角，探索由一张图片生成的空间。","World Labs","https://worldlabs.ai/blog/generating-worlds"],
+    ["2025-09-16","Marble 开始小范围测试","团队邀请部分用户体验更大、细节更丰富的三维场景生成。","World Labs","https://worldlabs.ai/blog/bigger-better-worlds"],
+    ["2025-11-12","Marble 向公众开放","创作者可以用文字、图片等素材生成三维世界，继续调整其中的细节。","World Labs","https://worldlabs.ai/blog/marble-world-model"],
+    ["2026-12-21","World Labs 展示三维生成模型 Martel","模型可以根据一张图片构建三维场景，并输出带纹理的网格，供后续编辑使用。","World Labs","https://worldlabs.ai/blog/martel"]
+  ],
+  "thinking-machines": [
+    ["2025-02-18","米拉·穆拉蒂公布 Thinking Machines Lab","这家新公司希望让更多人理解 AI 系统，并能按自身需求定制模型。","TechCrunch","https://techcrunch.com/2025/02/18/thinking-machines-lab-is-ex-openai-cto-mira-muratis-new-startup/"],
+    ["2025-10-01","Tinker 开放模型微调接口","研究者可以自己选择训练算法和数据，把多台机器协同训练的工作交给平台。","Thinking Machines Lab","https://thinkingmachines.ai/news/announcing-tinker/"],
+    ["2025-12-12","Tinker 全面开放并加入图像输入","开发者可以把图片和文字放进同一批训练数据，定制图文识别模型。","Thinking Machines Lab","https://thinkingmachines.ai/news/tinker-general-availability/"],
+    ["2026-12-17","Inkling Interaction 开放实时交互体验","模型可以边听用户说话边跟踪画面变化，在需要时给出语音和视觉反馈。","Thinking Machines Lab","https://thinkingmachines.ai/news/inkling-interaction/"]
+  ],
+  "safe-superintelligence": [
+    ["2024-06-19","伊利亚·苏茨克维宣布创办 SSI","团队将开发安全的超级智能定为公司的研究目标。","TechCrunch","https://techcrunch.com/2024/06/19/ilya-sutskever-openais-former-chief-scientist-launches-new-ai-company/"],
+    ["2024-09-04","SSI 宣布获得 10 亿美元融资","团队计划用这笔资金购置算力并招募研究人员。","路透社","https://ca.investing.com/news/stock-market-news/exclusiveopenai-cofounder-sutskevers-new-safetyfocused-ai-startup-ssi-raises-1-billion-3587109"],
+    ["2025-07-03","苏茨克维宣布接任 SSI 首席执行官","联合创始人丹尼尔·格罗斯离任后，苏茨克维接手公司管理工作。","TechCrunch","https://techcrunch.com/2025/07/03/ilya-sutskever-will-lead-safe-superintelligence-following-his-ceos-exit/"],
+    ["2026-07-27","SSI 与英伟达宣布长期合作","英伟达投资 SSI 并提供 Vera Rubin 平台算力，帮助团队扩大模型研究规模。","英伟达","https://nvidianews.nvidia.com/news/ilya-sutskevers-safe-superintelligence-inc-and-nvidia-announce-long-term-strategic-partnership/"]
+  ],
+  "waymo": [
+    ["2009","谷歌启动自动驾驶汽车项目","Waymo 的前身团队开始挑战在真实道路上自主驾驶，尽量避免人工接管。","Waymo","https://waymo.com/blog/2020/04/in-the-drivers-seat-1000-mile-challenge/"],
+    ["2020-10-08","Waymo 在凤凰城地区开放无人驾驶叫车服务","Waymo 逐步向公众开放预约，乘客有机会乘坐驾驶座上没有安全员的车辆。","Waymo","https://waymo.com/blog/2020/10/waymo-is-opening-its-fully-driverless-service-in-phoenix/"],
+    ["2024-06-25","旧金山乘客无需排队申请 Waymo One","当地居民和游客都能通过应用直接叫车，服务取消了候补名单。","Waymo","https://waymo.com/blog/2024/06/waymo-one-is-now-open-to-everyone-in-san-francisco/"],
+    ["2026-12-22","Waymo 无人驾驶叫车服务覆盖美国 15 座城市","年度回顾显示，服务范围比年初增加了 10 座城市，已能接送 6 座主要机场的乘客。","Waymo","https://waymo.com/blog/2026/12/2026-year-in-review/"]
+  ],
+  "apple": [
+    ["2011-10-04","苹果随 iPhone 4S 发布 Siri","用户可以直接向手机说出请求，完成发送信息或设置提醒等操作。","苹果","https://www.apple.com/uk/newsroom/2011/10/04Apple-Launches-iPhone-4S-iOS-5-iCloud/"],
+    ["2017-09-12","iPhone X 引入神经网络引擎","A11 芯片加入专门处理机器学习的硬件，为人脸识别解锁提供算力。","苹果","https://www.apple.com/newsroom/2017/09/the-future-is-here-iphone-x/"],
+    ["2024-06-10","苹果公布 Apple Intelligence","苹果展示了如何将写作、图像生成和个人信息检索融入手机、平板和电脑。","苹果","https://www.apple.com/newsroom/2024/06/introducing-apple-intelligence-for-iphone-ipad-and-mac/"],
+    ["2026-12-14","苹果为 Siri AI 增加跨应用操作和繁体中文支持","用户可以让 Siri 协助整理旅行照片、处理邮件，或通过语音了解自己的睡眠记录。","苹果","https://www.apple.com/newsroom/2026/12/apple-expands-siri-ai-to-be-even-more-helpful-with-27-3-software-updates/"]
+  ],
+  "amazon": [
+    ["2006-08-24","亚马逊开放 EC2 云服务器测试","开发者可以按需要租用计算资源，无需先购买和维护实体服务器。","AWS","https://aws.amazon.com/cn/about-aws/whats-new/2006/08/24/announcing-amazon-elastic-compute-cloud-amazon-ec2---beta/"],
+    ["2017-11-29","AWS 推出 SageMaker","开发者能在同一项云服务中构建、训练和部署机器学习模型。","AWS","https://aws.amazon.com/blogs/aws/sagemaker/"],
+    ["2023-09-28","Amazon Bedrock 正式开放","开发者可以通过托管服务调用多家厂商的基础模型，省去自建推理环境的工作。","AWS","https://aws.amazon.com/blogs/aws/amazon-bedrock-is-now-generally-available-build-and-scale-generative-ai-applications-with-foundation-models/"],
+    ["2026-12-01","Amazon Bedrock 开放 Claude 托管智能体预览","开发团队可以把耗时较长的任务交给智能体，运行环境和数据处理由 AWS 管理。","AWS","https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/"]
+  ],
+  "amd": [
+    ["2020-11-16","AMD 发布 Instinct MI100 加速器","新加入的矩阵运算单元能加快 AI 模型训练中常用的计算。","AMD","https://ir.amd.com/news-events/press-releases/detail/981/amd-announces-worlds-fastest-hpc-accelerator-for-scientific-research"],
+    ["2023-12-06","AMD 发布 Instinct MI300 系列","MI300X 配备 192 GB 高带宽显存，方便数据中心运行大型语言模型。","AMD","https://www.amd.com/en/newsroom/press-releases/2023-12-6-amd-delivers-leadership-portfolio-of-data-center-a.html"],
+    ["2025-06-12","AMD 推出 Instinct MI350 系列","新一代加速器重点提升模型推理能力，让数据中心能处理更多生成请求。","AMD","https://ir.amd.com/news-events/press-releases/detail/1255/amd-unveils-vision-for-an-open-ai-ecosystem-detailing-new-silicon-software-and-systems-at-advancing-ai-2025"],
+    ["2026-12-01","Waymo 选用 AMD 车载处理器","双方签署多年合作协议，嵌入式处理器将为自动驾驶车辆的部分实时计算任务提供支持。","Waymo","https://waymo.com/blog/2026/12/waymoxamd/"]
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "agent": [
+    ["1966", "Shakey 机器人项目启动", "SRI 开始研究如何让机器人感知环境、规划步骤，再自行移动和推物体。", "SRI", "https://www.sri.com/hoi/shakey-the-robot/"],
+    ["2022-10-06", "ReAct 让推理与操作交替进行", "模型可以先查资料，根据结果调整下一步，再给出答案。", "ReAct 论文", "https://arxiv.org/abs/2210.03629"],
+    ["2023-08-16", "AutoGen 尝试多智能体分工", "不同角色通过对话安排任务、调用工具和检查结果。", "AutoGen 论文", "https://arxiv.org/abs/2308.08155"],
+    ["2025-01-23", "Operator 开始试用", "用户用自然语言提出需求，智能体在浏览器里点击和输入。", "OpenAI", "https://openai.com/index/introducing-operator/"],
+    ["2025-07-17", "ChatGPT 加入智能体模式", "网页操作和资料研究可以在同一项任务里完成，用户可中途接管。", "OpenAI", "https://openai.com/index/introducing-chatgpt-agent/"],
+    ["2026-03-05", "GPT-5.4 整合电脑操作能力", "开发者可以让模型看屏幕并操作软件，处理需要在多个应用间切换的任务。", "OpenAI", "https://openai.com/index/introducing-gpt-5-4/"]
+  ],
+  "coding": [
+    ["2016-11-07", "DeepCoder 尝试根据样例编程", "研究人员给出几组输入和预期输出，让模型帮助缩小程序的搜索范围。", "DeepCoder 论文", "https://arxiv.org/abs/1611.01989"],
+    ["2021-08-10", "Codex 开放测试", "开发者开始试用把自然语言描述转换为程序的接口。", "OpenAI", "https://openai.com/index/openai-codex/"],
+    ["2025-02-24", "Claude Code 把编程助手带进终端", "开发者可以让助手阅读代码库、修改文件并运行测试。", "Anthropic", "https://www.anthropic.com/news/claude-3-7-sonnet"],
+    ["2025-05-16", "Codex 可以并行处理代码任务", "不同任务各自使用独立的云端环境，开发者可以逐个检查修改。", "OpenAI", "https://openai.com/index/introducing-codex/"],
+    ["2026-12-23", "Codex 支持跟踪长时间运行的 MCP 任务", "用户可以在终端看到工具执行的实时进度，直至任务完成。", "OpenAI 更新日志", "https://developers.openai.com/codex/changelog/"]
+  ],
+  "reasoning": [
+    ["2022-01-28", "思维链提示研究公开", "研究者在例题中加入解题步骤，观察模型解决数学和常识问题的表现。", "思维链论文", "https://arxiv.org/abs/2201.11903"],
+    ["2022-03-21", "自洽性研究比较多条解题路径", "同一道题尝试多种解法，再看哪个答案出现得更多。", "自洽性论文", "https://arxiv.org/abs/2203.11171"],
+    ["2024-09-12", "OpenAI 发布 o1 预览版", "新模型在作答前投入更多计算，重点处理数学、科学和代码题。", "OpenAI", "https://openai.com/index/introducing-openai-o1-preview/"],
+    ["2025-01-22", "DeepSeek-R1 技术报告公开", "团队展示了如何用强化学习训练推理模型，并将能力迁移到更小的模型中。", "DeepSeek", "https://arxiv.org/abs/2501.12948"],
+    ["2026-03-05", "OpenAI 发布 GPT-5.4 Thinking 系统卡", "报告说明了模型如何用于推理和电脑操作，并记录能力评估与使用限制。", "OpenAI", "https://openai.com/index/gpt-5-4-thinking-system-card/"]
+  ],
+  "multimodal": [
+    ["2021-02-26", "CLIP 论文公开", "研究者利用图片和配文学习两者之间的联系，让模型能根据文字描述识别图像。", "CLIP 论文", "https://arxiv.org/abs/2103.00020"],
+    ["2023-04-17", "LLaVA 探索看图对话", "团队把视觉编码器接入语言模型，训练模型回答与图片有关的问题。", "LLaVA 论文", "https://arxiv.org/abs/2304.08485"],
+    ["2024-05-13", "GPT-4o 整合语音、图像和文字", "用户可以在对话中结合声音和画面提问。", "OpenAI", "https://openai.com/index/hello-gpt-4o/"],
+    ["2026-12-18", "GPT-Live-1.2 引入双向视频对话", "用户和模型可以同时说话并交流画面，讨论正在发生的变化。", "OpenAI", "https://openai.com/index/introducing-gpt-live-1-2/"]
+  ],
+  "image-gen": [
+    ["2014-06-10", "生成对抗网络论文发表在 arXiv", "一个网络生成样本，另一个辨别真假，两者在训练中共同改进。", "GAN 论文", "https://arxiv.org/abs/1406.2661"],
+    ["2020-06-19", "DDPM 展示逐步去噪生成图片", "模型学习从噪声中一点点恢复图像结构。", "DDPM 论文", "https://arxiv.org/abs/2006.11239"],
+    ["2025-03-25", "GPT-4o 加入原生图像生成", "用户可以在连续对话中描述画面、修改细节，并参考上传的图片。", "OpenAI", "https://openai.com/index/introducing-4o-image-generation/"],
+    ["2026-11-04", "Images 2.6 上线", "ChatGPT 和 Codex 加快了出图速度，用户可以多轮编辑图片并生成 GIF。", "OpenAI", "https://openai.com/index/introducing-images-2-6/"]
+  ],
+  "video": [
+    ["2022-09-29", "Make-A-Video 展示文字生成短片", "研究利用图文数据学习画面内容，再用无标注视频学习运动。", "Make-A-Video 论文", "https://arxiv.org/abs/2209.14792"],
+    ["2024-12-09", "Sora 向部分订阅用户开放", "用户可以用文字、图片或已有片段创作短视频。", "OpenAI", "https://openai.com/index/sora-is-here/"],
+    ["2026-12-18", "GPT-Live-1.2 引入双向视频对话", "用户和模型可以同时说话并交流画面，讨论正在发生的变化。", "OpenAI", "https://openai.com/index/introducing-gpt-live-1-2/"]
+  ],
+  "voice": [
+    ["2022-09-21", "Whisper 发布并开放权重", "开发者可以在本地进行多语言语音转写和语音翻译。", "OpenAI", "https://openai.com/index/whisper/"],
+    ["2024-05-13", "GPT-4o 展示实时语音交互", "模型可以直接接收声音，缩短口头提问和回答之间的等待。", "OpenAI", "https://openai.com/index/hello-gpt-4o/"],
+    ["2025-03-20", "新一代语音接口上线", "应用可以指定合成语音的说话风格，也能调用新的转写模型。", "OpenAI", "https://openai.com/index/introducing-our-next-generation-audio-models/"],
+    ["2026-12-18", "GPT-Live-1.2 引入双向视频对话", "用户和模型可以同时说话并交流画面，讨论正在发生的变化。", "OpenAI", "https://openai.com/index/introducing-gpt-live-1-2/"]
+  ],
+  "embodied": [
+    ["1966", "SRI 开始研制 Shakey 机器人", "研究团队让机器人根据感知到的环境规划路线和动作。", "SRI", "https://www.sri.com/hoi/shakey-the-robot/"],
+    ["2022-12-13", "RT-1 用真实操作示范训练机器人", "机器人根据摄像头画面和语言指令选择下一步动作。", "RT-1 论文", "https://arxiv.org/abs/2212.06817"],
+    ["2023-07-28", "RT-2 迁移网络图文知识", "团队研究如何让机器人把学到的概念用到物体选择与抓取中。", "RT-2 论文", "https://arxiv.org/abs/2307.15818"],
+    ["2024-10-31", "π₀ 研究跨机器人的连续动作控制", "同一套模型在不同机器人平台上学习折衣服等精细操作。", "Physical Intelligence", "https://arxiv.org/abs/2410.24164"],
+    ["2026-07-30", "Google 开放 Gemini Robotics ER 2", "机器人可以更好地理解视频中的步骤，规划任务并协调多台机器。", "Google", "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-robotics-er-2/"]
+  ],
+  "on-device": [
+    ["2017-12-15", "整数量化推理研究公开", "降低数字精度让神经网络更适合在资源有限的移动设备上运行。", "量化推理论文", "https://arxiv.org/abs/1712.05877"],
+    ["2023-12-06", "Google 介绍 Gemini Nano", "这个版本针对设备端任务设计，部分功能可以直接在手机上运行。", "Google", "https://blog.google/technology/ai/google-gemini-ai/"],
+    ["2024-06-10", "苹果公布 Apple Intelligence", "系统优先在设备上处理适合的请求，复杂请求可交给专用云服务。", "Apple", "https://www.apple.com/newsroom/2024/06/introducing-apple-intelligence-for-iphone-ipad-and-mac/"],
+    ["2026-06-03", "Google 推出适配笔记本电脑的 Gemma 4 12B", "开发者可以在本地处理文字、图像和工具调用，减少对远程服务的依赖。", "Google", "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemma-4-12b/"]
+  ],
+  "open-source": [
+    ["2022-09-21", "Whisper 公开语音识别模型", "团队发布模型和推理代码，方便开发者复现与集成。", "OpenAI", "https://openai.com/index/whisper/"],
+    ["2023-07-18", "Llama 2 发布", "研究者和企业可以在许可范围内下载并微调模型。", "Meta", "https://arxiv.org/abs/2307.09288"],
+    ["2025-08-05", "OpenAI 发布两款 gpt-oss 开放权重模型", "开发者可以自行部署和定制不同大小的推理模型。", "OpenAI", "https://openai.com/index/introducing-gpt-oss/"],
+    ["2026-06-03", "Google 推出适配笔记本电脑的 Gemma 4 12B", "开发者可以在本地处理文字、图像和工具调用，减少对远程服务的依赖。", "Google", "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemma-4-12b/"]
+  ],
+  "engineering": [
+    ["2022-05-27", "FlashAttention 减少显存读写", "研究者把注意力计算切成小块，降低在不同存储层之间搬运数据的开销。", "FlashAttention 论文", "https://arxiv.org/abs/2205.14135"],
+    ["2023-09-12", "vLLM 介绍分页管理推理缓存的方法", "按需分配缓存块使服务同时处理多条不同长度的请求时更节省显存。", "PagedAttention 论文", "https://arxiv.org/abs/2309.06180"],
+    ["2026-06-05", "Gemma 4 推出量化感知训练版本", "模型在训练时就适应低精度计算，帮助开发者减少部署时的内存占用。", "Google", "https://blog.google/innovation-and-ai/technology/developers-tools/quantization-aware-training-gemma-4/"]
+  ],
+  "data-training": [
+    ["2017-06-12", "Transformer 论文公开", "注意力机制让模型训练能并行处理序列中的多个位置。", "Transformer 论文", "https://arxiv.org/abs/1706.03762"],
+    ["2020-01-23", "研究者量化模型、数据和算力的关系", "团队比较扩大参数规模、训练数据和计算预算分别带来的收益。", "Scaling Laws 论文", "https://arxiv.org/abs/2001.08361"],
+    ["2021-06-17", "LoRA 提出低成本微调方式", "保留原有权重，只训练少量额外参数就能让模型适应新任务。", "LoRA 论文", "https://arxiv.org/abs/2106.09685"],
+    ["2022-03-29", "Chinchilla 研究重新分配训练预算", "在相同计算预算下，更小的模型配合更多训练数据也可能取得更好效果。", "DeepMind", "https://arxiv.org/abs/2203.15556"],
+    ["2026-04-15", "研究团队比较合成预训练数据的生成方法", "研究把提示语、生成模型和原始语料分开做对照实验，分析哪些因素会影响训练效果。", "预训练数据研究论文", "https://arxiv.org/abs/2604.13977"]
+  ],
+  "safety": [
+    ["2022-03-04", "InstructGPT 研究人类反馈训练", "标注者给出示范并比较回答，帮助模型更好地理解用户意图。", "OpenAI", "https://arxiv.org/abs/2203.02155"],
+    ["2022-12-15", "Anthropic 发表宪法式 AI 研究", "研究者让模型参照一组写明的原则检查、修改自己的回答。", "Anthropic", "https://arxiv.org/abs/2212.08073"],
+    ["2026-12-22", "OpenAI 更新模型训练的安全评估方法", "团队说明如何收集实验依据，决定是否启动、继续或暂停模型训练。", "OpenAI", "https://openai.com/index/openai-safety-cases-update/"]
+  ],
+  "mcp": [
+    ["2024-11-25", "Anthropic 发布模型上下文协议", "不同的 AI 应用可以通过同一套协议接入工具和数据源。", "Anthropic", "https://www.anthropic.com/news/model-context-protocol"],
+    ["2025-03-26", "协议增加流式 HTTP 传输", "新的传输方式让远程服务可以使用同一个接口收发消息。", "MCP 规范", "https://modelcontextprotocol.io/specification/2025-03-26/changelog"],
+    ["2025-06-18", "MCP 允许服务向用户补问", "当任务缺少必要信息时，服务可以通过客户端请求用户补充。", "MCP 规范", "https://modelcontextprotocol.io/specification/2025-06-18/changelog"],
+    ["2026-07-28", "MCP 更新协议核心与扩展方式", "新版允许分多轮请求补齐信息，并让客户端缓存工具清单，减少重复查询。", "MCP 官方博客", "https://blog.modelcontextprotocol.io/posts/2026-07-28/"]
+  ],
+  "rag": [
+    ["2020-05-22", "检索增强生成论文公开", "模型先从外部文档中找相关段落，再参考这些材料生成回答。", "RAG 论文", "https://arxiv.org/abs/2005.11401"],
+    ["2023-10-17", "Self-RAG 加入按需检索和自检", "模型学习判断什么时候需要查资料，以及证据能否支持回答。", "Self-RAG 论文", "https://arxiv.org/abs/2310.11511"],
+    ["2026-03-06", "LIT-RAGBench 单独评估回答生成环节", "研究人员检查模型能否从较长的检索结果中找出证据，并把它们组织成有依据的回答。", "LIT-RAGBench 论文", "https://arxiv.org/abs/2603.06198"]
+  ],
+  "search": [
+    ["2021-12-17", "WebGPT 尝试边浏览边回答", "模型通过浏览器寻找网页并记录引用，方便人们检查回答依据。", "OpenAI", "https://arxiv.org/abs/2112.09332"],
+    ["2024-10-31", "ChatGPT 搜索上线", "用户可以在对话中查询网络信息并打开对应的来源链接。", "OpenAI", "https://openai.com/index/introducing-chatgpt-search/"],
+    ["2025-02-02", "OpenAI 发布深度研究功能", "系统能进行多轮搜索、阅读多份资料并整理出带出处的报告。", "OpenAI", "https://openai.com/index/introducing-deep-research/"],
+    ["2026-02-10", "深度研究可以限定可信网站", "用户可以指定检索来源，并通过应用连接自己的资料库。", "OpenAI", "https://openai.com/index/introducing-deep-research/"]
+  ],
+  "codex": [
+    ["2021-08-10", "初代 Codex 开放接口内测", "开发者可尝试通过自然语言说明生成代码。", "OpenAI", "https://openai.com/index/openai-codex/"],
+    ["2025-05-16", "Codex 云端编程智能体发布", "每个任务独立读取项目、修改代码并执行测试。", "OpenAI", "https://openai.com/index/introducing-codex/"],
+    ["2026-02-02", "Codex 桌面应用发布", "开发者可以在同一窗口管理多项并行任务和代码审查。", "OpenAI", "https://openai.com/index/introducing-the-codex-app/"],
+    ["2026-03-04", "Codex 桌面应用登陆 Windows", "Windows 用户也能直接在桌面应用中管理项目和智能体任务。", "OpenAI", "https://openai.com/index/introducing-the-codex-app/"],
+    ["2026-12-23", "Codex 支持跟踪长时间运行的 MCP 任务", "用户可以在终端看到工具执行的实时进度，直至任务完成。", "OpenAI 更新日志", "https://developers.openai.com/codex/changelog/"]
+  ],
+  "claude-code": [
+    ["2025-02-24", "Claude Code 启动研究预览", "首批开发者可在终端里让 Claude 理解整个项目并协助改代码。", "Anthropic", "https://www.anthropic.com/news/claude-3-7-sonnet"],
+    ["2025-05-22", "Claude Code 正式开放", "工具走出研究预览，增加了与开发环境和 GitHub 工作流程的集成。", "Anthropic", "https://www.anthropic.com/news/claude-4"],
+    ["2025-10-20", "Claude Code 网页版开放预览", "用户可以从浏览器提交任务，在云端并行执行并查看结果。", "Anthropic", "https://www.anthropic.com/news/claude-code-on-the-web"],
+    ["2026-12-22", "Claude 项目之间可以互发消息", "测试用户可以授权一个项目向另一个项目提问，减少跨项目复制资料的工作。", "Claude 更新日志", "https://claude.com/changelog/projects-can-message-each-other"]
+  ],
+  "glm-5-4": [
+    ["2026-11-23", "智谱发布 GLM-5.4", "新模型引入循环复用网络层的设计，并把视觉理解与编程结合起来。", "智谱开放平台", "https://docs.bigmodel.cn/cn/update/new-releases"],
+    ["2026-12-23", "GLM-5.4 权重开放下载", "开发者可以获取模型权重，参照模型卡选择部署方式并核对许可条件。", "智谱 · Hugging Face", "https://huggingface.co/zai-org/GLM-5.4"]
+  ]
+}

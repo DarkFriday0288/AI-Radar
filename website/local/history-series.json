@@ -1,0 +1,46 @@
+{
+  "chatgpt": [
+    ["2022-11-30", "ChatGPT 开放研究预览", "用户可以用对话提出问题，接着追问、指出错误或要求换一种说法。", "OpenAI", "https://openai.com/index/chatgpt/"],
+    ["2024-10-31", "对话里可以搜索网页", "ChatGPT 开始在回答中附上网络来源，用户可以直接查看原文。", "OpenAI", "https://openai.com/index/introducing-chatgpt-search/"],
+    ["2025-02-02", "深度研究功能推出", "用户可以交给 ChatGPT 一个研究问题，让它查找、比较多份材料并整理报告。", "OpenAI", "https://openai.com/index/introducing-deep-research/"],
+    ["2025-07-17", "ChatGPT 推出智能体模式", "同一个对话可以连续完成资料查找、网页操作和文件整理。", "OpenAI", "https://openai.com/index/introducing-chatgpt-agent/"],
+    ["2026-11-04", "Images 2.6 上线", "ChatGPT 和 Codex 加快了出图速度，用户可以多轮编辑图片并生成 GIF。", "OpenAI", "https://openai.com/index/introducing-images-2-6/"]
+  ],
+  "copilot": [
+    ["2023-03-16", "微软介绍 Microsoft 365 Copilot", "团队展示了在 Word、Excel 等应用内用自然语言起草文档和分析数据。", "Microsoft", "https://blogs.microsoft.com/blog/2023/03/16/introducing-microsoft-365-copilot-your-copilot-for-work/"],
+    ["2023-09-21", "微软推出统一的 Copilot 助手", "Windows、浏览器和办公工具开始使用同一个助手品牌。", "Microsoft", "https://blogs.microsoft.com/blog/2023/09/21/announcing-microsoft-copilot-your-everyday-ai-companion/"],
+    ["2024-10-01", "Copilot 增加语音交互", "用户可以直接和助手说话，听取回答与每日资讯。", "Microsoft", "https://blogs.microsoft.com/blog/2024/10/01/an-ai-companion-for-everyone/"],
+    ["2026-09-25", "微软介绍新版 Copilot", "用户可以描述想要的应用、仪表盘和工作流程，让助手生成可用的工具。", "Microsoft", "https://blogs.microsoft.com/blog/2026/09/25/introducing-the-new-copilot-with-home-code-and-autopilot/"]
+  ],
+  "gpt": [
+    ["2020-05-28", "GPT-3 论文公开", "研究者考察给出少量示例后，模型能否在不重新训练的情况下完成任务。", "OpenAI", "https://arxiv.org/abs/2005.14165"],
+    ["2023-03-14", "GPT-4 发布", "新模型可以接收图片和文本，并用文字回答问题。", "OpenAI", "https://openai.com/index/gpt-4-research/"],
+    ["2024-05-13", "GPT-4o 发布", "语音、文字和图像可以由同一个模型处理。", "OpenAI", "https://openai.com/index/hello-gpt-4o/"],
+    ["2025-08-07", "GPT-5 发布", "系统会根据问题难度选择快速回答或投入更多时间推理。", "OpenAI", "https://openai.com/index/introducing-gpt-5/"],
+    ["2026-12-18", "GPT-Live-1.2 引入双向视频对话", "用户和模型可以同时说话并交流画面，讨论正在发生的变化。", "OpenAI", "https://openai.com/index/introducing-gpt-live-1-2/"]
+  ],
+  "claude": [
+    ["2023-03-14", "Anthropic 介绍 Claude", "团队展示了对话助手如何总结、写作和回答问题。", "Anthropic", "https://www.anthropic.com/news/introducing-claude"],
+    ["2024-03-04", "Claude 3 系列亮相", "Haiku、Sonnet 和 Opus 三个版本提供不同的速度与能力选择。", "Anthropic", "https://www.anthropic.com/news/claude-3-family"],
+    ["2025-05-22", "Claude 4 系列发布", "新一代 Opus 和 Sonnet 着重改进长时间编程任务与工具使用。", "Anthropic", "https://www.anthropic.com/news/claude-4"],
+    ["2026-12-22", "Claude 项目之间可以互发消息", "测试用户可以授权一个项目向另一个项目提问，减少跨项目复制资料的工作。", "Claude 更新日志", "https://claude.com/changelog/projects-can-message-each-other"]
+  ],
+  "gemini": [
+    ["2023-12-06", "Google 公布首代 Gemini", "首代模型分为 Ultra、Pro 和 Nano，适配云端与设备端的不同任务。", "Google", "https://blog.google/technology/ai/google-gemini-ai/"],
+    ["2024-12-11", "Gemini 2.0 Flash 开始试用", "团队把工具调用和多模态输出纳入新模型的设计。", "Google", "https://blog.google/technology/google-deepmind/google-gemini-ai-update-december-2024/"],
+    ["2025-03-25", "Gemini 2.5 Pro 实验版开放", "Google 在模型中加入推理能力，用于数学、科学和编程问题。", "Google", "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-model-thinking-updates-march-2025/"],
+    ["2026-12-18", "Google 介绍 Gemini Helium", "新模型针对高并发、低延迟的应用设计，面向需要大批量处理请求的开发者。", "Google", "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"]
+  ],
+  "llama": [
+    ["2023-02-27", "首代 LLaMA 技术报告公开", "研究人员展示了用公开数据训练不同规模基础语言模型的结果。", "Meta", "https://arxiv.org/abs/2302.13971"],
+    ["2023-07-18", "Llama 2 推出对话版本", "团队公开了预训练模型与针对对话调整的模型。", "Meta", "https://arxiv.org/abs/2307.09288"],
+    ["2024-07-31", "Llama 3 系列技术报告公开", "报告介绍了训练数据、模型规模、多语言支持和评测方法。", "Meta", "https://arxiv.org/abs/2407.21783"],
+    ["2025-04-05", "Meta 发布 Llama 4 Scout 和 Maverick", "新一代模型在训练中结合了文字和图像，可以处理同时包含两种信息的问题。", "Meta", "https://ai.meta.com/blog/llama-4-multimodal-intelligence/"]
+  ],
+  "grok": [
+    ["2023-11-03", "xAI 介绍初代 Grok", "团队发布对话助手，开始邀请用户参与早期测试。", "xAI", "https://x.ai/news/grok"],
+    ["2025-02-19", "Grok 3 测试版技术介绍发布", "团队介绍了推理模型怎样结合网络检索完成复杂查询。", "xAI", "https://x.ai/news/grok-3"],
+    ["2025-07-09", "Grok 4 发布", "模型在推理过程中可以自行调用工具搜索资料。", "xAI", "https://x.ai/news/grok-4"],
+    ["2026-12-17", "Grok Build 增加 Mac 虚拟机和安卓模拟器", "云端编程助手可以分头构建和测试 iOS 与安卓应用，再把各自的结果交给开发者检查。", "Grok", "https://grok.com/news/grok-build-adds-mac-vms"]
+  ]
+}

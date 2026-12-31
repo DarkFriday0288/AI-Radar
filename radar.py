@@ -144,13 +144,22 @@ def make_daily(items,now):
                 break
     return leads
 
-def build_payload(sources,archive,now,*,generate=False,market=None,progress=None):
+def build_payload(sources,archive,now,*,generate=False,market=None,progress=None,chinese=False):
     items=dedup(archive,sources)
     assign_sections(items,sources)
     if progress is not None:progress('score',0,len(items))
     ratings=scoring.rate(items,sources,now)
     if progress is not None:progress('score',len(items),len(items))
-    digest=summarizer.enrich(items,limit=None if generate else 0,progress=progress)
+    digest=summarizer.enrich(items,limit=None if generate and not chinese else 0,progress=progress)
+    if chinese and generate:
+        import chinese_reader
+        try:
+            result=chinese_reader.enrich(items,progress=progress)
+            digest.update(generated=result['generated'],covered=sum(bool(i.get('intro')) for i in items),
+                          error='部分文章未能翻译' if result['failed'] else '')
+            if modelcenter.load()['summary']=='off':digest['error']='已关闭生成，只使用现有中文内容'
+        except (OSError,ValueError,RuntimeError) as error:
+            digest['error']='本地中文编译未完成 · '+type(error).__name__
     # Input records with identical content share the same published score.
     ratings['raw']=sum(len(r['refs']) for r in items)
     if ratings['raw']!=len(archive):raise ValueError('评分未覆盖所有来源记录')
@@ -362,7 +371,8 @@ def refresh(args,progress=None):
         if progress is not None:progress('market',0,1)
         market=markets.collect(market,now)
         if progress is not None:progress('market',1,1)
-    payload=build_payload(sources,archive,now,market=market,generate=not args.snapshot or args.summarize,progress=progress)
+    payload=build_payload(sources,archive,now,market=market,generate=not args.snapshot or args.summarize,progress=progress,
+                          chinese=getattr(args,'chinese',False))
     if not args.snapshot:
         try:payload['community']=community.collect(sources,payload.get('community',{}),now)
         except (OSError,LookupError,ValueError,TypeError,RuntimeError):pass
@@ -401,7 +411,9 @@ def run_once(args):
         if not acquired:
             print('已有一轮采集在运行，跳过重复请求。')
             return
-        refresh(args)
+        def notify(stage, at, total):
+            print('RADAR', stage, at, total, flush=True)
+        refresh(args, progress=notify if getattr(args, 'progress', False) else None)
 
 def main(argv=None):
     parser=argparse.ArgumentParser(description='信息雷达 · 手动采集一次，处理完毕后退出',allow_abbrev=False)
@@ -410,6 +422,8 @@ def main(argv=None):
     parser.add_argument('--snapshot',type=Path,help='从保存的采集结果生成')
     parser.add_argument('--fragment',type=Path,help='生成精简会话预览，在结果的 visualization 字段返回校验过的实际读取路径')
     parser.add_argument('--open',action='store_true',help='用默认浏览器打开一次')
+    parser.add_argument('--progress',action='store_true',help='输出本地工作台进度')
+    parser.add_argument('--chinese',action='store_true',help='优先为网页生成中文标题和摘要')
     args=parser.parse_args(argv)
     run_once(args)
     if args.open and DASH.exists():webbrowser.open(DASH.as_uri())

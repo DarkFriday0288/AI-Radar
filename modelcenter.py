@@ -50,7 +50,9 @@ def available():
     manual=os.environ.get('RADAR_GGUF','')
     if manual:add(Path(manual),'环境变量指定的 GGUF',True)
     for path in sorted((ROOT/'.engine/gguf').glob('*.gguf'))[:100]:
-        if not path.is_symlink():add(path,path.name)
+        if not path.is_symlink():
+            packaged=path.name=='qwen3.5-2b.gguf'
+            add(path,'qwen3.5:2b' if packaged else path.name,packaged and not manual)
     home=Path(os.environ.get('OLLAMA_MODELS',str(Path.home()/'.ollama/models')))
     base=home/'manifests/registry.ollama.ai/library'
     for manifest in sorted(base.glob('*/*'))[:300]:

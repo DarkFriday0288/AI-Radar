@@ -23,6 +23,14 @@
 !/stocks.json
 !/requirements-pdf.txt
 !/docs/
+!/website/
+node_modules/
+/website/apps/web/build/
+/website/apps/web/build-check/
+/website/apps/web/.react-router/
+/website/apps/web/tests/
+/website/test-results/
+/website/playwright-report/
 !/examples/
 /examples/*
 !/examples/demo-snapshot.json

@@ -21,6 +21,8 @@ if errorlevel 1 (
 if /i "%~1"=="subscriptions" goto subscriptions
 if /i "%~1"=="deepseek" goto deepseek
 if /i "%~1"=="check" goto check
+if /i "%~1"=="collect" goto collect
+if /i "%~1"=="translate" goto translate
 if /i "%~1"=="install" goto install
 if /i "%~1"=="rescore" goto rescore
 if /i "%~1"=="connect" goto connect
@@ -31,6 +33,12 @@ if not "%~1"=="" (
 )
 "%RADAR_PY%" -X utf8 -B radar.py --open
 if errorlevel 1 pause
+exit /b %errorlevel%
+:translate
+"%RADAR_PY%" -X utf8 -B chinese_reader.py --progress
+exit /b %errorlevel%
+:collect
+"%RADAR_PY%" -X utf8 -B radar.py --progress --chinese
 exit /b %errorlevel%
 :subscriptions
 "%RADAR_PY%" -X utf8 -B subscriptions.py

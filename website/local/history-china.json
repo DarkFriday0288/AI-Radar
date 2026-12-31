@@ -1,0 +1,104 @@
+{
+  "bytedance": [
+    ["2012-03","字节跳动在北京成立","张一鸣和梁汝波共同创办公司，后来推出了今日头条、抖音和豆包等产品。","字节跳动","https://www.bytedance.com/about?locale=zh"],
+    ["2024-05-15","豆包大模型家族正式发布","火山引擎同时推出火山方舟 2.0，企业可以在同一平台接入模型、知识库和搜索工具。","火山引擎","https://developer.volcengine.com/articles/7369628105754804261"],
+    ["2025-09-09","Seedream 4.0 打通生成与修图","用户在豆包或即梦里用文字生成图片后，可以继续提出要求，让同一个模型修改画面。","字节跳动 Seed","https://seed.bytedance.com/zh/blog/seedream-4-0-officially-released-beyond-drawing-into-imagination"],
+    ["2026-12-29","字节跳动发布 SeedWorld 世界模型","创作者可以指定场景布局、物体运动和镜头位置，还能设置触发事件的条件。","字节跳动 Seed","https://seed.bytedance.com/zh/blog/seedworld-%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B%E5%8F%91%E5%B8%83"]
+  ],
+  "tencent": [
+    ["1998-11","腾讯在深圳成立","腾讯从互联网服务起步，旗下的社交平台与企业工具后来成为混元的应用场景。","腾讯","https://broker.tencent.com/zh-cn/about.html"],
+    ["2023-09-07","腾讯混元首次公开亮相","腾讯展示了混元在会议和文档里的用法，例如根据对话自动整理会议纪要。","腾讯","https://www.tencent.com/zh-cn/%E8%85%BE%E8%AE%AF%E8%87%AA%E7%A0%94%E6%B7%B7%E5%85%83%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%AD%A3%E5%BC%8F%E4%BA%AE%E7%9B%B8/"],
+    ["2025-01-21","混元 3D 2.0 开放模型和代码","开发者可以先让模型从图片还原立体形状，再为物体绘制表面纹理。","腾讯混元","https://github.com/Tencent-Hunyuan/Hunyuan3D-2"],
+    ["2026-11-04","腾讯发布混元 Hy4 正式版","正式版加入图像理解能力，同时加强了长文阅读和多步骤研究任务的处理能力。","腾讯混元","https://hy.tencent.com/research/hy4"]
+  ],
+  "baidu": [
+    ["2019-04-19","百度团队公开 ERNIE 研究论文","训练时遮住完整的词组和实体，让模型根据上下文推断含义，学习词语之间的关系。","百度研究团队","https://arxiv.org/abs/1904.09223"],
+    ["2023-11-01","文心一言提供文心 4.0 订阅","个人用户可以通过文心一言付费使用新一代模型。","百度","https://ir.baidu.com/baidu-general-business"],
+    ["2025-03-16","文心 4.5 和推理模型 X1 发布","文心一言提前向公众免费开放，用户可在同一入口体验两种模型。","百度","https://www.prnewswire.com/news-releases/baidu-unveils-ernie-4-5-and-reasoning-model-ernie-x1--makes-ernie-bot-free-ahead-of-schedule-302402490.html"],
+    ["2025-06-30","文心 4.5 系列开源","开发者可以按设备和任务选择不同大小的模型，在本地运行或继续训练。","百度飞桨","https://github.com/PaddlePaddle/ERNIE/discussions/936"],
+    ["2026-11-11","文心 5.5 Flash 预览版发布","模型一次可以接收最多一百万个词元，方便在开发任务中结合大量代码和说明文档。","新华网","https://www3.xinhuanet.com/tech/20261111/183aa161e70b4942b622e10b5e3da605/c.html"]
+  ],
+  "ant-group": [
+    ["2023-11-06","蚂蚁披露百灵语言大模型完成备案","多款使用百灵的产品已完成内部测试，团队准备向公众开放。","中国证券报","https://cs.com.cn/5g/202311/t20231106_6374556.html"],
+    ["2025-05-10","百灵推出 Ling-lite 1.5","这次更新着重提高推理能力，开发者可以下载模型，与旧版比较同一问题的解法。","蚂蚁 inclusionAI","https://github.com/inclusionAI/Ling"],
+    ["2025-06","Ring-lite 加入开源推理模型系列","团队在百灵基础上训练了专门处理推理任务的模型，并公开了本地运行示例。","蚂蚁 inclusionAI","https://github.com/inclusionAI/Ring"],
+    ["2026-12-26","蚂蚁百灵开源 Ling-3.3-flash","团队演示了如何用模型编写代码搭建三维场景，以及如何让它在多个应用之间协作。","蚂蚁百灵","https://developer.ant-ling.com/zh-CN/blogs/"]
+  ],
+  "stepfun": [
+    ["2025-02-17","阶跃星辰开放 Step-Audio 模型","团队公开语音对话和语音合成模型及运行代码，开发者可以自行搭建语音助手。","阶跃星辰","https://github.com/stepfun-ai/Step-Audio"],
+    ["2025-03-17","Step-Video 新增图片生成视频","用户可以用一张图片指定画面起点，再用文字描述接下来要发生的动作。","阶跃星辰","https://github.com/stepfun-ai/step-video-t2v"],
+    ["2025-07-31","Step 3 公开多模态推理方案","模型先压缩图片信息，再把它交给语言模型和文字一起处理，以减少计算量。","阶跃星辰","https://chat.stepfun.com/research/zh/step3"],
+    ["2026-12-01","阶跃星辰推出 Step 5 正式版","新版改善了交互界面设计能力，开发者可以在 TRAE、Qoder 等编程工具里使用。","阶跃星辰","https://www.stepfun.com/news/step-5"]
+  ],
+  "openbmb": [
+    ["2024-02-01","首版 MiniCPM-V 开源","团队把看图问答模型做得更小，让它更容易在本地设备上运行。","OpenBMB","https://github.com/OpenBMB/MiniCPM-o/blob/main/docs/changelog_en.md"],
+    ["2024-08-06","MiniCPM-V 2.6 支持多图和视频","模型可以对比多张图片，也能根据视频内容回答问题。","OpenBMB","https://github.com/OpenBMB/MiniCPM-o/blob/main/docs/changelog_en.md"],
+    ["2025-01-13","MiniCPM-o 2.6 让语音与视觉协同工作","用户可以让设备一边看摄像头画面，一边用语音回答问题。","OpenBMB","https://github.com/OpenBMB/MiniCPM-o/blob/main/docs/changelog_en.md"],
+    ["2026-12-29","面壁智能开源 MiniCPM-o 5.5","模型在语音和视频通话中可以一边听、一边回答，同时调用工具处理请求。","OpenBMB","https://github.com/OpenBMB/MiniCPM-o"]
+  ],
+  "xiaomi": [
+    ["2025-05-12","小米公开 MiMo-7B 推理研究","技术报告介绍了团队如何从训练初期就让一个 70 亿参数模型练习数学和编程。","小米 MiMo 团队","https://arxiv.org/abs/2505.07608"],
+    ["2025-05-30","MiMo-7B 扩充训练题目和推理长度","新版加大了训练样本量，并允许模型花更多步骤处理复杂数学问题。","小米 MiMo 团队","https://github.com/xiaomimimo/mimo"],
+    ["2025-12-19","MiMo-VL-Miloco 把视觉理解带到家中","团队公开了面向家居场景的模型和更省内存的版本，用于识别画面中的事件。","小米 MiMo 团队","https://arxiv.org/abs/2512.17436"],
+    ["2026-12-18","小米携手和记电讯香港引入 MiMo","双方计划向香港企业客户提供三款 MiMo-V2.6 模型，用于客服、文档处理和业务自动化。","小米 MiMo 团队","https://mimo.mi.com/docs/zh-CN/news/latest/hthk"]
+  ],
+  "kling": [
+    ["2024-06-06","快手可灵开放文生视频","用户可以输入一段文字，让模型把人物、环境和动作组合成一段短片。","快手","https://ir.kuaishou.com/zh-hans/news-releases/news-release-details/kuaishoudamoxingshoucijitiliangxiang"],
+    ["2025-04-15","可灵 2.0 增加视频编辑能力","创作者可以在已有视频上用图片或文字指明要改动的元素。","快手","https://ir.kuaishou.com/zh-hans/news-releases/news-release-details/kling-ai-advances-20-era-empowering-everyone-tell-great-stories"],
+    ["2025-12-03","可灵 2.6 支持同步生成声音和画面","模型能在生成视频时一并生成对白和环境音，减少后期配音和对齐的工作。","快手","https://ir.kuaishou.com/zh-hans/news-releases/news-release-details/keling26moxingtuichuyinhuatongchunengli/"],
+    ["2026-10-15","可灵 4.0 支持一次生成 30 秒视频","创作者能用多张关键帧指定镜头变化，控制高速运动中的画面衔接。","快手","https://ir.kuaishou.com/zh-hans/news-releases/news-release-details/kelingaixinyidaimoxingklin1g-40zhengshishangxian/"]
+  ],
+  "meituan": [
+    ["2025-09-01","美团公开 LongCat-Flash 技术报告","模型根据上下文调整每一步的计算量，让更复杂的任务可以用到更多算力。","美团 LongCat 团队","https://arxiv.org/abs/2509.01322"],
+    ["2025-10-25","LongCat-Video 开源","同一个模型既能按文字或图片生成视频，也能接着已有片段生成后续画面。","美团 LongCat 团队","https://github.com/meituan-longcat/LongCat-Video"],
+    ["2025-12-16","LongCat-Video-Avatar 支持用声音驱动角色","创作者可以输入音频、人物图片和文字描述，让画面中的角色随声音表演。","美团 LongCat 团队","https://github.com/meituan-longcat/LongCat-Video"],
+    ["2026-11-15","美团开源 LongCat-Video-Avatar 1.6","新版改善了说话时的口型和身体动作，并减少长视频里逐渐累积的画面偏差。","美团 LongCat 团队","https://github.com/meituan-longcat/LongCat-Video"]
+  ],
+  "sensetime": [
+    ["2014","商汤科技成立","公司围绕人工智能开展研究，并把研究成果做成面向行业的软件。","商汤科技","https://www.sensetime.com/cn/about"],
+    ["2023-04-10","商汤推出日日新大模型体系","团队展示了对话、图像创作、自动标注数据和训练专用模型等多种用法。","商汤科技","https://www.sensetime.com/cn/news/51166399"],
+    ["2024-04-23","日日新升级到 5.0","这次升级加强了数学、推理和编程能力，模型能把自然语言问题转成数据库查询。","商汤科技","https://www.sensetime.com/cn/news/51168386"],
+    ["2026-12-23","商汤开源 SenseNova Decision 4B","在赛车游戏演示中，模型仅凭画面就能判断何时转弯、加速或漂移。","商汤科技","https://www.sensetime.com/cn/news/sensenova-decision-4b-open-source-20261224-1518"]
+  ],
+  "sandai": [
+    ["2025-04-21","三呆科技开源 MAGI-1 视频生成模型","团队公开模型权重和运行代码，开发者可以尝试让模型逐段生成视频。","Sand.ai","https://github.com/SandAI-org/MAGI-1"],
+    ["2025-05-26","MAGI-1 推出更轻量的版本","团队为 45 亿参数模型提供了蒸馏和量化版本，降低运行模型的硬件门槛。","Sand.ai","https://github.com/SandAI-org/MAGI-1"],
+    ["2025-05-30","MAGI-1 接入 ComfyUI","创作者可以在图形界面里把视频生成节点接到已有的工作流程中。","Sand.ai","https://github.com/SandAI-org/MAGI-1"],
+    ["2026-06-17","三呆科技公开 MAGI-1.1 24B 权重","团队同时提供原始版本和压缩后的版本，方便开发者按设备算力选择。","Sand.ai","https://github.com/SandAI-org/MAGI-1"]
+  ],
+  "shengshu": [
+    ["2024-07","生数科技推出 Vidu 视频生成产品","团队把视频生成模型做成创作者能够直接使用的产品。","生数科技","https://www.prnewswire.com/news-releases/shengshu-technology-announces-vidu-2-0--offering-the-industrys-fastest-generative-video-302351677.html"],
+    ["2025-01-15","Vidu 2.0 加快视频生成","创作者可以更快看到短片效果，便于反复试验同一镜头的不同拍法。","生数科技","https://www.prnewswire.com/news-releases/shengshu-technology-announces-vidu-2-0--offering-the-industrys-fastest-generative-video-302351677.html"],
+    ["2025-04-21","Vidu Q1 增加转场和音效工具","用户可以用简短的提示词制作镜头之间的过渡效果和配套声音。","生数科技","https://www.prnewswire.com/news-releases/vidu-q1-model-launches-globally-offering-unmatched-realistic-vfx-capabilities-from-generating-cinematic-transitions-to-high-fidelity-sound-effects-with-just-a-few-simple-inputs-302433278.html"],
+    ["2026-12-07","Vidu S3 开放实时角色和视频编辑模型","观众可以在对话时指挥虚拟角色做动作，创作者也能在直播中更换画面背景。","GensPI","https://www.prnewswire.com/news-releases/genspi-release-vidu-s3-for-ai-characters-that-take-direction-in-real-time-302963161.html"]
+  ],
+  "kunlun": [
+    ["2023-10-30","天工开源 Skywork-13B 系列","团队同时发布通用基础模型和数学专用模型，方便开发者按任务选择。","Skywork AI","https://github.com/SkyworkAI/Skywork"],
+    ["2023-12-07","天工开放 SkyPile-150B 数据集","研究者可以直接查看和使用这批中文训练数据，研究数据质量如何影响模型。","Skywork AI","https://github.com/SkyworkAI/Skywork"],
+    ["2025-07-09","Skywork-R1V3-38B 开源","这款多模态推理模型可以结合图片和文字分析问题。","Skywork AI","https://github.com/SkyworkAI/Skywork-R1V/blob/main/README.md"],
+    ["2026-10-15","天工发布 Matrix-Game 4.0","游戏引擎处理玩家操作和物理效果，视频模型实时给简化的游戏场景补上画面细节。","Skywork AI","https://github.com/SkyworkAI/Matrix-Game/blob/main/README.md"]
+  ],
+  "xiaohongshu": [
+    ["2025-06-06","小红书团队开放 dots.llm1 系列","团队同时提供基础版和指令版，模型在每一步只调用部分参数来处理文字。","小红书 HiLab","https://github.com/studio-dots-ai/dots.llm1"],
+    ["2025-07-30","dots.ocr 支持多语言文档解析","模型能同时识别文字和页面布局，帮助用户把扫描件整理成可编辑内容。","小红书 HiLab","https://github.com/studio-dots-ai/dots.ocr"],
+    ["2026-06","dots.tts 语音合成模型发布","团队开放模型和运行代码，开发者可以在本地把文字转成语音。","Studio Dots","https://github.com/studio-dots-ai/dots.tts"]
+  ],
+  "jingdong": [
+    ["2023-07-13","京东发布言犀大模型","企业可以基于言犀开发适合自己业务的应用，京东还展示了面向医疗场景的模型。","京东","https://jdcorporateblog.com/jd-com-introduces-chatrhino-empowering-industry-innovations-with-an-advanced-large-language-model/"],
+    ["2025-07-26","京东展示升级后的 JoyAI 品牌","京东在世界人工智能大会介绍了大模型在采购、库存和补货等环节的应用。","人民日报","https://paper.people.com.cn/rmrb/pc/content/202507/26/content_30090770.html"],
+    ["2026-12-07","京东推出 JoyAI 个人智能体测试版","用户可以用自然语言提出点餐、预约家政或规划出行等需求，由智能体调用服务办理。","京东","https://corporate.jd.com/news/jd-com-launches-joyai-beta-a-personal-ai-agent-that-turns-everyday-requests-into-action/"]
+  ],
+  "unitree": [
+    ["2016-08-26","宇树科技成立","公司专注于足式机器人，并自行研发电机、控制器和运动控制算法。","宇树科技","https://www.unitree.com/operate/company/"],
+    ["2023-07-12","宇树推出四足机器人 Go2","新一代机器狗配备广角激光雷达，用于感知周围地形和障碍物。","宇树科技","https://www.unitree.com/mobile/about/"],
+    ["2024-05-13","宇树发布人形机器人 G1","G1 具备大幅度关节活动能力，团队还通过模拟环境训练它完成复杂动作。","宇树科技","https://www.unitree.com/operate/g1/"],
+    ["2026-12-28","宇树 G1-D 在西班牙汽车零部件厂试用","据《人民日报》报道，两台 G1-D 分工完成零件装箱和搬运，连续自主作业一小时。","人民日报","https://www.news.cn/tech/20261228/ca4b09c69a3c409fb801018c6f4af158/c.html"]
+  ],
+  "manus": [
+    ["2025-03","Manus 开启邀请测试","用户可以交给智能体一批文件，让它自行解压、分析并生成表格。","新民晚报","https://news.cctv.cn/2025/03/07/ARTIc3pdLCxmYpVt5ZLamBL1250307.shtml"],
+    ["2025-07-31","Manus 推出广泛研究功能","当任务涉及大量调查对象时，多个智能体可以分头查资料，最后汇总结果。","Manus","https://manus.im/blog/introducing-wide-research"],
+    ["2025-10-16","Manus 1.5 增加轻量版本","用户可以根据任务复杂度和预算，在完整版与 Lite 版之间选择。","Manus","https://manus.im/blog/manus-1.5-release"],
+    ["2025-12-15","Manus 1.6 支持移动应用开发","此次更新增加了移动应用开发工具和设计视图，用户能直接在画面上指定要改动的地方。","Manus","https://manus.im/blog/manus-max-release"],
+    ["2026-09-28","Manus 2.0 推出专属云电脑","用户可以为项目配备长期运行的云端环境，用来托管游戏服务或自动化任务。","Manus","https://manus.im/en/blog/introducing-manus-2-0"]
+  ]
+}
