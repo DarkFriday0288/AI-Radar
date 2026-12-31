@@ -4,7 +4,6 @@
 !/.gitignore
 !/.gitattributes
 !/*.py
-!/*.cmd
 !/*.css
 !/*.js
 !/desk.html
@@ -36,6 +35,8 @@ node_modules/
 !/examples/demo-snapshot.json
 
 # Never add live state or exports, even when nested in another directory.
+# Keep Windows launchers local, including those in source subdirectories.
+*.[cC][mM][dD]
 data/
 work/
 .engine/

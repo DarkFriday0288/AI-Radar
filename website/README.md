@@ -69,7 +69,7 @@ npm start
 
 ### 手动更新与本机控制
 
-读取 `GET /_radar/update` 只返回状态。点击按钮才会向同一路径发送带同源标记的 POST。服务器只执行固定的 `run.cmd collect`，Python 再使用 `data/refresh.lock` 防止并发写入。更新时保留旧快照，界面在任务进行中查询阶段和进度。正常结束且快照时间变化后重新载入页面。采集异常时可检查 `data/last-error.json` 及本机运行环境。
+读取 `GET /_radar/update` 只返回状态。点击按钮才会向同一路径发送带同源标记的 POST。服务器直接调用 Python，采集时执行 `radar.py --progress --chinese`，补译时执行 `chinese_reader.py --progress`。Python 使用 `data/refresh.lock` 防止并发写入。更新时保留旧快照，界面在任务进行中查询阶段和进度。正常结束且快照时间变化后重新载入页面。采集异常时可检查 `data/last-error.json` 及本机运行环境。
 
 `POST /_radar/open` 只接受预设工具名，无法传入文件路径或命令。网页不会获取启动台密钥。启动台验证服务使用随机挑战与签名，忙碌时停止请求返回 409。仅在成功绑定 18750 后写入当前用户目录下的控制凭据。勿把这个个人工作台直接用反向代理暴露到公网。
 
@@ -82,6 +82,6 @@ npm run build
 node local/preview-check.mjs
 ```
 
-网页检查使用本机 Chrome 和临时端口 19753，要求已有 AI 频道资料和 GitHub 榜单。可设置 `CHROME_PATH` 指向浏览器。测试会拦截联网请求，并模拟更新按钮的进度。截图写入忽略目录 `../work/website-check/`。在上一级目录执行 `run.cmd check` 可运行 Python 采集、处理和研究测试。
+网页检查使用本机 Chrome 和临时端口 19753，要求已有 AI 频道资料和 GitHub 榜单。可设置 `CHROME_PATH` 指向浏览器。测试会拦截联网请求，并模拟更新按钮的进度。截图写入忽略目录 `../work/website-check/`。在上一级目录执行 `python -X utf8 -B -m unittest discover -v` 可运行 Python 采集、处理和研究测试。
 
 启动后可看 [服务状态](http://127.0.0.1:18750/api/health)。无法启动时请确认已构建且端口空闲。若手动更新失败，检查 Python 环境、网络和订阅，可通过 `RADAR_PY` 指定解释器。若研究窗口打不开，确认已生成离线页且已安装 Edge 或 Chrome。

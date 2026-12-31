@@ -4,7 +4,7 @@
 
 ## 运行新版资讯雷达
 
-Windows 上准备 Python 3.10 以上版本、Node.js 24.22.1 或更高版本和 Git。推荐使用 Node.js 26。第一次安装时在 PowerShell 中运行以下命令。
+Windows 上准备 Python 3.10 或更高版本、Node.js 24.22.1 或更高版本和 npm。推荐使用 Node.js 26。已安装 Git 时，在终端按顺序运行下面的命令。如果下载了 ZIP，解压后在 `website` 目录打开终端，从 `npm ci` 那一行开始执行。
 
 ```powershell
 git clone https://github.com/DarkFriday0288/AI-Radar.git
@@ -34,7 +34,9 @@ npm start
 
 ## 快速体验
 
-准备 **Python 3.10 或更高版本**。基础采集、规则评分和页面生成只需要 Python 标准库。推荐使用 64 位 Windows，网页按钮调用本机程序需要 Windows 和带 `pythonw.exe` 的 Python 安装。
+准备 **Python 3.10 或更高版本**。基础采集、规则评分和页面生成只需要 Python 标准库。推荐使用 64 位 Windows，离线页按钮调用本机程序需要 Windows 和带 `pythonw.exe` 的 Python 安装。
+
+下文的 Python 命令均在项目根目录执行。如果刚在 `website` 中启动了网页服务，请另开一个终端。如果 Windows 识别不了 `python`，但 `py -3 --version` 显示 3.10 或更高版本，可将命令开头的 `python` 换成 `py -3`。
 
 ### 在新目录离线试用
 
@@ -62,7 +64,7 @@ python -X utf8 -B radar.py --snapshot examples/demo-snapshot.json --open
 python -X utf8 -B radar.py --open
 ```
 
-Windows 下也可以双击 [更新一次.cmd](更新一次.cmd)。首次使用网页按钮时，运行 [连接更新按钮.cmd](连接更新按钮.cmd)，再打开生成的页面。注册范围仅限当前 Windows 用户，移动目录或更换 Python 后需要重新连接。可用 [取消更新按钮连接.cmd](取消更新按钮连接.cmd) 解除。
+在 Windows 上，首次使用 `ai-radar.html` 的更新、研究或问答按钮前，先在项目根目录运行 `python -I -X utf8 -B workbench_link.py --install`，再重新打开页面。连接只对当前 Windows 用户生效。移动目录或更换 Python 后需要重新连接。网页服务的「手动更新」和「补译中文」可以直接使用。
 
 **所有订阅采集均由用户手动触发。** 打开网页、按 F5、启动浏览器都不会在后台更新订阅。一次任务开始后，即使关闭网页，它也会继续运行到结束。无需常驻 Web 服务或定时任务。
 
@@ -104,10 +106,10 @@ flowchart LR
 
 | 功能 | 配置 | 缺少依赖时 |
 | --- | --- | --- |
-| 多语言语义评分 | Windows 运行 `.\run.cmd install`，或执行 `python -X utf8 -B install_model.py` | 自动采用规则评分，可在分项里查看实际方式 |
+| 多语言语义评分 | 运行 `python -X utf8 -B install_model.py` | 自动采用规则评分，可在分项里查看实际方式 |
 | 网页与论文阅读 | HTML 解析内置。PDF 引擎按下面命令安装 | 仍可检索标题、摘要和可读网页。扫描件没有内置 OCR |
 | 本地摘要、研究解读 | 兼容的 `llama-server` 和 GGUF 模型，在「模型配置」里选择 | 保留已有摘要，研究可使用关键词和原文摘录 |
-| DeepSeek 问答 | Windows 双击 [设置DeepSeek.cmd](设置DeepSeek.cmd)，或使用 `DEEPSEEK_API_KEY` 环境变量 | 不会发起付费问答请求 |
+| DeepSeek 问答 | Windows 上运行 `python -X utf8 -B deepseek_qa.py`，或使用 `DEEPSEEK_API_KEY` 环境变量 | 不会发起付费问答请求 |
 
 ```powershell
 python -m pip install --target .engine/fulltext -r requirements-pdf.txt
@@ -117,7 +119,7 @@ python -m pip install --target .engine/fulltext -r requirements-pdf.txt
 
 | 可选环境变量 | 用途 |
 | --- | --- |
-| `RADAR_PY` | Windows 脚本优先使用的 Python 可执行文件完整路径。未设置时依次检查项目 `.venv`、uv 已安装的 3.10、Windows 的 `py -3` 和 PATH 中的 `python` |
+| `RADAR_PY` | 可选。指定网页服务执行「手动更新」和「补译中文」时使用的 Python 可执行文件完整路径 |
 | `RADAR_LLAMA_SERVER` | 指定推理程序的路径。默认查找 Ollama 安装目录、PATH 和项目内 `.engine/llama-server.exe` |
 | `RADAR_GGUF` | 指定自动模式优先使用的 GGUF 文件。其他候选模型可放在 `.engine/gguf/` |
 | `OLLAMA_MODELS` | 指定 Ollama 模型目录。未指定时从用户目录下的 `.ollama/models` 查找 |
@@ -131,7 +133,10 @@ python -m pip install --target .engine/fulltext -r requirements-pdf.txt
 | `python radar.py --build` | 以已有采集时间重建工作台、简报、榜单，不重新采集 |
 | `python radar.py --build --summarize` | 重建时调用本地生成模型补齐缺失摘要 |
 | `python subscriptions.py` | 管理自定义订阅。验证新订阅会访问对应地址 |
-| `.\run.cmd connect` / `.\run.cmd disconnect` | 注册或解除当前目录专属的 Windows 页面操作入口 |
+| `python -X utf8 -B radar.py --progress --chinese` | 采集一轮，优先生成中文标题和摘要，并记录进度 |
+| `python -X utf8 -B chinese_reader.py --progress` | 补译已有资料，每轮最多 320 条 |
+| `python -I -X utf8 -B workbench_link.py --install` | 为当前 Windows 用户连接离线页按钮 |
+| `python -I -X utf8 -B workbench_link.py --remove` | 解除当前目录的离线页按钮连接，保留已有资料 |
 
 打开 `ai-radar.html` 阅读工作台。Markdown 输出包括 `今日速览.md`、`本周简报.md`、`GitHub周榜.md` 和 `GitHub总榜.md`。排查结果时先看 `data/status.json`，再用 `data/ratings.json` 中的 `uid` 关联 `data/items.json` 和所有原始出处。
 

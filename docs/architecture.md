@@ -14,7 +14,7 @@ python -X utf8 -B radar.py --snapshot examples/demo-snapshot.json --open
 
 ```mermaid
 flowchart TD
-    CLI["命令行或 run.cmd"] --> R["radar.refresh"]
+    CLI["命令行或网页手动更新"] --> R["radar.refresh"]
     UI["浏览器中的 ai-radar.html"] -->|手动点击| B["Windows 协议桥 workbench_link.py"]
     B -->|refresh| R
     B -->|research| Q["research.run"]
@@ -198,14 +198,14 @@ python -X utf8 -B radar.py --build
 
 ### 5.1 连接与解除
 
-安装脚本把按项目根目录路径派生的协议名称注册到当前用户的 `HKCU\Software\Classes` 下。命令使用本机的 `pythonw.exe` 和 `workbench_link.py --from-page`。协议桥记录所属脚本路径，避免修改其他应用拥有的同名入口。
+`workbench_link.py --install` 根据项目根目录生成协议名称，并将其注册到当前用户的 `HKCU\Software\Classes` 下。命令使用本机的 `pythonw.exe` 和 `workbench_link.py --from-page`。协议桥记录所属脚本路径，避免修改其他应用拥有的同名入口。
 
 ```powershell
-.\run.cmd connect
-python -I -B -X utf8 workbench_link.py --verify
+python -I -X utf8 -B workbench_link.py --install
+python -I -X utf8 -B workbench_link.py --verify
 ```
 
-验证时使用安装连接时的同一个解释器。迁移目录或 Python 环境前，先从原目录执行 `.\run.cmd disconnect`，迁移后在新目录重新连接。解除操作会停用本地连接文件中的凭据并移除属于当前安装的注册项，已有页面和资料仍可用。
+验证时使用安装连接时的同一个解释器。迁移目录或 Python 环境前，先从原目录执行 `python -I -X utf8 -B workbench_link.py --remove`，迁移后在新目录重新连接。解除操作会停用本地连接文件中的凭据并移除属于当前安装的注册项，已有页面和资料仍可用。
 
 ### 5.2 更新和研究通过本地文件返回结果
 

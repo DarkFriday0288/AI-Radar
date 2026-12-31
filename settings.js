@@ -10,7 +10,7 @@
     });
     return async(action,data)=>{
       if(!['sources','models'].includes(action))throw Error('无效设置');
-      if(!link)throw Error('请先运行项目内的「连接更新按钮.cmd」，用它打开本机工作台。');
+      if(!link)throw Error('请先在项目目录运行「python -I -X utf8 -B workbench_link.py --install」后刷新页面。');
       if(active)throw Error('正在处理另一项设置，请稍后再试。');
       const job=hex(16),secret=hex(32),until=Date.now()+55000;
       active=true;

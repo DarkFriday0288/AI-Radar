@@ -16,9 +16,16 @@ test("manual refresh starts once, shows progress, retains the old snapshot until
   const isData = file => typeof file === "string" && dirname(file) === join(root,"data");
   const child = new EventEmitter();
   child.stdout = new PassThrough();
+  const original = process.env.RADAR_PY;
+  const python = join(root, 'test interpreter', 'python.exe');
+  process.env.RADAR_PY = python;
+  t.after(() => {
+    if (original === undefined) delete process.env.RADAR_PY;
+    else process.env.RADAR_PY = original;
+  });
   const spawn = t.mock.method(childProcess, "spawn", (exe,args,options) => {
-    assert.equal(exe,"cmd.exe");
-    assert.deepEqual(args,["/d","/c","run.cmd","collect"]);
+    assert.equal(exe,python);
+    assert.equal(options.shell,false);
     assert.equal(options.cwd,root);
     assert.equal(options.windowsHide,true);
     return child;
@@ -34,6 +41,7 @@ test("manual refresh starts once, shows progress, retains the old snapshot until
   assert.equal(progress().asOf,date);
   assert.equal(spawn.mock.callCount(),0);
   assert.equal(collect().state,"running");
+  assert.deepEqual(spawn.mock.calls[0].arguments[1],["-X","utf8","-B","radar.py","--progress","--chinese"]);
   child.stdout.write("RADAR sources 4 29\n");
   assert.equal(collect().at,4);
   assert.equal(spawn.mock.callCount(),1);
@@ -47,6 +55,14 @@ test("manual refresh starts once, shows progress, retains the old snapshot until
   child.emit("close",1);
   assert.equal(progress().state,"error");
   assert.equal(progress().asOf,next);
+  child.stdout.end();
+  child.stdout = new PassThrough();
+  assert.equal(collect(true).stage,"translate");
+  assert.deepEqual(spawn.mock.calls[2].arguments[1],["-X","utf8","-B","chinese_reader.py","--progress"]);
+  child.stdout.write("TRANSLATED 3\n");
+  child.emit("close",0);
+  assert.equal(progress().state,"done");
+  assert.equal(progress().made,3);
   child.stdout.end();
 });
 

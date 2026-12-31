@@ -196,7 +196,7 @@
         (e?btn('remove',form.pending?'确认移除':'移除记录',r.uid,'ib-remove'):'')+'<button type="submit" class="cursor-interaction ib-mainbtn">保存</button></div><p class="ib-hint">'+(feed.inline?'预览手记仅在当前页面有效。长期保存请用本地完整版。':'仅保存在此浏览器，可在「数据管理」导出备份。')+'</p><div role="alert" id="rd-ib-error"></div></form>';
     }
     function backup(){
-      return '<section class="ib-backup"><h3>个人资料备份</h3><p>收藏、链接、笔记、稍后读、关键词和已读状态保存在当前浏览器。清除浏览器数据或更换电脑前请导出备份。</p><div class="ib-line">'+btn('export','导出 JSON 备份','','ib-mainbtn')+btn('markdown','导出 Markdown','','rd-pg')+'</div><h3>合并备份</h3><p>仅添加本地没有的记录。已有笔记优先保留。备份文件可能含私人内容，请妥善保存。</p><input type="file" accept=".json,application/json" id="rd-ib-import" aria-label="选择备份文件"><h3>手动更新与订阅</h3><p>点击右上角「更新一次」即可联网采集一轮并查看进度。浏览器无法启动时，可运行「更新一次.cmd」。直接打开或刷新工作台只读取已有数据。</p><p>运行「管理订阅.cmd」可添加、暂停或恢复公开 RSS 或 Atom 来源，变更在下次手动更新后生效。</p>'+button('rd-pg','view',feed.inline?4:13,'管理信息源')+'</section>';
+      return '<section class="ib-backup"><h3>个人资料备份</h3><p>收藏、链接、笔记、稍后读、关键词和已读状态保存在当前浏览器。清除浏览器数据或更换电脑前请导出备份。</p><div class="ib-line">'+btn('export','导出 JSON 备份','','ib-mainbtn')+btn('markdown','导出 Markdown','','rd-pg')+'</div><h3>合并备份</h3><p>仅添加本地没有的记录。已有笔记优先保留。备份文件可能含私人内容，请妥善保存。</p><input type="file" accept=".json,application/json" id="rd-ib-import" aria-label="选择备份文件"><h3>手动更新与订阅</h3><p>点击右上角「更新一次」即可联网采集一轮并查看进度。浏览器无法启动采集时，可在项目目录运行 <code>python -X utf8 -B radar.py --open</code>。直接打开或刷新工作台只读取已有数据。</p><p>在项目目录运行 <code>python -X utf8 -B subscriptions.py</code> 可添加、暂停或恢复公开 RSS 或 Atom 来源，变更在下次手动更新后生效。</p>'+button('rd-pg','view',feed.inline?4:13,'管理信息源')+'</section>';
     }
     function overview(){
       const block=feed.pulse.day;

@@ -2,7 +2,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { createInterface } from 'node:readline';
 import { chineseCopy, readable } from './chinese.mjs';
 import { makeFeed } from './feed.mjs';
@@ -43,11 +43,32 @@ export function progress() {
 }
 export const running = () => run.state === 'running';
 
+// Resolve only on a manual update. No shell, downloads or scripts from the request.
+function pythonExecutable() {
+  if (process.env.RADAR_PY) return process.env.RADAR_PY;
+  const windows = process.platform === 'win32';
+  const venv = join(root, '.venv', windows ? 'Scripts/python.exe' : 'bin/python');
+  if (existsSync(venv)) return venv;
+  if (!windows) return 'python3';
+  for (const [exe, args] of [
+    ['uv.exe', ['--no-python-downloads', 'python', 'find', '3.10']],
+    ['py.exe', ['-3', '-X', 'utf8', '-c', 'import sys; print(sys.executable)']],
+  ]) {
+    const result = spawnSync(exe, args, {
+      cwd: root, windowsHide: true, encoding: 'utf8', timeout: 3000, stdio: ['ignore','pipe','ignore']
+    });
+    const path = result.stdout?.trim();
+    if (result.status === 0 && path && existsSync(path)) return path;
+  }
+  return 'python.exe';
+}
+
 export function collect(translateOnly=false) {
   if (running()) return progress();
   const before = snapshot().status.asOf;
-  const child = spawn('cmd.exe', ['/d','/c','run.cmd',translateOnly ? 'translate' : 'collect'], {
-    cwd: root, windowsHide: true, stdio: ['ignore','pipe','ignore']
+  const task = translateOnly ? ['chinese_reader.py','--progress'] : ['radar.py','--progress','--chinese'];
+  const child = spawn(pythonExecutable(), ['-X','utf8','-B', ...task], {
+    cwd: root, windowsHide: true, shell: false, stdio: ['ignore','pipe','ignore']
   });
   run = {state:'running', stage:translateOnly ? 'translate' : 'sources', started:Date.now()};
   createInterface({input:child.stdout}).on('line', line => {
