@@ -1,0 +1,57 @@
+#radar-research-desk .tk-wrap {overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#radar-research-desk .tk-wrap h2 {font-size:20px;line-height:1.45}
+#radar-research-desk .tk-wrap h3 {font-size:15px;font-weight:650}
+#radar-research-desk .tk-wrap h4 {font-size:15px;margin:5px 0 0;font-weight:630}
+#radar-research-desk .tk-wrap p {margin:4px 0 6px;font-size:13px;line-height:1.75;color:var(--rd-copy);white-space:pre-line}
+#radar-research-desk .tk-wrap :is(.tk-meta,small) {font-size:12px;color:var(--rd-faint);line-height:1.7}
+#radar-research-desk .tk-grid {display:grid;grid-template-columns:minmax(200px,24%) minmax(0,1fr);align-items:start;gap:clamp(20px,3cqw,36px);margin-top:15px;padding-top:19px;border-top:1px solid var(--rd-rule)}
+#radar-research-desk .tk-side {border-right:1px solid var(--rd-rule);padding-right:clamp(14px,2cqw,26px)}
+#radar-research-desk .tk-wrap button {padding:6px 10px;min-height:32px;border-radius:8px;color:var(--rd-blue);background:var(--rd-fill);font-size:12.5px;font-weight:550;cursor:pointer}
+#radar-research-desk .tk-wrap button[data-primary] {color:var(--rd-onbtn);background:var(--rd-btn)}
+#radar-research-desk .tk-wrap button:disabled {cursor:default;opacity:.55}
+#radar-research-desk .tk-wrap button:hover:not(:disabled) {box-shadow:inset 0 0 0 1px var(--rd-blue)}
+#radar-research-desk .tk-wrap :is(.tk-heading,.tk-tools,.tk-tabs,.tk-check) {display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap}
+#radar-research-desk .tk-heading {justify-content:space-between}
+#radar-research-desk .tk-tools {margin:5px 0 8px;font-size:12px;color:var(--rd-faint)}
+#radar-research-desk .tk-list {display:grid;gap:6px;margin:14px 0 20px}
+#radar-research-desk .tk-list button {display:block;width:100%;text-align:left;background:var(--rd-aside);color:var(--rd-text);padding:10px}
+#radar-research-desk .tk-list button[aria-pressed=true] {background:var(--rd-fill);color:var(--rd-blue)}
+#radar-research-desk .tk-list strong {font-size:13.5px;display:block;font-weight:620;margin-bottom:4px}
+#radar-research-desk .tk-wrap :is(.tk-panel,.tk-welcome) {padding:14px 16px;background:var(--rd-aside);border:1px solid var(--rd-rule);border-radius:12px;margin:14px 0}
+#radar-research-desk .tk-welcome p {max-width:48em;margin:10px 0 15px}
+#radar-research-desk .tk-wrap .tk-panel p {font-size:12.5px}
+#radar-research-desk .tk-wrap form label {display:block;color:var(--rd-copy);font-weight:550;font-size:13px;margin:12px 0 5px}
+#radar-research-desk .tk-wrap :is(input:not([type]),textarea) {display:block;width:100%;min-width:0;margin-top:6px;border:1px solid var(--rd-rule);padding:9px 11px;background:var(--rd-paper);color:var(--rd-text);border-radius:8px;font:inherit;font-weight:400;resize:vertical}
+#radar-research-desk .tk-wrap input[type=checkbox] {accent-color:var(--rd-btn);margin:0 3px 0 0}
+#radar-research-desk .tk-wrap .tk-check {font-size:12.5px;cursor:pointer;color:var(--rd-copy)}
+#radar-research-desk .tk-wrap summary {cursor:pointer;color:var(--rd-blue);font-size:12.5px;line-height:2}
+#radar-research-desk .tk-wrap .tk-tabs {margin:17px 0 10px;gap:4px 14px;border-bottom:1px solid var(--rd-rule)}
+#radar-research-desk .tk-tabs button {background:none;border-radius:0;color:var(--rd-faint);font-size:13px;padding:7px 0;border-bottom:2px solid transparent}
+#radar-research-desk .tk-tabs button[aria-pressed=true] {color:var(--rd-blue);border-color:currentColor}
+#radar-research-desk .tk-event {position:relative;border-left:1px solid var(--rd-rule);padding:4px 0 14px 17px;margin-left:4px}
+#radar-research-desk .tk-time {font-size:12px;font-weight:550;color:var(--rd-teal);margin:8px 0 5px}
+#radar-research-desk .tk-time::before {content:"";position:absolute;left:-4px;margin-top:6px;border-radius:50%;width:7px;height:7px;background:var(--rd-teal)}
+#radar-research-desk .tk-record {padding:10px 0 8px;border-bottom:1px solid var(--rd-rule)}
+#radar-research-desk .tk-record:not(:has(input:checked)) [data-tk=ask] {display:none}
+#radar-research-desk .tk-wrap .tk-record p {margin:6px 0 8px}
+#radar-research-desk .tk-wrap a {color:var(--rd-blue);text-decoration:none}
+#radar-research-desk .tk-wrap h4 a {color:var(--rd-text)}
+#radar-research-desk .tk-wrap a:hover {text-decoration:underline;text-underline-offset:3px;color:var(--rd-blue)}
+#radar-research-desk .tk-meta b {color:var(--rd-violet)}
+#radar-research-desk .tk-wrap .tk-empty {padding:20px 0;color:var(--rd-faint)}
+#radar-research-desk #tk-status:not(:empty) {padding:10px 12px;border-radius:8px;margin:0 0 12px;background:var(--rd-fill);color:var(--rd-blue);font-size:13px}
+@container radar (max-width:740px) {
+  #radar-research-desk .tk-grid {grid-template-columns:minmax(0,1fr);gap:16px}
+  #radar-research-desk .tk-side {border-right:0;padding:0 0 12px;border-bottom:1px solid var(--rd-rule)}
+  #radar-research-desk .tk-list {display:flex;overflow-x:auto;gap:8px;margin:6px 0}
+  #radar-research-desk .tk-list button {flex:0 0 min(170px,65cqw)}
+  #radar-research-desk .tk-list strong {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@container radar (max-width:420px) {
+  #radar-research-desk .tk-wrap .tk-tabs {gap:4px 10px}
+  #radar-research-desk .tk-tabs button {font-size:12px}
+  #radar-research-desk .tk-wrap .tk-panel {padding:10px}
+}
+@media (pointer:coarse) {
+  #radar-research-desk .tk-wrap :is(button,.tk-check,summary) {min-height:44px}
+}

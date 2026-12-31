@@ -1,0 +1,141 @@
+# AI-Radar · 资讯雷达
+
+**一台电脑上的个人信息工作台。** 点一次更新，Python 会采集订阅、合并重复资料、逐条评分，生成可离线阅读的网页和 Markdown 简报。遇到值得跟进的问题，可以追踪课题、找原文、核对论文页码，再把结论和出处一起留在知识库。
+
+[快速体验](#快速体验) · [用户手册](使用说明.md) · [系统架构](docs/architecture.md) · [采集与评分](docs/collection-and-ranking.md) · [深度研究与问答](docs/research-and-qa.md)
+
+![用合成数据生成的资讯雷达首页，左侧为八个频道，中间为今日速览、行业趋势和带评分的资料卡片](docs/workbench.png)
+
+*截图由仓库里的合成示例生成。示例标题、日期、链接和榜单数字仅用于验证功能。*
+
+## 快速体验
+
+准备 **Python 3.10 或更高版本**。基础采集、规则评分和页面生成只需要 Python 标准库。推荐使用 64 位 Windows，网页按钮调用本机程序需要 Windows 和带 `pythonw.exe` 的 Python 安装。
+
+### 在新目录离线试用
+
+```powershell
+git clone https://github.com/DarkFriday0288/AI-Radar.git
+cd AI-Radar
+python -X utf8 -B radar.py --snapshot examples/demo-snapshot.json --open
+```
+
+已下载 ZIP 的用户可解压后直接在项目根目录执行最后一行。命令成功后会打开 `ai-radar.html`。浏览器没有自动弹出时，直接双击这个文件。
+
+> **仅在新目录导入示例。** `--snapshot` 会写入当前目录的 `data/state.json`，并按本轮来源重新整理归档。已有个人数据时请用 `--build` 离线重建。
+
+可以用三个动作核对构建结果。
+
+1. 打开「今日速览」，查看八个频道。展开第一条的「评分依据」，核对分项和阅读建议。
+2. 切换 GitHub 周榜和总榜。示例里的同一个仓库分别保留周增量与累计 Star，共享一份阅读评分。
+3. 查看 `data/status.json`。示例共有 9 个来源、11 条原始记录，合并了 2 条重复记录。最终 `summary.scored` 应为 9。未安装本地模型时使用规则评分，本地生成摘要为 0 属于预期结果。
+
+### 采集真实资料
+
+直接运行以下命令即可完整更新一次。首次使用也可以跳过示例，从这里开始。
+
+```powershell
+python -X utf8 -B radar.py --open
+```
+
+Windows 下也可以双击 [更新一次.cmd](更新一次.cmd)。首次使用网页按钮时，运行 [连接更新按钮.cmd](连接更新按钮.cmd)，再打开生成的页面。注册范围仅限当前 Windows 用户，移动目录或更换 Python 后需要重新连接。可用 [取消更新按钮连接.cmd](取消更新按钮连接.cmd) 解除。
+
+**所有订阅采集均由用户手动触发。** 打开网页、按 F5、启动浏览器都不会在后台更新订阅。一次任务开始后，即使关闭网页，它也会继续运行到结束。无需常驻 Web 服务或定时任务。
+
+## 可以做什么
+
+| 使用场景 | 入口 | 结果和限制 |
+| --- | --- | --- |
+| 每天快速浏览 | 今日速览、精选简报 | 八频道各选一条，另有 8 条速览和 20 条精读。关联报道保留各自出处 |
+| 找到值得阅读的资料 | 动态库、趋势监控 | 可搜索、筛选、查看条目分项和热词趋势。分数衡量阅读优先级，不能证明内容真实 |
+| 发现开源项目 | GitHub 热榜 | 日、周、月榜沿用 Trending 顺序。总榜按累计 Star 排序，另有 AI 项目推荐和仓库评测 |
+| 追踪一个问题 | 课题追踪 | 对比已打开的采集快照，保留时间线、未读变化、证据和阶段结论 |
+| 弄懂一篇论文 | 深度研究 | 区分摘要、网页正文、PDF 页码和原文摘录。可以补检第二轮，遇到访问限制时标明可读范围 |
+| 组织个人资料 | 收件箱、知识库 | 收藏、稍后读、笔记、手动关联、保存资料快照，按需导出 |
+| 跨资料提问 | AI 问答 | 选择材料并核对预览后再发送给 DeepSeek。未配置密钥时仍能使用本地阅读流程 |
+
+随仓库提供 **228 个采集入口，默认启用 226 个**，覆盖科技、商业、产品设计、科学、学习、股票、AI 和 GitHub。入口包括同一机构的多个栏目和主题检索，成功数量取决于当次访问情况。参考 [Horizon 来源对照](来源对照.md) 和 [内置配置统计方法](docs/collection-and-ranking.md#来源清单如何展开)。
+
+## 处理流程
+
+```mermaid
+flowchart LR
+    A["手动更新"] --> B["订阅源与公开接口"]
+    B --> C["解析、归档、合并出处"]
+    C --> D["评分与事件归组"]
+    D --> E["HTML 工作台"]
+    D --> F["Markdown 简报和榜单"]
+    E --> G["追踪课题与个人知识库"]
+    E --> H["按需检索和全文阅读"]
+    H --> G
+    G --> I["用户选材并确认"]
+    I --> J["DeepSeek 问答"]
+```
+
+- **采集与归档**。常规资料保留最近 30 天，GitHub 累计榜单单独处理。单源失败时尽量保留有效历史。全轮没有得到可用数据时保留上次成果，查看 `data/last-error.json`。
+- **评分与去重**。按统一链接、明确的论文编号和满足条件的相同长标题合并，保留每个原始出处。总分 100，包括相关性 30、实用线索 20、资料依据 20、信息增量 15、时效 15。事件归组在资料去重之后执行。
+- **研究与问答**。日常更新主要处理标题、简介和来源元数据。深度研究按问题获取可访问的原文，记录读到的内容。本地模型负责可选的摘要与精读，DeepSeek 负责用户主动提交的问答。
+
+## 按需启用模型与 PDF
+
+| 功能 | 配置 | 缺少依赖时 |
+| --- | --- | --- |
+| 多语言语义评分 | Windows 运行 `.\run.cmd install`，或执行 `python -X utf8 -B install_model.py` | 自动采用规则评分，可在分项里查看实际方式 |
+| 网页与论文阅读 | HTML 解析内置。PDF 引擎按下面命令安装 | 仍可检索标题、摘要和可读网页。扫描件没有内置 OCR |
+| 本地摘要、研究解读 | 兼容的 `llama-server` 和 GGUF 模型，在「模型配置」里选择 | 保留已有摘要，研究可使用关键词和原文摘录 |
+| DeepSeek 问答 | Windows 双击 [设置DeepSeek.cmd](设置DeepSeek.cmd)，或使用 `DEEPSEEK_API_KEY` 环境变量 | 不会发起付费问答请求 |
+
+```powershell
+python -m pip install --target .engine/fulltext -r requirements-pdf.txt
+```
+
+评分安装器将模型文件和 Python 依赖放在 `.engine/`，校验下载文件的大小和 SHA-256。量化模型使用 AVX2，安装前请检查处理器和 Python 环境。安装完成后可用 `python -X utf8 -B radar.py --build` 重算已采集资料。
+
+| 可选环境变量 | 用途 |
+| --- | --- |
+| `RADAR_PY` | Windows 脚本优先使用的 Python 可执行文件完整路径。未设置时依次检查项目 `.venv`、uv 已安装的 3.10、Windows 的 `py -3` 和 PATH 中的 `python` |
+| `RADAR_LLAMA_SERVER` | 指定推理程序的路径。默认查找 Ollama 安装目录、PATH 和项目内 `.engine/llama-server.exe` |
+| `RADAR_GGUF` | 指定自动模式优先使用的 GGUF 文件。其他候选模型可放在 `.engine/gguf/` |
+| `OLLAMA_MODELS` | 指定 Ollama 模型目录。未指定时从用户目录下的 `.ollama/models` 查找 |
+| `DEEPSEEK_API_KEY` | 用于问答。Windows 设置窗口保存的本机密钥优先，勿把密钥写入仓库 |
+
+## 常用命令和输出
+
+| 命令 | 作用 |
+| --- | --- |
+| `python radar.py` | 联网更新一次，生成文件后退出 |
+| `python radar.py --build` | 以已有采集时间重建工作台、简报、榜单，不重新采集 |
+| `python radar.py --build --summarize` | 重建时调用本地生成模型补齐缺失摘要 |
+| `python subscriptions.py` | 管理自定义订阅。验证新订阅会访问对应地址 |
+| `.\run.cmd connect` / `.\run.cmd disconnect` | 注册或解除当前目录专属的 Windows 页面操作入口 |
+
+打开 `ai-radar.html` 阅读工作台。Markdown 输出包括 `今日速览.md`、`本周简报.md`、`GitHub周榜.md` 和 `GitHub总榜.md`。排查结果时先看 `data/status.json`，再用 `data/ratings.json` 中的 `uid` 关联 `data/items.json` 和所有原始出处。
+
+## 代码导读与技术文档
+
+| 想了解的问题 | 从这里读起 |
+| --- | --- |
+| 如何使用各页面、订阅、备份和迁移？ | [用户手册](使用说明.md) |
+| 一轮更新怎样执行？数据写到哪里？Windows 浏览器怎样调用 Python？ | [系统架构、数据契约与交互时序](docs/architecture.md) · [radar.py](radar.py) · [workbench_link.py](workbench_link.py) |
+| 怎么添加信息源、手算一条评分、解释榜单名次？ | [采集、评分与榜单](docs/collection-and-ranking.md) · [feeds.py](feeds.py) · [scoring.py](scoring.py) · [weekly.py](weekly.py) |
+| 怎样判断研究实际读了多少全文？哪些内容会发给模型？ | [深度研究、全文阅读与问答](docs/research-and-qa.md) · [research.py](research.py) · [deepseek_qa.py](deepseek_qa.py) |
+| 在哪里改前端？ | [页面模板](desk.html) · [收件箱](inbox.js) · [追踪](tracking.js) · [知识库](knowledge.js)。修改模板或脚本后用 `--build` 重新生成页面 |
+
+## 开发与验证
+
+在独立工作副本里先生成示例，再运行下列命令。前端测试使用 Node.js 内置测试运行器，无需安装 npm 依赖。
+
+```powershell
+python -X utf8 -B radar.py --snapshot examples/demo-snapshot.json
+python -X utf8 -B radar.py --build
+python -X utf8 -B -m unittest discover -v
+node --test test_sourcecenter.js test_tracking.js
+```
+
+测试覆盖采集异常、重复资料、排名、评分、正文解析、问答桥接和浏览器状态恢复。缺少快照、模型、PDF 引擎或 Windows 专用能力时，部分测试会标记为跳过。测试使用模拟响应，不能据此推断所有外部来源当前都能访问。
+
+## 个人数据与备份
+
+- 浏览器中的收藏、笔记、课题、研究报告和知识关联需要分别备份。更换浏览器、移动项目或清理网站数据前，先从对应页面导出。个人导出文件通常为明文。
+- `ai-radar.html` 内嵌本轮资料，`data/` 还可能包含订阅、最近一次研究结果、密钥密文和本机连接凭据。请勿直接分享工作目录。Git 默认排除这些内容、模型、运行日志和生成简报。
+- 联网更新会访问已启用的来源。联网研究会把检索词发送到相应检索服务。向 DeepSeek 发送前请检查问题、材料和私人笔记。公开网页可能过期或只提供摘要，重要结论请回到原文核对。

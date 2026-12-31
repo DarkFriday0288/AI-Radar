@@ -1,0 +1,24 @@
+{
+  "股票": [
+    [
+      "Google 新闻 · A股市场",
+      "https://news.google.com/rss/search?q=%28A%E8%82%A1+OR+%E6%B2%AA%E6%B7%B1%29+%28%E6%94%B6%E7%9B%98+OR+%E4%B8%8A%E5%B8%82%E5%85%AC%E5%8F%B8%29+when%3A7d&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans"
+    ],
+    [
+      "Google 新闻 · 港股市场",
+      "https://news.google.com/rss/search?q=%28%E6%B8%AF%E8%82%A1+OR+%E6%81%92%E7%94%9F%E6%8C%87%E6%95%B8%29+%28%E6%94%B6%E5%B8%82+OR+%E4%B8%8A%E5%B8%82%E5%85%AC%E5%8F%B8%29+when%3A7d&hl=zh-HK&gl=HK&ceid=HK%3Azh-Hant"
+    ],
+    [
+      "Google 新闻 · 美股市场",
+      "https://news.google.com/rss/search?q=%28%E7%BE%8E%E8%82%A1+OR+%E7%BA%B3%E6%96%AF%E8%BE%BE%E5%85%8B%29+%28%E6%94%B6%E7%9B%98+OR+%E8%B4%A2%E6%8A%A5%29+when%3A7d&hl=zh-CN&gl=CN&ceid=CN%3Azh-Hans"
+    ],
+    [
+      "英为财情 · 股市",
+      "https://cn.investing.com/rss/news_25.rss"
+    ],
+    [
+      "美国证监会 · 监管新闻",
+      "https://www.sec.gov/news/pressreleases.rss"
+    ]
+  ]
+}

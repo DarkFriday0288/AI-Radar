@@ -1,0 +1,70 @@
+{
+  "中文资讯": [
+    ["新智元", "新闻", "feed", "https://wechat2rss.xlab.app/feed/ede30346413ea70dbef5d485ea5cbb95cca446e7.xml"],
+    ["AIHOT 日报", "新闻", "feed", "https://aihot.news/feed/daily.xml"]
+  ],
+  "工程与社区": [
+    ["vLLM Blog", "技术", "feed", "https://vllm.ai/blog/rss.xml"],
+    ["NVIDIA CUDA Technical Blog", "技术", "feed", "https://developer.nvidia.com/blog/tag/cuda/feed/"],
+    ["X · @karpathy（Google 索引）", "技术", "index", "https://news.google.com/rss/search?q=site%3Ax.com%2Fkarpathy%2Fstatus+when%3A30d&hl=en-US&gl=US&ceid=US%3Aen", {"limit": 10}],
+    ["X · @ylecun（Google 索引）", "技术", "index", "https://news.google.com/rss/search?q=site%3Ax.com%2Fylecun%2Fstatus+when%3A30d&hl=en-US&gl=US&ceid=US%3Aen", {"limit": 10}],
+    ["Bluesky · 开源大模型（Google 索引）", "技术", "index", "https://news.google.com/rss/search?q=site%3Absky.app+%22open+source+LLM%22+when%3A30d&hl=en-US&gl=US&ceid=US%3Aen", {"limit": 30}],
+    ["Reddit · r/MachineLearning（Google 索引）", "技术", "index", "https://news.google.com/rss/search?q=site%3Areddit.com%2Fr%2FMachineLearning%2F+when%3A30d&hl=en-US&gl=US&ceid=US%3Aen", {"limit": 15}],
+    ["Reddit · r/LocalLLaMA（Google 索引）", "技术", "index", "https://news.google.com/rss/search?q=site%3Awww.reddit.com%2Fr%2FLocalLLaMA%2F+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen", {"limit": 15}],
+    ["Bluesky · 开源大模型（API）", "技术", "bluesky", "https://public.api.bsky.app/xrpc/app.bsky.feed.searchPosts?q=open%20source%20LLM&lang=en&sort=latest&limit=30", {"enabled": false}]
+  ],
+  "商业": [
+    ["SemiAnalysis", "文章", "feed", "https://newsletter.semianalysis.com/feed"],
+    ["CNBC Finance", "文章", "feed", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664"]
+  ],
+  "学习": [
+    ["Sean Goedecke", "文章", "feed", "https://www.seangoedecke.com/rss.xml"],
+    ["Brendan Gregg", "文章", "feed", "https://www.brendangregg.com/blog/rss.xml"],
+    ["Reddit · r/webdev（Google 索引）", "文章", "index", "https://news.google.com/rss/search?q=site%3Awww.reddit.com%2Fr%2Fwebdev%2Fcomments%2F+when%3A7d&hl=en-US&gl=US&ceid=US%3Aen", {"limit": 15}],
+    ["Reddit · r/javascript（Google 索引）", "文章", "index", "https://news.google.com/rss/search?q=site%3Areddit.com%2Fr%2Fjavascript%2F+when%3A30d&hl=en-US&gl=US&ceid=US%3Aen", {"limit": 10}],
+    ["Reddit · r/ProgrammingLanguages（Google 索引）", "文章", "index", "https://news.google.com/rss/search?q=site%3Areddit.com%2Fr%2FProgrammingLanguages%2F+when%3A30d&hl=en-US&gl=US&ceid=US%3Aen", {"limit": 15}],
+    ["Reddit · r/rust（Google 索引）", "文章", "index", "https://news.google.com/rss/search?q=site%3Awww.reddit.com%2Fr%2Frust%2Fcomments%2F+when%3A7d&hl=en-US&gl=US&ceid=US%3Aen", {"limit": 15}],
+    ["Reddit · r/commandline（Google 索引）", "文章", "index", "https://news.google.com/rss/search?q=site%3Awww.reddit.com%2Fr%2Fcommandline%2Fcomments%2F+when%3A30d&hl=en-US&gl=US&ceid=US%3Aen", {"limit": 10}]
+  ],
+  "科技": [
+    ["LWN.net", "文章", "feed", "https://lwn.net/headlines/rss"],
+    ["Krebs on Security", "文章", "feed", "https://krebsonsecurity.com/feed/"],
+    ["Schneier on Security", "文章", "feed", "https://www.schneier.com/feed/atom/"],
+    ["Hackaday", "文章", "feed", "https://hackaday.com/feed/"],
+    ["Hacker News · 首页热门", "文章", "hn", "https://hn.algolia.com/api/v1/search?tags=front_page&numericFilters=points%3E99&hitsPerPage=30"],
+    ["Telegram · 在花频道", "文章", "telegram", "https://t.me/s/zaihuapd", {"account": "zaihuapd", "limit": 20}],
+    ["Bluesky · @bsky.app", "文章", "bluesky", "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=bsky.app&filter=posts_no_replies&limit=30", {"account": "bsky.app"}],
+    ["Mastodon · @Gargron", "文章", "mastodon", "https://mastodon.social/api/v1/accounts/1/statuses?limit=40&exclude_replies=true&exclude_reblogs=true", {"account": "Gargron"}],
+    ["Mastodon · #opensource", "文章", "mastodon", "https://mastodon.social/api/v1/timelines/tag/opensource?limit=40", {"language": "en"}],
+    ["Reddit · r/linux（Google 索引）", "文章", "index", "https://news.google.com/rss/search?q=site%3Awww.reddit.com%2Fr%2Flinux%2Fcomments%2F+when%3A30d&hl=en-US&gl=US&ceid=US%3Aen", {"limit": 15}],
+    ["Reddit · r/netsec（Google 索引）", "文章", "index", "https://news.google.com/rss/search?q=site%3Areddit.com%2Fr%2Fnetsec%2F+when%3A30d&hl=en-US&gl=US&ceid=US%3Aen", {"limit": 15}],
+    ["Reddit · r/robotics（Google 索引）", "文章", "index", "https://news.google.com/rss/search?q=site%3Awww.reddit.com%2Fr%2Frobotics%2Fcomments%2F+when%3A30d&hl=en-US&gl=US&ceid=US%3Aen", {"limit": 15}],
+    ["Reddit · r/embedded（Google 索引）", "文章", "index", "https://news.google.com/rss/search?q=site%3Areddit.com%2Fr%2Fembedded%2F+when%3A30d&hl=en-US&gl=US&ceid=US%3Aen", {"limit": 15}],
+    ["Reddit · u/iamthatis（Google 索引）", "文章", "index", "https://news.google.com/rss/search?q=site%3Areddit.com%2Fuser%2Fiamthatis%2F+when%3A30d&hl=en-US&gl=US&ceid=US%3Aen", {"limit": 10}]
+  ],
+  "产品设计": [
+    ["CSS-Tricks", "文章", "feed", "https://css-tricks.com/feed/"]
+  ],
+  "科学": [
+    ["Nature · Crossref 期刊索引", "文章", "crossref", "https://api.crossref.org/journals/0028-0836/works?sort=published&order=desc&rows=60&select=title,DOI,published,published-online,abstract&filter=until-pub-date:{today}"],
+    ["Reddit · r/science（Google 索引）", "文章", "index", "https://news.google.com/rss/search?q=site%3Awww.reddit.com%2Fr%2Fscience%2Fcomments%2F+when%3A7d&hl=en-US&gl=US&ceid=US%3Aen", {"limit": 15}]
+  ],
+  "股票": [
+    ["Yahoo 财经 · 美股科技七巨头", "文章", "feed", "https://feeds.finance.yahoo.com/rss/2.0/headline?s=AAPL,MSFT,NVDA,GOOGL,AMZN,META,TSLA&region=US&lang=en-US"]
+  ],
+  "GitHub 版本": [
+    ["astral-sh/uv", "项目", "release", "https://github.com/astral-sh/uv/releases.atom"],
+    ["triton-lang/triton", "项目", "release", "https://github.com/triton-lang/triton/releases.atom"],
+    ["rust-lang/rust", "项目", "release", "https://github.com/rust-lang/rust/releases.atom"],
+    ["ziglang/zig", "项目", "release", "https://github.com/ziglang/zig/releases.atom"],
+    ["neovim/neovim", "项目", "release", "https://github.com/neovim/neovim/releases.atom"]
+  ],
+  "GitHub 动态": [
+    ["GitHub · @karpathy", "项目", "ghactivity", "https://api.github.com/users/karpathy/events/public?per_page=50", {"account": "karpathy", "limit": 10}],
+    ["GitHub · @torvalds", "项目", "ghactivity", "https://api.github.com/users/torvalds/events/public?per_page=50", {"account": "torvalds", "limit": 10}]
+  ],
+  "区域新闻索引": [
+    ["Google 新闻 · 英文人工智能", "新闻", "newsrss", "https://news.google.com/rss/search?q=%22artificial+intelligence%22+when%3A7d&hl=en-US&gl=US&ceid=US%3Aen"],
+    ["GDELT · 人工智能", "新闻", "gdelt", "https://api.gdeltproject.org/api/v2/doc/doc?query=%22artificial%20intelligence%22&mode=ArtList&format=json&maxrecords=75&timespan=3d&sort=datedesc", {"enabled": false}]
+  ]
+}

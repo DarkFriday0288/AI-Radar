@@ -1,0 +1,46 @@
+{
+  "科技": [
+    ["cnBeta", "https://www.cnbeta.com.tw/backend.php"],
+    ["超能网", "https://www.expreview.com/rss.php"],
+    ["小众软件", "https://www.appinn.com/feed/"],
+    ["IEEE Spectrum", "https://spectrum.ieee.org/feeds/feed.rss"],
+    ["The Verge", "https://www.theverge.com/rss/index.xml"],
+    ["Ars Technica", "https://feeds.arstechnica.com/arstechnica/index"]
+  ],
+  "商业": [
+    ["经济观察网", "https://www.eeo.com.cn/rss.xml"],
+    ["TechOrange", "https://buzzorange.com/techorange/feed/"],
+    ["BBC Business", "https://feeds.bbci.co.uk/news/business/rss.xml"],
+    ["Financial Times", "https://www.ft.com/rss/home"],
+    ["The Economist · 商业", "https://www.economist.com/business/rss.xml"],
+    ["Stratechery", "https://stratechery.com/feed/"],
+    ["Fortune", "https://fortune.com/feed/"]
+  ],
+  "产品设计": [
+    ["人人都是产品经理", "https://www.woshipm.com/feed"],
+    ["Nielsen Norman Group", "https://www.nngroup.com/feed/rss/"],
+    ["Smashing Magazine", "https://www.smashingmagazine.com/feed/"],
+    ["Figma Blog", "https://www.figma.com/blog/feed/atom.xml"],
+    ["UX Collective", "https://uxdesign.cc/feed"],
+    ["Lenny’s Newsletter", "https://www.lennysnewsletter.com/feed"],
+    ["FLiPER 生活艺文", "https://flipermag.com/feed/"]
+  ],
+  "科学": [
+    ["科学网 · 论文", "https://www.sciencenet.cn/xml/paper.aspx?di=0"],
+    ["泛科学", "https://pansci.asia/feed"],
+    ["Quanta Magazine", "https://www.quantamagazine.org/feed/"],
+    ["NASA", "https://www.nasa.gov/feed/"],
+    ["Science News", "https://www.sciencenews.org/feed"],
+    ["MIT News", "https://news.mit.edu/rss/feed"],
+    ["ScienceDaily", "https://www.sciencedaily.com/rss/all.xml"]
+  ],
+  "学习": [
+    ["张鑫旭 · 前端", "https://www.zhangxinxu.com/wordpress/feed/"],
+    ["晚晴幽草轩", "https://www.jeffjade.com/atom.xml"],
+    ["博客园精选", "https://feed.cnblogs.com/blog/sitehome/rss"],
+    ["Open Culture", "https://www.openculture.com/feed"],
+    ["阅读前哨站", "https://readingoutpost.com/feed/"],
+    ["freeCodeCamp", "https://www.freecodecamp.org/news/rss/"],
+    ["The Learning Scientists", "https://www.learningscientists.org/blog?format=rss"]
+  ]
+}

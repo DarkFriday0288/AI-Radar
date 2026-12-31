@@ -1,0 +1,113 @@
+#radar-research-desk .pulse-wrap {
+  --pulse-ink:var(--rd-blue);
+  --pulse-soft:color-mix(in srgb,var(--pulse-ink) 9%,var(--rd-paper));
+  font-variant-numeric:tabular-nums;
+  color:var(--rd-text);
+  overflow-wrap:anywhere;
+}
+#radar-research-desk .pulse-wrap[data-section=terms] {--pulse-ink:var(--rd-teal)}
+#radar-research-desk .pulse-head,
+#radar-research-desk .pulse-selected,
+#radar-research-desk .pulse-sub,
+#radar-research-desk .pulse-meta,
+#radar-research-desk .pulse-article-head,
+#radar-research-desk .pulse-article-tools,
+#radar-research-desk .pulse-pager {display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+#radar-research-desk .pulse-head p,
+#radar-research-desk .pulse-note,
+#radar-research-desk .pulse-sub,
+#radar-research-desk .pulse-pager,
+#radar-research-desk .pulse-meta {font-size:12px;line-height:1.65;color:var(--rd-faint)}
+#radar-research-desk .pulse-meta span:last-child {white-space:nowrap}
+#radar-research-desk .pulse-periods {display:flex;align-items:center;gap:2px;padding:3px;background:var(--rd-aside);border:1px solid var(--rd-rule);border-radius:10px}
+#radar-research-desk .pulse-period {padding:6px 14px;min-height:32px;white-space:nowrap;color:var(--rd-copy);font-size:13px;font-weight:560;border-radius:7px}
+#radar-research-desk .pulse-period[aria-pressed=true] {background:var(--rd-btn);color:var(--rd-onbtn)}
+#radar-research-desk .pulse-main {margin-top:20px;display:grid;grid-template-columns:minmax(263px,36%) minmax(0,1fr);gap:clamp(14px,2.6cqw,34px);align-items:start;border-top:1px solid var(--rd-rule);padding-top:18px}
+#radar-research-desk .pulse-rank {min-width:0;padding-right:clamp(14px,2.5cqw,28px);border-right:1px solid var(--rd-rule)}
+#radar-research-desk .pulse-tabs {display:flex;align-items:stretch;gap:20px;margin-bottom:9px;border-bottom:1px solid var(--rd-rule)}
+#radar-research-desk .pulse-tab {font-size:14px;min-height:37px;color:var(--rd-faint);font-weight:550;padding:0 1px 6px;border-bottom:2px solid transparent}
+#radar-research-desk .pulse-tab[aria-pressed=true] {font-weight:650;border-color:var(--pulse-ink);color:var(--pulse-ink)}
+#radar-research-desk .pulse-labels,
+#radar-research-desk .pulse-row {display:grid;grid-template-columns:2ch minmax(0,1fr) minmax(42px,23%) minmax(32px,14%);gap:8px;align-items:center;padding:5px 8px;text-align:left}
+#radar-research-desk .pulse-labels {font-size:11.5px;color:var(--rd-faint)}
+#radar-research-desk .pulse-labels span:first-child {grid-column:1/3}
+#radar-research-desk .pulse-labels span:nth-child(2) {text-align:center;white-space:nowrap}
+#radar-research-desk .pulse-labels span:last-child,
+#radar-research-desk .pulse-row b {text-align:right}
+#radar-research-desk .pulse-row {width:100%;min-height:46px;border-radius:8px;color:var(--rd-copy);font-size:13px;line-height:1.4}
+#radar-research-desk .pulse-name {font-size:13.5px;font-weight:530;min-width:0;overflow-wrap:anywhere}
+#radar-research-desk .pulse-number {color:var(--rd-faint);font-size:12px}
+#radar-research-desk .pulse-row b {font-size:13px;font-weight:630}
+#radar-research-desk .pulse-row[aria-pressed=true] {background:var(--pulse-soft);color:var(--pulse-ink)}
+#radar-research-desk .pulse-row[aria-pressed=true] .pulse-name {font-weight:660}
+#radar-research-desk .pulse-row[aria-pressed=true] .pulse-number {color:inherit}
+#radar-research-desk .pulse-plot {display:block;min-width:0;color:var(--pulse-ink);position:relative}
+#radar-research-desk .pulse-spark {height:21px;opacity:.78}
+#radar-research-desk .pulse-rank>.pulse-pager {margin-top:10px;justify-content:flex-end}
+#radar-research-desk .pulse-page {font-size:12px;color:var(--rd-blue);min-height:28px;padding:4px 8px;background:var(--rd-fill);border-radius:6px}
+#radar-research-desk .pulse-page:disabled {opacity:.48}
+#radar-research-desk .pulse-related {margin-top:18px;padding-top:13px;border-top:1px solid var(--rd-rule)}
+#radar-research-desk .pulse-related h3,
+#radar-research-desk .pulse-article-head h3 {font-size:14px;font-weight:650}
+#radar-research-desk .pulse-chips {display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+#radar-research-desk .pulse-chip {background:var(--rd-aside);color:var(--rd-copy);border-radius:7px;font-size:12px;min-height:29px;padding:5px 9px;max-width:100%;overflow-wrap:anywhere}
+#radar-research-desk .pulse-detail {min-width:0}
+#radar-research-desk .pulse-selected h3 {font-size:19px;font-weight:680;line-height:1.45}
+#radar-research-desk .pulse-base {color:var(--rd-copy);font-size:12px;font-weight:520}
+#radar-research-desk .pulse-stats {font-size:13px;color:var(--rd-copy);margin-top:2px}
+#radar-research-desk .pulse-stats b {color:var(--pulse-ink);font-size:15px;font-weight:660}
+#radar-research-desk .pulse-series {margin:13px 0 18px;padding:12px 14px 11px;background:var(--rd-aside);border-radius:12px}
+#radar-research-desk .pulse-graph {height:clamp(60px,7.6cqw,86px);margin:14px 0 7px}
+#radar-research-desk .pulse-dot {position:absolute;background:var(--pulse-ink);width:6px;height:6px;border-radius:50%;transform:translate(-50%,50%)}
+#radar-research-desk .pulse-axis {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;text-align:center;color:var(--rd-faint);font-size:11.5px}
+#radar-research-desk .pulse-axis b {display:block;color:var(--rd-text);font-weight:580;font-size:12.5px}
+#radar-research-desk .pulse-article-head {margin-bottom:7px}
+#radar-research-desk .pulse-article {padding:12px 0;border-top:1px solid var(--rd-rule)}
+#radar-research-desk .pulse-article:last-child {padding-bottom:0}
+#radar-research-desk .pulse-article .pulse-title {font-weight:620;font-size:14px;line-height:1.62;margin:4px 0}
+#radar-research-desk .pulse-link {color:var(--rd-text)}
+#radar-research-desk .pulse-article .pulse-summary {font-size:12.5px;color:var(--rd-copy);line-height:1.68;margin:5px 0}
+#radar-research-desk .pulse-article-tools {margin-top:6px}
+#radar-research-desk .pulse-article-tools details[open] {flex-basis:100%}
+#radar-research-desk .pulse-empty {background:var(--rd-aside);border-radius:10px;text-align:center;font-size:13px;padding:28px 14px;color:var(--rd-faint)}
+#radar-research-desk .pulse-wrap .pulse-note {border-top:1px solid var(--rd-rule);padding-top:12px;margin-top:17px}
+@media (hover:hover){
+  #radar-research-desk .pulse-row[aria-pressed=false]:hover,
+  #radar-research-desk .pulse-chip:hover {color:var(--pulse-ink);background:var(--pulse-soft)}
+  #radar-research-desk .pulse-link:hover {text-decoration:underline;color:var(--pulse-ink)}
+}
+@container radar (max-width:695px){
+  #radar-research-desk .pulse-main {grid-template-columns:minmax(0,1fr);gap:15px;padding-top:10px;margin-top:15px}
+  #radar-research-desk .pulse-rank {border:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+  #radar-research-desk .pulse-row {grid-template-columns:minmax(0,1fr) 38px;gap:4px;font-size:12px;padding:7px 8px}
+  #radar-research-desk .pulse-row .pulse-spark {grid-column:1/-1;grid-row:2;height:17px}
+  #radar-research-desk .pulse-row b {grid-row:1;grid-column:2;font-size:12px}
+  #radar-research-desk .pulse-number,
+  #radar-research-desk .pulse-labels {display:none}
+  #radar-research-desk .pulse-row[aria-pressed=false] {background:var(--rd-aside)}
+  #radar-research-desk .pulse-name {font-size:12px}
+  #radar-research-desk .pulse-rank>.pulse-pager,
+  #radar-research-desk .pulse-tabs,
+  #radar-research-desk .pulse-related {grid-column:1/-1}
+  #radar-research-desk .pulse-tabs,
+  #radar-research-desk .pulse-rank>.pulse-pager {margin:0}
+  #radar-research-desk .pulse-related {display:none}
+  #radar-research-desk .pulse-series {padding-inline:7px}
+  #radar-research-desk .pulse-axis {font-size:11px}
+  #radar-research-desk .pulse-sub {font-size:11px}
+  #radar-research-desk .pulse-period {padding-inline:8px}
+  #radar-research-desk .pulse-head {gap:10px}
+}
+@container radar (max-width:420px){
+  #radar-research-desk .pulse-axis span {white-space:nowrap;letter-spacing:-.35px}
+  #radar-research-desk .pulse-row {grid-template-columns:minmax(0,1fr) auto}
+  #radar-research-desk .pulse-head>div:first-child {width:100%}
+  #radar-research-desk .pulse-periods {width:100%}
+  #radar-research-desk .pulse-period {flex:1}
+}
+@media (pointer:coarse) {
+  #radar-research-desk .pulse-period,
+  #radar-research-desk .pulse-chip,
+  #radar-research-desk .pulse-tab,
+  #radar-research-desk .pulse-page {min-height:44px}
+}

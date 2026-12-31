@@ -1,0 +1,50 @@
+{
+  "AI": {
+    "halfLifeHours": 120,
+    "limit": 6,
+    "focus": "新能力解决了什么问题？看实测结果、成本与局限。",
+    "signals": ["评测|实测|基准|benchmark|evaluation", "推理|部署|训练|inference|training", "论文|复现|数据集|dataset|reproducib", "成本|局限|限制|cost|limitation"]
+  },
+  "GitHub": {
+    "halfLifeHours": 168,
+    "limit": 4,
+    "focus": "先看版本变化和实际用法，再看部署与兼容性。",
+    "signals": ["发布|版本|release|changelog", "示例|入门|教程|example|tutorial", "兼容|迁移|compatib|migration", "本地|部署|安装|local|deploy|install"]
+  },
+  "科技": {
+    "halfLifeHours": 96,
+    "limit": 3,
+    "focus": "关注性能、功耗和可靠性，区分测试与厂商预告。",
+    "signals": ["测试|实测|评测|benchmark|review", "性能|算力|速度|效率|performance", "能耗|续航|功耗|battery|energy", "故障|修复|召回|repair|recall"]
+  },
+  "商业": {
+    "halfLifeHours": 72,
+    "limit": 3,
+    "focus": "追踪财报、资金流向与经营效率，关注变化的原因。",
+    "signals": ["财报|营收|利润|earnings|revenue", "成本|定价|毛利|cost|pricing", "增长|份额|同比|growth", "收购|并购|融资|funding|acquisition"]
+  },
+  "产品设计": {
+    "halfLifeHours": 240,
+    "limit": 3,
+    "focus": "优先看用户需求如何验证，设计改动能否衡量。",
+    "signals": ["用户|客户|需求|user|customer", "验证|实验|调研|访谈|research|experiment", "交互|无障碍|原型|interaction|accessibility", "留存|付费|转化|retention|conversion"]
+  },
+  "科学": {
+    "halfLifeHours": 336,
+    "limit": 3,
+    "focus": "找原始研究，关注观察方法、实验结果和证据边界。",
+    "signals": ["研究|论文|study|research", "实验|样本|观测|experiment|observation", "发现|揭示|测量|discovery|measurement", "证据|验证|复现|evidence|replication"]
+  },
+  "学习": {
+    "halfLifeHours": 504,
+    "limit": 3,
+    "focus": "优先选有具体步骤、示例、练习与复盘的材料。",
+    "signals": ["入门|从零|指南|教程|guide|tutorial", "实践|实战|示例|案例|example|case study", "练习|作业|课程|exercise|course", "复盘|清单|反模式|checklist|lesson"]
+  },
+  "股票": {
+    "halfLifeHours": 36,
+    "limit": 3,
+    "focus": "对照公告、业绩与市场变化，核对数据的时间和口径。",
+    "signals": ["公告|披露|filing|disclosure", "业绩|财报|营收|净利润|earnings|revenue", "增持|回购|分红|dividend|buyback", "收盘|成交额|指数|index|volume"]
+  }
+}

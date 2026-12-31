@@ -1,0 +1,173 @@
+<!-- Installed locally, separate from the static conversation preview and portable data. -->
+<style>
+#radar-research-desk .mu-tools{margin-left:auto;display:flex;align-items:center;gap:12px;flex:none}
+#radar-research-desk #mu-refresh{min-height:34px;border-radius:8px;font-size:13px;font-weight:600;line-height:1;white-space:nowrap;padding:0 13px;background:var(--rd-btn);color:var(--rd-onbtn)}
+#radar-research-desk #mu-refresh:is(:hover,:focus-visible){filter:brightness(1.09)}
+#radar-research-desk #mu-refresh:disabled{cursor:wait;opacity:.8}
+#radar-research-desk #mu-refresh:disabled svg{animation:mu-turn 1.35s linear infinite}
+#radar-research-desk #mu-notice{display:flex;align-items:center;gap:10px 16px;padding:12px 22px;flex-wrap:wrap;background:var(--rd-fill);color:var(--rd-copy);font-size:13px;border-bottom:1px solid var(--rd-rule)}
+#radar-research-desk #mu-notice[hidden],#radar-research-desk #mu-notice [hidden]{display:none}
+#radar-research-desk #mu-notice[data-kind=problem]{background:color-mix(in srgb,var(--rd-amber) 9%,var(--rd-paper))}
+#radar-research-desk #mu-notice[data-kind=success]{background:color-mix(in srgb,var(--rd-teal) 9%,var(--rd-paper))}
+#radar-research-desk #mu-head{color:var(--rd-blue);font-weight:620}
+#radar-research-desk [data-kind=success] #mu-head{color:var(--rd-teal)}
+#radar-research-desk [data-kind=problem] #mu-head{color:var(--rd-amber)}
+#radar-research-desk #mu-note{margin-left:9px}
+#radar-research-desk #mu-notice button{color:var(--rd-blue);font-size:13px;margin-left:auto;min-height:24px;white-space:nowrap}
+#mu-message{flex:1 1 240px}
+#mu-meter{flex:0 1 175px;height:6px;accent-color:var(--rd-btn);background:var(--rd-rule);border-radius:6px;border:none;overflow:hidden}
+#mu-meter::-webkit-progress-bar{background:var(--rd-rule)}
+#mu-meter::-webkit-progress-value{background:var(--rd-btn)}
+@keyframes mu-turn{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#radar-research-desk #mu-refresh:disabled svg{animation:none}}
+@container radar (min-width:696px) and (max-width:1000px){
+ #radar-research-desk .rd-top{gap:12px;padding-inline:14px}
+ #radar-research-desk .rd-nav{gap:10px}
+ #radar-research-desk .mu-tools #rd-clock{display:none}
+}
+@container radar (min-width:696px) and (max-width:805px){
+ #radar-research-desk .rd-nav button{font-size:12px}
+ #radar-research-desk .rd-nav{gap:7px}
+ #radar-research-desk .rd-nav .rd-num{display:none}
+ #radar-research-desk #mu-refresh{padding:0 9px;font-size:12px}
+}
+@container radar (max-width:480px){
+ #radar-research-desk .mu-tools #rd-clock{display:none}
+ #radar-research-desk #mu-notice{padding:10px 14px}
+ #radar-research-desk #mu-meter{flex-basis:100%}
+ #mu-message{flex-basis:180px}
+}
+@media(pointer:coarse){#radar-research-desk #mu-refresh{min-height:44px}}
+</style>
+<template id="mu-template">
+  <div class="mu-tools">
+    <button id="mu-refresh" type="button" aria-controls="mu-notice">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+        <path d="M20 10a8 8 0 0 0-14-3L3 10m0-6v6h6M4 14a8 8 0 0 0 14 3l3-3m0 6v-6h-6"/>
+      </svg><span>更新一次</span>
+    </button>
+  </div>
+  <div id="mu-notice" hidden>
+    <div id="mu-message" role="status" aria-live="polite" aria-atomic="true"><strong id="mu-head"></strong><span id="mu-note"></span></div>
+    <progress id="mu-meter" aria-label="当前阶段进度" hidden></progress>
+    <button type="button" id="mu-action" hidden></button>
+  </div>
+</template>
+<script src="data/workbench-link.js"></script>
+<script>
+(()=>{
+  'use strict';
+  const $=id=>document.getElementById(id);
+  const top=$('rd-clock').parentNode, template=$('mu-template').content;
+  const tools=template.querySelector('.mu-tools'),notice=template.querySelector('#mu-notice');
+  tools.prepend($('rd-clock'));top.append(tools);top.after(notice);
+  const refresh=$('mu-refresh'),action=$('mu-action'),meter=$('mu-meter');
+  const link=window.radarButton;
+  delete window.radarButton;
+  const connected=location.protocol==='file:'&&/^radar-desk-[0-9a-f]{12}$/.test(link?.scheme)&&/^[0-9a-f]{32}$/.test(link?.ticket);
+  $('radar-research-desk').dispatchEvent(new CustomEvent('radar-ready',{detail:connected?link:null}));
+  const sessionKey='radar.update.v1';
+  let job=null,checking=false,timer=0,nonce=0,received=0;
+  const num=x=>Number(x).toLocaleString('zh-CN');
+  function remember(value){
+    try{if(value)sessionStorage.setItem(sessionKey,JSON.stringify(value));else sessionStorage.removeItem(sessionKey)}catch{}
+  }
+  function busy(b){
+    refresh.disabled=b;refresh.querySelector('span').textContent=b?'更新中':'更新一次';
+    refresh.setAttribute('aria-busy',String(b));
+  }
+  function message(kind,heading,note,label='',fn=null){
+    notice.hidden=false;notice.dataset.kind=kind;
+    $('mu-head').textContent=heading;$('mu-note').textContent=note;
+    meter.hidden=true;action.hidden=!label;action.textContent=label;
+    action.onclick=fn||(()=>{notice.hidden=true});
+  }
+  function reset(){
+    clearTimeout(timer);job=null;received=0;busy(false);remember(null);
+  }
+  function finish(result){
+    reset();
+    const summary='本轮收到 '+num(result.new)+' 条新记录，'+num(result.ok)+' / '+num(result.total)+' 个入口正常，摘要覆盖 '+num(result.covered)+' / '+num(result.items)+' 条。';
+    const reload=()=>{remember({summary});location.reload()};
+    const draft=()=>!!$('rd-ib-editor')||Array.from(document.querySelectorAll('#rd-ib-watch input,input[type=search],#dr-q')).some(x=>x.value!==x.defaultValue);
+    if(draft()){
+      const check=()=>{
+        if($('rd-ib-editor')||document.querySelector('#rd-ib-watch input')?.value!==document.querySelector('#rd-ib-watch input')?.defaultValue){
+          $('mu-note').textContent='请先保存或关闭正在编辑的内容，再载入新资料。';return;
+        }
+        reload();
+      };
+      message('success','更新完成','为保留当前输入，暂未刷新。','载入新资料',check);
+    }else reload();
+  }
+  function showResult(row){
+    if(row.stage==='done'){finish(row);return}
+    if(row.stage==='busy'){
+      reset();message('problem','已有更新正在运行','本次未重复启动。完成后刷新页面即可查看结果。','知道了');return;
+    }
+    if(row.stage==='error'){
+      reset();
+      const msg=row.reason==='paused'?'全部来源已暂停，请到「信息源管理」恢复至少一个来源。':row.reason==='network'?'没有获得可用资料，请检查网络。':row.reason==='files'?'工作台文件无法写入，请检查目录权限。':'请稍后重试，或运行「更新一次.cmd」查看详细提示。';
+      message('problem','更新未完成',msg,'关闭');return;
+    }
+    const title={starting:'正在准备',sources:'采集信息源',market:'更新市场行情',score:'计算阅读评分',summary:'生成中文摘要',publish:'生成工作台和简报'}[row.stage]||'正在更新';
+    const measured=row.total>1;
+    message('active',title,measured?num(row.done)+' / '+num(row.total)+(row.stage==='sources'?' 个入口':' 条'):'可继续浏览当前资料。');
+    if(measured){meter.max=row.total;meter.value=row.done;meter.hidden=false}
+  }
+  // Read locally generated status files only while the user has a pending manual job.
+  function readStatus(name){
+    return new Promise(resolve=>{
+      const s=document.createElement('script');
+      s.src='data/manual-'+name+'.js?v='+Date.now()+'-'+(++nonce);
+      window.radarJob=null;
+      s.onload=s.onerror=()=>{
+        const result=window.radarJob;delete window.radarJob;s.remove();
+        resolve(result?.job===job?.id?result:null);
+      };
+      document.head.appendChild(s);
+    });
+  }
+  async function poll(){
+    if(!job||checking)return;
+    checking=true;
+    try{
+      const current=job;
+      const row=await readStatus('progress')||(!received&&await readStatus('busy'));
+      if(job!==current)return;
+      if(row&&row.at!==received){received=row.at;showResult(row)}
+      if(!job)return;
+      const elapsed=Date.now()-(received||job.start);
+      if(!received&&elapsed>60000){
+        reset();message('problem','未收到启动确认','如已取消，请再次点击「更新一次」。若没有弹窗，请运行「连接更新按钮.cmd」后重新打开工作台。','关闭');return;
+      }
+      if(received&&elapsed>600000){
+        reset();message('problem','进度暂时中断','请稍后刷新查看最新结果，或重新尝试一次。','关闭');return;
+      }
+      timer=setTimeout(poll,1100);
+    }finally{checking=false}
+  }
+  function waiting(){
+    busy(true);
+    message('active','等待启动','若浏览器询问，请确认打开本机更新程序。','停止等待',()=>{reset();notice.hidden=true});
+    timer=setTimeout(poll,700);
+  }
+  refresh.addEventListener('click',e=>{
+    if(!e.isTrusted||job)return;
+    if(!connected){
+      message('problem','需要连接本机','请在工作台文件夹中运行一次「连接更新按钮.cmd」，然后重新打开此页面。也可直接运行「更新一次.cmd」。','知道了');return;
+    }
+    const id=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
+    job={id,start:Date.now()};remember(job);waiting();
+    try{location.assign(link.scheme+'://refresh/'+link.ticket+'/'+id)}
+    catch{reset();message('problem','浏览器未打开更新程序','请在本机浏览器中打开工作台并允许启动应用。','关闭')}
+  });
+  try{
+    const prev=JSON.parse(sessionStorage.getItem(sessionKey));
+    if(prev?.summary){remember(null);message('success','更新完成',prev.summary,'关闭')}
+    else if(connected&&/^[a-f0-9]{32}$/.test(prev?.id)&&Date.now()-prev.start<3600000){
+      job=prev;waiting();
+    }
+  }catch{}
+})();
+</script>

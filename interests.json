@@ -1,0 +1,40 @@
+{
+  "智能体与工具调用": [
+    "大模型智能体在多步任务中调用工具、浏览网页、规划和协作的可靠性",
+    "LLM agents reasoning, multi-agent systems, MCP tools and autonomous workflows",
+    "Evaluating AI agent reliability, planning and task completion"
+  ],
+  "AI 编程": [
+    "编程智能体、代码生成、自动化测试、代码审查与软件工程效率评测",
+    "AI coding assistants and software engineering agents that generate, test and review code"
+  ],
+  "模型训练与推理": [
+    "语言模型的训练、强化学习、蒸馏、量化、推理部署和加速",
+    "Training and fine tuning large language models, reinforcement learning, distillation and attention",
+    "Optimizing inference latency and throughput, long context, KV cache and GPU memory"
+  ],
+  "文档与检索": [
+    "文档解析、OCR 表格抽取、知识库、长文档问答、向量数据库和检索增强生成",
+    "Retrieval augmented generation, text embeddings, document parsing, OCR and question answering"
+  ],
+  "多模态生成": [
+    "视觉、视频生成、图像编辑、多模态大模型和语音合成技术",
+    "Multimodal vision language models, image and video generation, speech recognition and synthesis"
+  ],
+  "机器人与世界模型": [
+    "具身智能、人形机器人、世界模型和自动驾驶技术的实验与应用",
+    "Robotics, world models, autonomous driving and embodied intelligence"
+  ],
+  "评测与安全": [
+    "模型评测基准、对照实验、可靠性、安全、幻觉与对齐",
+    "AI benchmarks and evaluation of language model performance, safety, robustness and hallucinations"
+  ],
+  "开源模型与工程": [
+    "开源人工智能项目发布模型权重、数据集、实用工具和复现代码",
+    "Open source AI projects, models, training data, developer tools and reproducible experiments"
+  ],
+  "产业与政策": [
+    "人工智能产品新发布、企业落地、商业机会、融资、算力芯片与监管政策",
+    "Artificial intelligence products, startup funding, AI infrastructure, chips, markets and regulation"
+  ]
+}

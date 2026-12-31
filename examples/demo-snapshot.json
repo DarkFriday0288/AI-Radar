@@ -1,0 +1,226 @@
+{
+  "示例 · 实验室笔记": {
+    "name": "示例 · 实验室笔记",
+    "mode": "feed",
+    "url": "https://example.org/feeds/research",
+    "group": "演示资料",
+    "status": "ok",
+    "attempted": "2026-04-14T16:00:00+08:00",
+    "success": "2026-04-14T16:00:00+08:00",
+    "seen": 2,
+    "latest": "2026-04-14T15:00:00+08:00",
+    "rows": [
+      {
+        "url": "https://example.org/radar/context",
+        "title": "把十轮对话装进端侧模型，怎样测量缓存的收益？",
+        "desc": "对比冷启动、首字延迟和连续对话功耗。为便于复算，实验使用相同提示词和上下文长度。此为合成示例。",
+        "kind": "论文",
+        "time": "2026-04-14T15:00:00+08:00",
+        "label": "示例"
+      },
+      {
+        "url": "https://example.org/radar/rag",
+        "title": "检索系统换了向量模型，旧索引还能用吗？",
+        "desc": "用一组固定问答分别测量召回率、延迟与重建成本，记录检索结果失败的原因。",
+        "kind": "技术",
+        "time": "2026-04-14T13:00:00+08:00",
+        "label": "示例"
+      }
+    ]
+  },
+  "示例 · 技术观察": {
+    "name": "示例 · 技术观察",
+    "mode": "feed",
+    "url": "https://example.org/feeds/tech",
+    "group": "科技",
+    "channel": "科技",
+    "status": "ok",
+    "attempted": "2026-04-14T16:00:00+08:00",
+    "success": "2026-04-14T16:00:00+08:00",
+    "seen": 2,
+    "latest": "2026-04-14T15:00:00+08:00",
+    "rows": [
+      {
+        "url": "https://example.org/radar/context",
+        "title": "把十轮对话装进端侧模型，怎样测量缓存的收益？",
+        "desc": "对比冷启动、首字延迟和连续对话功耗。为便于复算，实验使用相同提示词和上下文长度。此为合成示例。",
+        "kind": "论文",
+        "time": "2026-04-14T15:00:00+08:00",
+        "label": "示例"
+      },
+      {
+        "url": "https://example.org/radar/gpu",
+        "title": "笔记本本地推理的功耗测试清单",
+        "desc": "记录显存、温度和电量，比较三种计算精度，避免混用插电和电池模式。",
+        "kind": "文章",
+        "time": "2026-04-14T12:00:00+08:00",
+        "label": "示例"
+      }
+    ]
+  },
+  "示例 · 商业观察": {
+    "name": "示例 · 商业观察",
+    "mode": "feed",
+    "url": "https://example.org/feeds/business",
+    "group": "商业",
+    "channel": "商业",
+    "status": "ok",
+    "attempted": "2026-04-14T16:00:00+08:00",
+    "success": "2026-04-14T16:00:00+08:00",
+    "seen": 1,
+    "latest": "2026-04-14T14:00:00+08:00",
+    "rows": [
+      {
+        "url": "https://example.org/radar/cost",
+        "title": "按请求付费还是自建推理服务？",
+        "desc": "同一个月的总调用量，分布在高峰与平峰的成本不同。示例列出测算表应包含的字段。",
+        "kind": "文章",
+        "time": "2026-04-14T14:00:00+08:00",
+        "label": "示例"
+      }
+    ]
+  },
+  "示例 · 设计手记": {
+    "name": "示例 · 设计手记",
+    "mode": "feed",
+    "url": "https://example.org/feeds/design",
+    "group": "产品设计",
+    "channel": "产品设计",
+    "status": "ok",
+    "attempted": "2026-04-14T16:00:00+08:00",
+    "success": "2026-04-14T16:00:00+08:00",
+    "seen": 1,
+    "latest": "2026-04-14T14:00:00+08:00",
+    "rows": [
+      {
+        "url": "https://example.org/radar/empty",
+        "title": "搜索没有结果时，空白页能给出哪些线索？",
+        "desc": "把无匹配、筛选过窄和服务中断分别呈现，给出可撤销的操作。",
+        "kind": "文章",
+        "time": "2026-04-14T14:00:00+08:00",
+        "label": "示例"
+      }
+    ]
+  },
+  "示例 · 科学观察": {
+    "name": "示例 · 科学观察",
+    "mode": "feed",
+    "url": "https://example.org/feeds/lab",
+    "group": "科学",
+    "channel": "科学",
+    "status": "ok",
+    "attempted": "2026-04-14T16:00:00+08:00",
+    "success": "2026-04-14T16:00:00+08:00",
+    "seen": 1,
+    "latest": "2026-04-14T14:00:00+08:00",
+    "rows": [
+      {
+        "url": "https://example.org/radar/ocean",
+        "title": "如何从浮标数据中识别传感器漂移？",
+        "desc": "对比相邻观测点的时间序列，检查极端天气下的误差来源。",
+        "kind": "文章",
+        "time": "2026-04-14T14:00:00+08:00",
+        "label": "示例"
+      }
+    ]
+  },
+  "示例 · 学习笔记": {
+    "name": "示例 · 学习笔记",
+    "mode": "feed",
+    "url": "https://example.org/feeds/learn",
+    "group": "学习",
+    "channel": "学习",
+    "status": "ok",
+    "attempted": "2026-04-14T16:00:00+08:00",
+    "success": "2026-04-14T16:00:00+08:00",
+    "seen": 1,
+    "latest": "2026-04-14T14:00:00+08:00",
+    "rows": [
+      {
+        "url": "https://example.org/radar/review",
+        "title": "一周后再测一次，练习有没有迁移到新问题？",
+        "desc": "把重读笔记和闭卷回想分开记录，每组各做一道新题，比较解题过程。",
+        "kind": "文章",
+        "time": "2026-04-14T14:00:00+08:00",
+        "label": "示例"
+      }
+    ]
+  },
+  "示例 · 市场课堂": {
+    "name": "示例 · 市场课堂",
+    "mode": "feed",
+    "url": "https://example.org/feeds/markets",
+    "group": "股票",
+    "channel": "股票",
+    "status": "ok",
+    "attempted": "2026-04-14T16:00:00+08:00",
+    "success": "2026-04-14T16:00:00+08:00",
+    "seen": 1,
+    "latest": "2026-04-14T14:00:00+08:00",
+    "rows": [
+      {
+        "url": "https://example.org/radar/filing",
+        "title": "怎么读财报里的研发支出？",
+        "desc": "区分当期费用、资本化支出和现金流。使用虚构案例演示，未引用真实行情。",
+        "kind": "文章",
+        "time": "2026-04-14T14:00:00+08:00",
+        "label": "示例"
+      }
+    ]
+  },
+  "示例 · 开源周榜": {
+    "name": "示例 · 开源周榜",
+    "mode": "trending",
+    "url": "https://example.org/feeds/weekly",
+    "group": "演示资料",
+    "status": "ok",
+    "attempted": "2026-04-14T16:00:00+08:00",
+    "success": "2026-04-14T16:00:00+08:00",
+    "seen": 1,
+    "latest": "2026-04-14T14:00:00+08:00",
+    "rows": [
+      {
+        "url": "https://example.org/radar/demo-notebook",
+        "title": "demo/local-notebook",
+        "desc": "AI 文档检索教学项目。虚构仓库和示例计数，仅用于演示不同榜单共享同一条资料。",
+        "kind": "项目",
+        "time": "2026-04-14T14:00:00+08:00",
+        "label": "示例",
+        "trend": {
+          "period": "weekly",
+          "rank": 1,
+          "total": 12001,
+          "added": 248,
+          "language": "Python"
+        }
+      }
+    ]
+  },
+  "示例 · 累计总榜": {
+    "name": "示例 · 累计总榜",
+    "mode": "starboard",
+    "url": "https://example.org/feeds/overall",
+    "group": "演示资料",
+    "status": "ok",
+    "attempted": "2026-04-14T16:00:00+08:00",
+    "success": "2026-04-14T16:00:00+08:00",
+    "seen": 1,
+    "latest": "2026-04-14T14:00:00+08:00",
+    "rows": [
+      {
+        "url": "https://example.org/radar/demo-notebook",
+        "title": "demo/local-notebook",
+        "desc": "AI 文档检索教学项目。虚构仓库和示例计数，仅用于演示不同榜单共享同一条资料。",
+        "kind": "项目",
+        "time": "2026-04-14T14:00:00+08:00",
+        "label": "示例",
+        "starboard": {
+          "rank": 1,
+          "total": 12001,
+          "language": "Python",
+          "archived": false
+        }
+      }
+    ]
+  }
+}

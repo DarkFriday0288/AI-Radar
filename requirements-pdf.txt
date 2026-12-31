@@ -1,0 +1,3 @@
+# Optional PDF engine. Install into .engine/fulltext, see README.md.
+pypdf==7.4.2
+typing_extensions==4.16.0

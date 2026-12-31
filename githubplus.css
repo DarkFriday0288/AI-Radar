@@ -1,0 +1,13 @@
+#radar-research-desk .rd-gh-switch {max-width:100%;flex-wrap:wrap}
+#radar-research-desk .rd-gh-switch button {flex:1;white-space:nowrap}
+#radar-research-desk .rd-gh-repo {overflow-wrap:anywhere}
+#radar-research-desk .rd-gh-delta {display:inline-block;margin-left:6px;font-size:12px;white-space:nowrap;font-weight:500;color:var(--rd-faint)}
+#radar-research-desk .rd-gh-up {color:var(--rd-teal)}
+#radar-research-desk .rd-gh-down {color:var(--rd-amber)}
+#radar-research-desk .rd-gh-actions {display:flex;flex-wrap:wrap;grid-column:1/-1;gap:0 15px;margin-top:4px}
+#radar-research-desk .rd-gh-card .rd-gh-actions {margin-top:8px}
+#radar-research-desk .rd-gh-actions button {font-size:12.5px;line-height:1.5;font-weight:550;color:var(--gh,var(--rd-blue));min-height:28px;padding:2px 0}
+#radar-research-desk .rd-gh-actions button:hover {text-decoration:underline;text-underline-offset:3px}
+@media (pointer:coarse) {
+  #radar-research-desk .rd-gh-actions button {min-height:40px}
+}

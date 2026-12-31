@@ -1,0 +1,86 @@
+{
+  "股票": {
+    "市场与指数": [
+      "A 股、港股、美股市场收盘，沪深指数、恒生指数、标普 500、纳斯达克指数、板块和成交量变化",
+      "Mainland China, Hong Kong and US stock market close, major equity indexes, sector performance and trading volumes"
+    ],
+    "上市公司与财报": [
+      "上市公司季度财报、营收、利润、每股收益、现金流和业绩说明会",
+      "Public company earnings reports, quarterly results, revenue, operating profit, earnings per share and cash flows"
+    ],
+    "公司公告与监管": [
+      "证券交易所、上市公司公告、新股上市、并购重组、股份回购、分红与监管信息披露",
+      "Stock exchange announcements, IPOs, mergers, share buybacks, dividends, regulatory filings and company disclosures"
+    ]
+  },
+  "科技": {
+    "硬件与消费电子": [
+      "手机、电脑、芯片、智能穿戴设备的新品实测、性能与续航对比",
+      "Consumer technology reviews, smartphone and laptop hardware, processor benchmarks and battery life"
+    ],
+    "软件与互联网": [
+      "开源软件、开发者工具、操作系统、互联网服务的技术演进和使用体验",
+      "Open source software releases, web technologies, operating systems, online services and developer tools"
+    ],
+    "前沿工程": [
+      "机器人、航天、智能汽车、电池、新能源与通信技术的工程突破",
+      "New engineering advances in robotics, spaceflight, electric vehicles, batteries, energy and telecommunications"
+    ]
+  },
+  "商业": {
+    "公司与行业": [
+      "上市公司财报、营收利润、行业竞争格局和企业经营战略分析",
+      "Company earnings, profit margins, business strategy, market share and industry competition"
+    ],
+    "创业与增长": [
+      "创业公司融资与并购、商业模式、产品定价、品牌营销和用户增长案例",
+      "Startups, fundraising and acquisitions, pricing, business models, marketing and customer growth"
+    ],
+    "市场与经济": [
+      "消费趋势与零售、宏观经济数据、贸易政策、供应链和市场变化",
+      "Consumer spending, retail trends, economic data, trade policy, supply chains and market analysis"
+    ]
+  },
+  "产品设计": {
+    "用户体验与研究": [
+      "产品用户访谈、用户体验研究、交互原型、易用性测试和无障碍设计",
+      "User experience research, user interviews, interaction design, accessibility and usability testing"
+    ],
+    "视觉与界面": [
+      "网页与移动应用的界面设计、排版配色、动效、组件库和设计系统",
+      "Web and mobile UI design, visual hierarchy, typography, color, motion, design systems and components"
+    ],
+    "产品方法与实践": [
+      "产品经理的用户需求分析、产品规划、功能迭代、案例复盘和数据验证",
+      "Product management, discovery, roadmaps, product decisions, case studies and experimentation"
+    ]
+  },
+  "科学": {
+    "生命与认知": [
+      "生物学、遗传学、脑科学、心理学和医学研究的新发现与证据",
+      "Scientific discoveries in biology, genetics, neuroscience, cognition, psychology and medical research"
+    ],
+    "物理与宇宙": [
+      "物理、化学、数学、材料科学、天文学和宇宙探索的新理论、观测和实验",
+      "Physics experiments, chemistry, mathematics, material science, astronomy and space observations"
+    ],
+    "地球与生态": [
+      "地球科学、气候变化、海洋、野生动物、演化和生态环境的调查发现",
+      "Earth science, climate change, marine research, wildlife, evolution and biodiversity"
+    ]
+  },
+  "学习": {
+    "课程与技能": [
+      "在线课程、入门教程、实践项目、练习题、学习路径和技能训练资源",
+      "Online courses, hands-on tutorials, beginner guides, exercises, learning paths and practical skills"
+    ],
+    "学习方法": [
+      "如何高效学习、刻意练习、复习记忆、专注力、教学方法与自我提升",
+      "How to learn, deliberate practice, spaced repetition, concentration, teaching strategies and self development"
+    ],
+    "阅读与思考": [
+      "阅读书单、写作方法、批判性思维、个人知识管理和笔记整理",
+      "Reading lists, books, writing techniques, critical thinking, personal knowledge management and note taking"
+    ]
+  }
+}

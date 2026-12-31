@@ -1,0 +1,798 @@
+<div id="radar-research-desk" lang="zh-CN" aria-label="信息雷达 · 个人工作台">
+  <header class="rd-top">
+    <div class="rd-logo">
+      <svg width="30" height="30" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <g stroke="currentColor" stroke-width="3.1" stroke-linecap="round">
+          <path d="M32.6 17.4A14.6 14.6 0 1 1 19 3.4"/>
+          <path d="M26.3 18.9A8.4 8.4 0 1 1 17.1 9.7"/>
+          <path d="m18 18 12-12"/>
+        </g><circle cx="18" cy="18" r="3.7" fill="currentColor"/>
+      </svg>
+      信息雷达
+    </div>
+    <nav aria-label="研究空间" class="rd-nav" id="rd-nav"></nav>
+    <span class="rd-demo" id="rd-clock"></span>
+  </header>
+  <nav id="rd-subnav" class="rd-subnav" aria-label="资料和设置" hidden></nav>
+  <div class="rd-split" id="rd-split">
+    <aside class="rd-left" aria-label="专题列表">
+      <div class="rd-head"><h2 id="rd-label"></h2><div id="rd-caption"></div></div>
+      <div id="rd-list"></div>
+    </aside>
+    <section class="rd-main" aria-live="polite" aria-atomic="false" id="rd-main"></section>
+  </div>
+  <section id="rd-browse" hidden></section>
+  <footer id="rd-footer"></footer>
+</div>
+<style>
+#radar-research-desk {
+  --rd-paper:light-dark(#fff,#191c23);
+  --rd-aside:light-dark(#f7f8fb,#15171d);
+  --rd-text:light-dark(#151f33,#f3f5fb);
+  --rd-copy:light-dark(#404d62,#ccd2df);
+  --rd-faint:light-dark(#606e83,#a2afc5);
+  --rd-rule:light-dark(#e1e6ee,#323844);
+  --rd-blue:light-dark(#2452d5,#92b3ff);
+  --rd-btn:light-dark(#2556d9,#3667dc);
+  --rd-onbtn:light-dark(#fff,#fff);
+  --rd-fill:light-dark(#eaf0ff,#202f50);
+  --rd-outline:light-dark(#bdceff,#425b8e);
+  --rd-teal:light-dark(#08786b,#5cd1bb);
+  --rd-violet:light-dark(#7750ba,#c5a2ff);
+  --rd-amber:light-dark(#ad5c18,#f7b271);
+  --rd-width:33.8%;
+  container:radar / inline-size;
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:14px; line-height:1.55; text-align:left; font-weight:400;
+  color:var(--rd-text); background:var(--rd-paper); width:100%;
+  border:1px solid var(--rd-rule); border-radius:16px; overflow:hidden;
+  -webkit-font-smoothing:antialiased; box-sizing:border-box;
+}
+#radar-research-desk * {box-sizing:border-box}
+#radar-research-desk :is(h1,h2,h3,p) {font-family:inherit;margin:0;letter-spacing:normal;line-height:inherit;color:inherit;text-wrap:pretty}
+#radar-research-desk svg {display:block;flex:none}
+#radar-research-desk button {position:relative;display:inline-flex;align-items:center;justify-content:center;font:inherit;outline-offset:-3px;gap:6px;background:none;border:0;border-radius:0;color:inherit;padding:0;box-shadow:none;text-align:inherit;user-select:none;line-height:inherit;margin:0;white-space:normal}
+#radar-research-desk button:focus-visible {outline:2px solid var(--rd-blue)}
+#radar-research-desk .rd-top {display:flex;align-items:center;gap:clamp(24px,4.5cqw,54px);padding:0 22px;min-height:62px;border-bottom:1px solid var(--rd-rule)}
+#radar-research-desk .rd-logo {letter-spacing:-.7px;font-size:20px;font-weight:730;display:flex;align-items:center;gap:9px;white-space:nowrap}
+#radar-research-desk .rd-logo svg {color:var(--rd-blue)}
+#radar-research-desk .rd-nav {display:flex;align-self:stretch;gap:clamp(18px,3.4cqw,44px);min-width:0}
+#radar-research-desk .rd-nav button,#radar-research-desk .rd-tabs button {border-bottom:2px solid transparent;font-size:14px;font-weight:500;color:var(--rd-faint);white-space:nowrap;padding-top:2px}
+#radar-research-desk .rd-nav button[aria-current=page],#radar-research-desk .rd-tabs button[aria-pressed=true] {border-color:var(--rd-blue);font-weight:650;color:var(--rd-blue)}
+#radar-research-desk .rd-num {display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;min-width:18px;height:18px;padding:0 5px;border-radius:6px;color:var(--rd-faint);background:color-mix(in srgb,var(--rd-faint) 10%,var(--rd-paper));font-variant-numeric:tabular-nums}
+#radar-research-desk :is([aria-current=page],[aria-pressed=true]) .rd-num {background:var(--rd-fill);color:var(--rd-blue)}
+#radar-research-desk .rd-demo {margin-left:auto;font-size:11.5px;display:inline-flex;align-items:center;white-space:nowrap;color:var(--rd-faint);background:var(--rd-aside);border:1px solid var(--rd-rule);padding:3px 9px;border-radius:20px}
+#radar-research-desk .rd-split {display:grid;grid-template-columns:minmax(252px,var(--rd-width)) minmax(0,1fr)}
+#radar-research-desk .rd-left {min-width:0;padding:0 12px 14px;background:var(--rd-aside);border-right:1px solid var(--rd-rule)}
+#radar-research-desk .rd-head {padding:21px 11px 15px}
+#radar-research-desk .rd-head h2 {font-size:18px;font-weight:670;letter-spacing:-.25px;display:flex;gap:9px;align-items:center}
+#radar-research-desk #rd-caption {font-size:12px;color:var(--rd-faint);margin-top:3px;font-variant-numeric:tabular-nums}
+#radar-research-desk #rd-list {display:grid;gap:5px}
+#radar-research-desk .rd-topic {display:flex;align-items:stretch;flex-direction:column;gap:6px;width:100%;text-align:left;padding:13px 12px;border-radius:11px;border:1px solid transparent;min-width:0}
+#radar-research-desk .rd-topic[aria-pressed=true] {background:var(--rd-fill);border-color:var(--rd-outline)}
+#radar-research-desk .rd-tagline {font-size:12px;font-weight:600;gap:6px;display:flex;align-items:center;color:var(--topic)}
+#radar-research-desk .rd-time {margin-left:auto;font-size:11.5px;color:var(--rd-faint);font-variant-numeric:tabular-nums;font-weight:400}
+#radar-research-desk .rd-topic-title {font-weight:620;line-height:1.5;font-size:clamp(14px,1.57cqw,16px);letter-spacing:-.25px;text-wrap:pretty}
+#radar-research-desk .rd-types {font-size:12px;color:var(--rd-faint);line-height:1.5;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#radar-research-desk .rd-main {display:flex;flex-direction:column;padding:22px clamp(19px,2.7cqw,32px) 24px;min-width:0}
+#radar-research-desk .rd-cover {position:relative;isolation:isolate;border-radius:13px;overflow:hidden;padding:21px 22px 20px;background:linear-gradient(107deg,color-mix(in srgb,var(--topic) 6%,var(--rd-paper)) 0%,color-mix(in srgb,var(--topic) 8%,var(--rd-paper)) 61%,color-mix(in srgb,var(--topic) 17%,var(--rd-paper)) 100%)}
+#radar-research-desk .rd-cover-text {position:relative;width:67%;z-index:2}
+#radar-research-desk .rd-meta {font-size:12.5px;font-weight:620;display:flex;align-items:center;color:var(--topic);gap:6px;flex-wrap:wrap;line-height:1.45}
+#radar-research-desk .rd-cover h1 {font-size:clamp(20px,2.52cqw,26px);line-height:1.4;letter-spacing:-.6px;font-weight:690;margin:7px 0 6px;text-wrap:balance}
+#radar-research-desk .rd-cover p {font-size:13.5px;color:var(--rd-copy);line-height:1.7}
+#radar-research-desk .rd-art {width:36%;position:absolute;right:0;inset-block:0;display:flex;align-items:center;justify-content:center;color:var(--topic);z-index:1}
+#radar-research-desk .rd-art:before {content:"";position:absolute;inset:0 0 0 -36%;z-index:-1;background-image:radial-gradient(color-mix(in srgb,var(--topic) 25%,transparent) .8px,transparent .9px);background-size:11px 11px;mask-image:linear-gradient(to right,transparent,#000 68%)}
+#radar-research-desk .rd-art svg {width:100%;max-width:248px;height:auto}
+#radar-research-desk .rd-follow {margin-top:14px;border:1px solid color-mix(in srgb,var(--topic) 28%,var(--rd-rule));padding:5px 10px;border-radius:7px;font-size:12px;font-weight:550;color:var(--topic);background:var(--rd-paper);gap:5px}
+#radar-research-desk .rd-tabs {display:flex;gap:clamp(20px,3.6cqw,42px);border-bottom:1px solid var(--rd-rule);margin-top:9px}
+#radar-research-desk .rd-tabs button {min-height:47px;padding:4px 0 2px;margin-bottom:-1px}
+#radar-research-desk .rd-body {flex:1;display:flex;flex-direction:column;gap:15px;padding:18px 1px 19px}
+#radar-research-desk .rd-piece {display:grid;align-content:start;grid-template-columns:19px minmax(0,1fr);column-gap:8px;row-gap:4px}
+#radar-research-desk .rd-piece>svg {color:var(--rd-faint);margin-top:3px}
+#radar-research-desk .rd-piece h3,#radar-research-desk .rd-action h3 {font-size:14px;line-height:1.55;font-weight:630}
+#radar-research-desk .rd-piece p,#radar-research-desk .rd-action p {grid-column:2;font-size:13.5px;line-height:1.73;color:var(--rd-copy)}
+#radar-research-desk .rd-piece strong {font-weight:650;color:var(--rd-blue)}
+#radar-research-desk .rd-action {display:flex;align-items:center;gap:18px;justify-content:space-between;padding:15px 16px;border-radius:11px;background:var(--rd-aside);border:1px solid var(--rd-rule)}
+#radar-research-desk .rd-action h3 {display:flex;align-items:center;gap:7px;color:var(--rd-blue);margin-bottom:5px}
+#radar-research-desk .rd-cta {display:inline-flex;flex:none;align-items:center;font-size:13px;line-height:20px;font-weight:550;padding:9px 13px;min-height:36px;background:var(--rd-btn);color:var(--rd-onbtn);border-radius:8px;text-align:center}
+#radar-research-desk .rd-cta[data-kind=jump] {background:var(--rd-fill);color:var(--rd-blue);border:1px solid var(--rd-outline)}
+#radar-research-desk .rd-sources {display:grid;gap:14px}
+#radar-research-desk .rd-entry {display:grid;position:relative;grid-template-columns:51px minmax(0,1fr);align-items:baseline;gap:0 29px;font-size:13px}
+#radar-research-desk .rd-entry:not(:last-child)::after {content:"";position:absolute;left:65px;top:14px;bottom:-21px;width:1px;background:var(--rd-rule)}
+#radar-research-desk .rd-entry::before {content:"";position:absolute;left:61px;top:6px;width:7px;height:7px;border:1px solid var(--rd-faint);border-radius:50%;background:var(--rd-paper);z-index:1}
+#radar-research-desk .rd-entry:first-child::before {background:var(--topic);border-color:var(--topic)}
+#radar-research-desk .rd-entry small {text-align:right;color:var(--rd-faint);font-size:11.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#radar-research-desk .rd-entry b {font-weight:600}
+#radar-research-desk .rd-entry p {color:var(--rd-copy);font-size:13px;line-height:1.65;grid-column:2;margin-top:2px}
+#radar-research-desk .rd-steps {display:grid;gap:12px}
+#radar-research-desk .rd-step {display:flex;align-items:flex-start;gap:11px;font-size:13.5px;color:var(--rd-copy)}
+#radar-research-desk .rd-step input {accent-color:var(--rd-btn);width:16px;height:16px;flex:none;margin:3px 0}
+#radar-research-desk .rd-step input:checked+span {color:var(--rd-faint);text-decoration:line-through}
+#radar-research-desk .rd-empty {margin:auto;display:flex;flex-direction:column;gap:17px;align-items:center;padding:40px 0}
+#radar-research-desk .rd-remove {color:var(--rd-faint);text-decoration:underline;text-underline-offset:3px;font-size:12px;padding:6px 0}
+@media (hover:hover){
+  #radar-research-desk .rd-topic[aria-pressed=false]:hover {background:var(--rd-paper);border-color:var(--rd-rule)}
+  #radar-research-desk :is(.rd-tabs,.rd-nav) button:hover,#radar-research-desk .rd-remove:hover {color:var(--rd-blue)}
+  #radar-research-desk .rd-follow:hover {border-color:var(--topic)}
+  #radar-research-desk .rd-cta:hover {filter:brightness(.93)}
+}
+@container radar (max-width:825px) {
+  #radar-research-desk .rd-left {padding-inline:8px}
+  #radar-research-desk .rd-topic {padding:12px 10px}
+  #radar-research-desk .rd-main {padding:17px}
+  #radar-research-desk .rd-cover {padding:17px}
+  #radar-research-desk .rd-cover-text {width:72%}
+  #radar-research-desk .rd-art {width:31%}
+  #radar-research-desk .rd-action {align-items:flex-start;flex-direction:column;gap:11px}
+  #radar-research-desk .rd-action .rd-cta {align-self:flex-end}
+}
+@container radar (max-width:695px) {
+  #radar-research-desk .rd-top {gap:0 16px;padding:12px 16px 0;flex-wrap:wrap}
+  #radar-research-desk .rd-logo {font-size:18px}
+  #radar-research-desk .rd-logo svg {width:26px}
+  #radar-research-desk .rd-nav {width:100%;order:3;justify-content:space-between;min-height:46px;gap:8px;margin-top:3px}
+  #radar-research-desk .rd-split {grid-template-columns:1fr}
+  #radar-research-desk .rd-left {border-right:none;border-bottom:1px solid var(--rd-rule);padding:12px}
+  #radar-research-desk .rd-head {display:flex;align-items:center;justify-content:space-between;gap:7px;padding:0 2px 10px;flex-wrap:wrap}
+  #radar-research-desk .rd-head h2 {font-size:15px}
+  #radar-research-desk #rd-caption {margin:0;font-size:11.5px}
+  #radar-research-desk #rd-list {grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  #radar-research-desk .rd-topic {padding:10px 9px;justify-content:flex-start;border-color:var(--rd-rule);background:var(--rd-paper);gap:4px}
+  #radar-research-desk .rd-topic-title {font-size:13px}
+  #radar-research-desk .rd-types {display:none}
+  #radar-research-desk .rd-main {padding:14px}
+  #radar-research-desk .rd-cover-text {width:69%}
+  #radar-research-desk .rd-art {width:33%}
+  #radar-research-desk .rd-tabs {gap:14px;justify-content:space-between}
+}
+@container radar (max-width:445px) {
+  #radar-research-desk .rd-time {display:none}
+  #radar-research-desk .rd-top {padding-inline:13px}
+  #radar-research-desk .rd-tabs button,#radar-research-desk .rd-nav button {font-size:13px;gap:4px}
+  #radar-research-desk .rd-main {padding:12px}
+  #radar-research-desk .rd-cover {padding:15px}
+  #radar-research-desk .rd-cover-text {width:100%}
+  #radar-research-desk .rd-art {top:0;right:1px;bottom:auto;width:26%;max-width:90px}
+  #radar-research-desk .rd-cover h1 {font-size:18px;max-width:79%}
+  #radar-research-desk .rd-meta {font-size:12px}
+  #radar-research-desk .rd-cover p {margin-top:14px}
+  #radar-research-desk .rd-tabs {gap:6px}
+  #radar-research-desk .rd-topic {padding:8px}
+  #radar-research-desk .rd-topic-title {text-wrap:balance}
+  #radar-research-desk .rd-action {padding:12px}
+}
+@media (pointer:coarse) {
+  #radar-research-desk :is(.rd-cta,.rd-follow,.rd-remove,.rd-step) {min-height:44px}
+}
+#radar-research-desk [hidden]{display:none!important}
+#radar-research-desk .rd-top {gap:clamp(14px,3cqw,36px)}
+#radar-research-desk .rd-nav {gap:clamp(14px,2.4cqw,34px)}
+#radar-research-desk .rd-topic-title {text-wrap:pretty}
+#radar-research-desk .rd-cover-row {display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-top:13px}
+#radar-research-desk .rd-follow {margin:0}
+#radar-research-desk a {text-decoration:none;overflow-wrap:anywhere;color:var(--rd-blue);text-underline-offset:3px}
+#radar-research-desk .rd-read {font-size:12.5px;font-weight:600;color:var(--topic)}
+#radar-research-desk .rd-evidence {display:grid;gap:4px;color:var(--rd-faint);font-size:12px}
+#radar-research-desk .rd-primary-link {font-size:14px;line-height:1.6;font-weight:620;color:var(--rd-text)}
+#radar-research-desk .rd-origin {font-size:12px;color:var(--rd-faint)}
+#radar-research-desk .rd-see {font-size:12px;align-self:flex-start;font-weight:540;color:var(--rd-blue);overflow-wrap:anywhere}
+#radar-research-desk :is(.rd-see,a):hover {text-decoration:underline;color:var(--rd-blue)}
+#radar-research-desk #rd-footer {display:flex;align-items:center;gap:6px 15px;border-top:1px solid var(--rd-rule);padding:11px 22px;font-size:12px;color:var(--rd-faint);flex-wrap:wrap}
+#radar-research-desk #rd-footer button {color:var(--rd-faint);align-self:center}
+#radar-research-desk .rd-spacer {flex:1}
+#radar-research-desk #rd-browse {padding:clamp(14px,2.9cqw,30px)}
+#radar-research-desk #rd-browse h2 {font-size:21px;margin-bottom:3px;font-weight:660}
+#radar-research-desk .rd-filters {display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 14px}
+#radar-research-desk .rd-filters :is(input,select) {max-width:100%;min-width:0;min-height:38px;box-shadow:none;border:1px solid var(--rd-rule);border-radius:7px;padding:6px 10px;background:var(--rd-paper);font:inherit;font-size:13px;color:var(--rd-text)}
+#radar-research-desk .rd-filters input {flex:1 1 180px}
+#radar-research-desk .rd-filters input::placeholder {color:var(--rd-faint)}
+#radar-research-desk .rd-note {font-size:12px;font-weight:400;color:var(--rd-faint)}
+#radar-research-desk .rd-line,#radar-research-desk .rd-postmeta {display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0}
+#radar-research-desk .rd-line {padding-bottom:11px;font-size:13px}
+#radar-research-desk .rd-pg {border-radius:6px;font-size:12px;min-height:30px;color:var(--rd-blue);background:var(--rd-fill);padding:4px 9px}
+#radar-research-desk button:disabled {opacity:.5;cursor:default}
+#radar-research-desk .rd-post {padding:16px 0;display:grid;gap:6px;border-top:1px solid var(--rd-rule);overflow-wrap:anywhere;grid-template-columns:minmax(0,1fr)}
+#radar-research-desk .rd-postmeta {font-size:12px;color:var(--rd-faint)}
+#radar-research-desk .rd-postmeta b {border-radius:4px;padding:2px 6px;background:var(--rd-fill);color:var(--rd-blue);font-size:11.5px}
+#radar-research-desk .rd-post .rd-primary-link {font-size:16px}
+#radar-research-desk .rd-post p {color:var(--rd-copy);font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+#radar-research-desk .rd-by {font-size:12px;color:var(--rd-faint)}
+#radar-research-desk .rd-by a {color:var(--rd-blue)}
+#radar-research-desk .rd-source {border-top:1px solid var(--rd-rule);padding:12px 0;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 70px;gap:12px;font-size:13px;align-items:center;overflow-wrap:anywhere}
+#radar-research-desk .rd-source strong,#radar-research-desk .rd-source>div+div span {display:block}
+#radar-research-desk .rd-source .rd-see {align-self:center}
+#radar-research-desk .rd-error {color:var(--rd-amber)}
+#radar-research-desk .rd-cover p,#radar-research-desk .rd-piece,#radar-research-desk .rd-entry {overflow-wrap:anywhere}
+@container radar (max-width:850px) {
+  #radar-research-desk .rd-top {padding-inline:15px}
+  #radar-research-desk .rd-nav {gap:14px}
+  #radar-research-desk .rd-nav button {font-size:13px}
+  #radar-research-desk .rd-nav .rd-num {display:none}
+}
+@container radar (max-width:695px) {
+  #radar-research-desk .rd-top {gap:0 12px;padding:10px 12px 0}
+  #radar-research-desk .rd-nav {gap:6px;flex-wrap:wrap}
+  #radar-research-desk .rd-nav button {font-size:12.5px;min-height:40px}
+  #radar-research-desk .rd-source {grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:5px 9px}
+  #radar-research-desk .rd-source .rd-see {justify-self:start}
+  #radar-research-desk .rd-filters input {flex-basis:100%}
+  #radar-research-desk .rd-filters select {flex:1 1 42%}
+  #radar-research-desk #rd-footer {padding:9px 14px;gap:5px 10px;font-size:11.5px}
+  #radar-research-desk .rd-source .rd-note {display:block}
+}
+@container radar (max-width:400px) {
+  #radar-research-desk .rd-nav button {font-size:12px}
+  #radar-research-desk .rd-nav {gap:2px}
+  #radar-research-desk .rd-cover h1 {max-width:75%}
+  #radar-research-desk .rd-meta {font-size:11px}
+  #radar-research-desk .rd-cover p {font-size:13px}
+  #radar-research-desk .rd-read {font-size:12px}
+  #radar-research-desk .rd-cover-row {gap:7px}
+}
+@media (pointer:coarse){
+  #radar-research-desk .rd-filters :is(select,input) {min-height:44px;font-size:16px}
+  #radar-research-desk :is(.rd-see,.rd-pg,.rd-read) {min-height:44px;display:inline-flex;align-items:center}
+}
+#radar-research-desk .rd-rating {--tone:var(--rd-faint);min-width:0;max-width:100%;font-size:13px;line-height:1.55;color:var(--rd-copy)}
+#radar-research-desk .rd-rating[data-tier=top] {--tone:var(--rd-teal)}
+#radar-research-desk .rd-rating[data-tier=good] {--tone:var(--rd-blue)}
+#radar-research-desk .rd-rating summary {display:flex;align-items:center;gap:8px;flex-wrap:wrap;list-style:none;width:fit-content;max-width:100%;color:var(--rd-faint);font-size:12px}
+#radar-research-desk .rd-rating summary::-webkit-details-marker {display:none}
+#radar-research-desk .rd-rating summary:after {content:'';width:6px;height:6px;border-bottom:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);margin:-2px 4px 0 0}
+#radar-research-desk .rd-rating[open] summary:after {transform:rotate(225deg);margin-top:4px}
+#radar-research-desk .rd-rating summary:hover {color:var(--tone)}
+#radar-research-desk .rd-total {color:var(--tone);background:color-mix(in srgb,var(--tone) 10%,var(--rd-paper));border-radius:7px;padding:3px 8px;display:inline-flex;align-items:baseline;gap:3px;font-weight:600;line-height:1.25}
+#radar-research-desk .rd-total b {font-size:17px;font-weight:730;font-variant-numeric:tabular-nums}
+#radar-research-desk .rd-rating-lead {margin-top:14px}
+#radar-research-desk .rd-rating-lead summary {width:100%}
+#radar-research-desk .rd-rating-lead .rd-summary-topic {margin-left:auto;color:var(--rd-copy)}
+#radar-research-desk .rd-score-grid {display:grid;gap:11px;padding:15px;background:var(--rd-aside);border:1px solid var(--rd-rule);border-radius:10px;margin-top:9px;font-size:12px;overflow-wrap:anywhere;line-height:1.65}
+#radar-research-desk .rd-dimension {display:grid;grid-template-columns:118px 1fr;align-items:start;gap:14px}
+#radar-research-desk .rd-point {display:grid;grid-template-columns:1fr auto;gap:4px;font-weight:580;color:var(--rd-text);font-variant-numeric:tabular-nums}
+#radar-research-desk .rd-track {display:block;grid-column:1/-1;height:4px;border-radius:5px;overflow:hidden;background:color-mix(in srgb,var(--rd-faint) 15%,transparent)}
+#radar-research-desk .rd-track i {display:block;height:100%;border-radius:5px;background:var(--tone)}
+#radar-research-desk .rd-caveat {border-top:1px solid var(--rd-rule);padding-top:9px;color:var(--rd-faint);line-height:1.6}
+#radar-research-desk .rd-rating-small summary {font-size:11.5px;gap:5px}
+#radar-research-desk .rd-rating-small .rd-total b {font-size:14px}
+#radar-research-desk .rd-rating-small .rd-total {padding:3px 6px}
+#radar-research-desk .rd-manual {display:inline-flex;align-items:center;gap:5px;color:var(--rd-teal);font-weight:530}
+#radar-research-desk .rd-priority {display:flex;width:100%;gap:8px;align-items:center;justify-content:space-between;color:var(--rd-blue);font-size:12.5px;font-weight:600;padding:12px;margin:10px 0 0;border-top:1px solid var(--rd-rule)}
+#radar-research-desk .rd-priority:hover {background:var(--rd-fill);border-radius:8px}
+#radar-research-desk .rd-filters select {max-width:100%;flex:1 0 auto}
+#radar-research-desk .rd-filters input {flex:1.5 1 165px}
+#radar-research-desk .rd-rank-help {margin:9px 0 0;color:var(--rd-copy);font-size:12.5px;line-height:1.7}
+#radar-research-desk .rd-rank-help strong {color:var(--rd-blue)}
+#radar-research-desk .rd-post .rd-rating {margin-top:1px}
+#radar-research-desk .rd-head h2 {justify-content:space-between}
+#radar-research-desk .rd-post .rd-total b {font-size:16px}
+#radar-research-desk .rd-tabs {margin-top:5px}
+@container radar (max-width:760px){
+  #radar-research-desk .rd-filters input {flex-basis:100%}
+  #radar-research-desk .rd-filters select {flex:1 1 28%;padding-inline:6px}
+}
+@container radar (max-width:695px){
+  #radar-research-desk .rd-priority {grid-column:1/-1;margin:0;padding:6px 4px 0;border:0}
+}
+@container radar (max-width:510px){
+  #radar-research-desk .rd-filters select {flex-basis:42%}
+  #radar-research-desk .rd-filters input {font-size:16px}
+  #radar-research-desk .rd-dimension {grid-template-columns:minmax(0,1fr);gap:4px}
+  #radar-research-desk .rd-score-grid {padding:12px}
+  #radar-research-desk .rd-rating-lead .rd-summary-topic {display:none}
+  #radar-research-desk .rd-rating-lead summary:after {margin-left:auto}
+}
+@media (pointer:coarse){
+  #radar-research-desk .rd-rating summary,#radar-research-desk .rd-priority {min-height:44px}
+}
+#radar-research-desk .rd-gh-shortcuts {display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 7px 0}
+#radar-research-desk .rd-gh-shortcuts button {font-size:12.5px;color:var(--rd-copy);background:var(--rd-paper);border:1px solid var(--rd-rule);border-radius:8px;min-height:36px;white-space:nowrap}
+#radar-research-desk .rd-gh-shortcuts button:hover {border-color:var(--rd-outline);color:var(--rd-blue)}
+#radar-research-desk .rd-gh {min-width:0;font-variant-numeric:tabular-nums}
+#radar-research-desk .rd-gh :is(h2,h3) {font-weight:660}
+#radar-research-desk .rd-gh-head,#radar-research-desk .rd-gh-tools,#radar-research-desk .rd-gh-pager,#radar-research-desk .rd-gh-lead {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#radar-research-desk #rd-browse .rd-gh-head h2 {margin:0 5px 0 0;letter-spacing:-.45px}
+#radar-research-desk .rd-gh-switch {display:flex;background:var(--rd-aside);border:1px solid var(--rd-rule);border-radius:10px;padding:3px;gap:3px}
+#radar-research-desk .rd-gh-switch button {border-radius:7px;min-height:30px;min-width:62px;font-size:13.5px;font-weight:580;color:var(--rd-copy)}
+#radar-research-desk .rd-gh-switch button[aria-pressed=true] {background:var(--rd-btn);color:var(--rd-onbtn)}
+#radar-research-desk .rd-gh-ref {color:var(--rd-blue);font-size:12.5px;font-weight:540}
+#radar-research-desk .rd-gh-meta {color:var(--rd-faint);font-size:12.5px;margin-top:5px}
+#radar-research-desk .rd-gh-meta strong {color:var(--rd-amber)}
+#radar-research-desk .rd-gh-lead {gap:6px 14px;margin:20px 0 10px}
+#radar-research-desk .rd-gh-lead h3 {font-size:15px}
+#radar-research-desk .rd-gh-lead span {font-size:12px;color:var(--rd-faint)}
+#radar-research-desk .rd-gh-cards {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#radar-research-desk .rd-gh-card {background:color-mix(in srgb,var(--gh) 7%,var(--rd-paper));border-radius:13px;padding:15px 17px 16px;min-width:0;display:flex;flex-direction:column;overflow-wrap:anywhere}
+#radar-research-desk .rd-gh-tagline,#radar-research-desk .rd-gh-tagline span {display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+#radar-research-desk .rd-gh-tagline {color:var(--gh);justify-content:space-between;font-size:12px;font-weight:620}
+#radar-research-desk .rd-gh-card h3 {margin:6px 0 4px;font-size:19px;line-height:1.35;letter-spacing:-.4px}
+#radar-research-desk .rd-gh-card h3 a {color:var(--rd-text)}
+#radar-research-desk .rd-gh-card h3 a:hover {color:var(--gh)}
+#radar-research-desk .rd-gh-card p {font-size:13px;line-height:1.65;color:var(--rd-copy);margin-bottom:10px}
+#radar-research-desk .rd-gh-card .rd-gh-why {font-size:12.5px;padding-top:9px;border-top:1px solid color-mix(in srgb,var(--gh) 15%,transparent);margin:auto 0 0}
+#radar-research-desk .rd-gh-tools {margin-top:18px;margin-bottom:10px}
+#radar-research-desk .rd-gh-scope {display:flex;gap:18px}
+#radar-research-desk .rd-gh-scope button {font-size:13px;color:var(--rd-faint);min-height:34px;border-bottom:2px solid transparent}
+#radar-research-desk .rd-gh-scope button[aria-pressed=true] {color:var(--rd-blue);font-weight:620;border-color:currentColor}
+#radar-research-desk .rd-gh select {max-width:100%;min-width:0;border-radius:7px;border:1px solid var(--rd-rule);background:var(--rd-paper);color:var(--rd-copy);font:inherit;font-size:12.5px;min-height:32px;padding:4px 8px;box-shadow:none}
+#radar-research-desk .rd-gh-cols {display:grid;grid-template-columns:38px minmax(0,1fr) 11% 14% 11% 10%;column-gap:12px;padding:13px 12px;align-items:center;min-width:0}
+#radar-research-desk .rd-gh-all {grid-template-columns:38px minmax(0,1fr) 14% 17% 11%}
+#radar-research-desk .rd-gh-labels {padding-block:8px;background:var(--rd-aside);color:var(--rd-faint);font-size:12px;border-radius:6px}
+#radar-research-desk .rd-gh-labels :nth-child(n+4) {text-align:right}
+#radar-research-desk .rd-gh-entry {border-bottom:1px solid var(--rd-rule);font-size:13px;color:var(--rd-copy)}
+#radar-research-desk .rd-gh-entry:hover {background:color-mix(in srgb,var(--rd-aside) 60%,var(--rd-paper))}
+#radar-research-desk .rd-gh-rank {font-size:15px;font-weight:600;color:var(--rd-faint)}
+#radar-research-desk .rd-gh-entry:is([data-rank="1"],[data-rank="2"],[data-rank="3"]) .rd-gh-rank {color:var(--rd-blue)}
+#radar-research-desk .rd-gh-repo {font-size:14.5px;font-weight:620;color:var(--rd-text);line-height:1.5}
+#radar-research-desk .rd-gh-about p {font-size:12.5px;margin-top:3px;overflow-wrap:anywhere;line-height:1.56;color:var(--rd-copy)}
+#radar-research-desk .rd-gh-lang {overflow-wrap:anywhere;font-size:12.5px}
+#radar-research-desk .rd-gh-archived {font-size:12px;margin-left:6px;color:var(--rd-faint)}
+#radar-research-desk .rd-gh-gain {--gain:var(--rd-teal);font-weight:640;color:var(--gain);min-width:0}
+#radar-research-desk .rd-gh-all .rd-gh-gain {--gain:var(--rd-blue)}
+#radar-research-desk .rd-gh-gain>span {display:flex;align-items:center;justify-content:flex-end;gap:4px}
+#radar-research-desk .rd-gh-bar {height:4px;background:color-mix(in srgb,var(--gain) 13%,transparent);border-radius:5px;max-width:126px;margin:4px 0 0 auto;overflow:hidden}
+#radar-research-desk .rd-gh-bar i {display:block;background:var(--gain);height:100%;border-radius:5px}
+#radar-research-desk .rd-gh-sum {text-align:right}
+#radar-research-desk .rd-gh-mini {display:none}
+#radar-research-desk .rd-gh-score {justify-self:end;display:flex;gap:7px;min-height:34px;padding-right:3px}
+#radar-research-desk .rd-gh-score:after {content:'';height:6px;width:6px;border-bottom:1.5px solid var(--rd-faint);border-right:1.5px solid var(--rd-faint);transform:rotate(45deg);margin-bottom:3px}
+#radar-research-desk .rd-gh-score[aria-expanded=true]:after {transform:rotate(225deg);margin:3px 0 0}
+#radar-research-desk .rd-gh-score .rd-total b {font-size:15px}
+#radar-research-desk .rd-gh-details {grid-column:2/-1}
+#radar-research-desk .rd-gh-details[hidden] {display:none}
+#radar-research-desk .rd-gh-pager {font-size:12px;color:var(--rd-faint);margin-top:13px}
+@container radar (max-width:825px){
+  #radar-research-desk .rd-gh-card {padding:12px}
+  #radar-research-desk .rd-gh-cards {gap:9px}
+  #radar-research-desk .rd-gh-cols {padding-inline:6px;column-gap:8px}
+  #radar-research-desk .rd-gh-tagline {font-size:11.5px}
+}
+@container radar (max-width:760px){
+  #radar-research-desk .rd-top {gap:10px;padding-inline:12px}
+  #radar-research-desk .rd-nav {gap:10px}
+  #radar-research-desk .rd-gh-shortcuts {margin:0;gap:6px}
+}
+@container radar (max-width:695px){
+  #radar-research-desk .rd-top {gap:0 10px}
+  #radar-research-desk .rd-gh-shortcuts {grid-column:1/-1}
+  #radar-research-desk .rd-gh-cards {grid-template-columns:minmax(0,1fr)}
+  #radar-research-desk .rd-gh-card {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px;padding:12px 14px}
+  #radar-research-desk .rd-gh-tagline {grid-area:1/2;justify-content:end;gap:8px}
+  #radar-research-desk .rd-gh-card h3 {grid-area:1/1;font-size:17px;margin:0}
+  #radar-research-desk .rd-gh-card p,#radar-research-desk .rd-gh-card .rd-gh-why {grid-column:1/-1;padding:0;border:0;margin:4px 0 0}
+  #radar-research-desk .rd-gh-cols {grid-template-columns:26px minmax(0,1fr) auto;gap:8px;padding-inline:0}
+  #radar-research-desk .rd-gh-labels {display:none}
+  #radar-research-desk .rd-gh-entry {border-top:1px solid var(--rd-rule);border-bottom:0;align-items:start}
+  #radar-research-desk .rd-gh-entry .rd-gh-rank {grid-area:1/1;font-size:13px}
+  #radar-research-desk .rd-gh-about {grid-area:1/2/2/-1}
+  #radar-research-desk .rd-gh-lang {grid-area:2/2;color:var(--rd-faint)}
+  #radar-research-desk .rd-gh-gain {grid-area:3/2;justify-self:start}
+  #radar-research-desk .rd-gh-sum {grid-area:3/3}
+  #radar-research-desk .rd-gh-all .rd-gh-gain {grid-area:2/3;justify-self:end;align-self:center}
+  #radar-research-desk .rd-gh-all .rd-gh-lang {align-self:center}
+  #radar-research-desk .rd-gh-all .rd-gh-score {grid-area:3/2;justify-self:start}
+  #radar-research-desk .rd-gh-score {grid-area:2/3;min-height:24px}
+  #radar-research-desk .rd-gh-mini {display:inline}
+  #radar-research-desk .rd-gh-bar {display:none}
+  #radar-research-desk .rd-gh-details {grid-column:1/-1}
+  #radar-research-desk .rd-gh-meta span {display:block}
+  #radar-research-desk .rd-gh-switch {margin-left:auto}
+  #radar-research-desk .rd-gh-head .rd-spacer {display:none}
+}
+@container radar (max-width:475px){
+  #radar-research-desk .rd-nav {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 6px;margin-top:8px}
+  #radar-research-desk .rd-nav button {min-height:37px;font-size:13px}
+  #radar-research-desk .rd-gh-tagline {flex-direction:column;align-items:end;gap:0}
+  #radar-research-desk .rd-gh-head {gap:6px}
+  #radar-research-desk #rd-browse .rd-gh-head h2 {font-size:17px;margin-right:0}
+  #radar-research-desk .rd-gh-switch button {min-width:49px}
+  #radar-research-desk .rd-gh-ref {font-size:12px}
+  #radar-research-desk .rd-gh-meta {margin-top:2px;font-size:12px}
+  #radar-research-desk .rd-gh-tools {gap:6px}
+  #radar-research-desk .rd-gh-scope {gap:12px}
+  #radar-research-desk .rd-gh-scope button {font-size:12px}
+  #radar-research-desk .rd-gh select {font-size:12px;padding:4px}
+  #radar-research-desk .rd-gh-entry {gap:5px;font-size:12px}
+  #radar-research-desk .rd-gh-gain>span {gap:2px}
+}
+@media(pointer:coarse){
+  #radar-research-desk :is(.rd-nav button,.rd-gh-switch button,.rd-gh-scope button,.rd-gh-shortcuts button,.rd-gh-score) {min-height:44px}
+  #radar-research-desk .rd-gh select {font-size:16px;min-height:44px}
+}
+/*inbox.css*/
+/*market.css*/
+/*pulse.css*/
+/*research.css*/
+/*githubplus.css*/
+/*digest.css*/
+/*qa.css*/
+/*tracking.css*/
+/*sourcecenter.css*/
+/*knowledge.css*/
+/*settings.css*/
+</style>
+<script>
+(() => {
+  const feed = /*RADAR_PAYLOAD*/;
+  const desk = document.getElementById('radar-research-desk');
+  const byId = id => document.getElementById('rd-' + id);
+  const lineIcons = {
+    pointer:'M3 3l7 18 2.5-7.5L20 11 3 3ZM13 14l7 7M16 2v4m4.2 1.8L23 5',
+    layers:'m12 2 10 5-10 5L2 7l10-5Zm-10 10 10 5 10-5M2 17l10 5 10-5',
+    doc:'M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 5h6',
+    code:'m7 6-5 6 5 6m10-12 5 6-5 6M14 3l-4 18',
+    star:'m12 2 3.04 6.35L22 9.4l-5 4.94 1.18 7L12 18.1l-6.18 3.24L7 14.34 2 9.4l6.96-1.05Z',
+    plus:'M5 12h14M12 5v14',arrow:'M3 12h17m-6-6 6 6-6 6',
+    book:'M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15',
+    scope:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5 0a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z',
+    lab:'M8 3h8M10 3v7L4 19q-1 2 1.5 2h13Q21 21 20 19l-6-9V3M8 14h8',
+    alert:'M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18Zm0 5v5m0 3v.1',
+    brief:'M3 7h18q1 0 1 1v11H2V8q0-1 1-1Zm5 0V4h8v3m-14 5q10 5 20 0m-10 1v3',
+    idea:'M9 18c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9Zm1 3h4',
+    check:'m4 12 5 5L20 6',news:'M5 4h17v14q0 3-3 3H5q-3 0-3-3V8h3Zm0 0v14M9 9h9M9 13h9M9 17h4'
+  };
+  function icon(name,size=16,solid=false) {
+    return '<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="'+(solid?'currentColor':'none')+'" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="'+lineIcons[name]+'"/></svg>';
+  }
+  function art(n) {
+    const paper='var(--rd-paper)';
+    const shade='color-mix(in srgb, currentColor 19%, var(--rd-paper))';
+    const soft='color-mix(in srgb, currentColor 9%, var(--rd-paper))';
+    const planes = [
+      '<g transform="translate(28 45) skewY(-12)"><rect x="9" y="10" width="139" height="104" rx="10" fill="currentColor" opacity=".12" stroke="none"/><rect x="4" y="5" width="139" height="104" rx="9" fill="'+shade+'" stroke-width="1.7"/><rect width="139" height="104" rx="9" fill="'+paper+'" stroke-width="1.8"/><path d="M0 22h139"/><g fill="currentColor" stroke="none"><circle cx="11" cy="11" r="2.2"/><circle cx="19" cy="11" r="2.2" opacity=".65"/><circle cx="27" cy="11" r="2.2" opacity=".35"/></g><rect x="43" y="7" width="84" height="8" rx="3" fill="'+soft+'" opacity=".45"/><rect x="12" y="34" width="38" height="55" rx="4" fill="'+soft+'" stroke-opacity=".45"/><path d="M63 37h58M63 48h39" stroke-width="4.5" opacity=".36"/><g transform="translate(7 7)"><rect x="54" y="54" width="76" height="32" rx="5" fill="currentColor"/><path d="M74 70h35" stroke="'+paper+'" stroke-width="3.7"/><rect x="48" y="48" width="88" height="44" ry="6" stroke-dasharray="4 4" stroke-width="1.4"/></g></g><g stroke-linejoin="round" transform="translate(133 90) rotate(-6)"><path d="M4 7l9 55 11-17 17 23 11-9-17-22 20-6Z" fill="currentColor" opacity=".14" stroke="none"/><path d="M0 0l9 55 11-17 17 23 11-9-17-22 20-6Z" fill="currentColor" stroke="'+paper+'" stroke-width="3.4"/></g><path d="M128 78l-4-7m-13 17-8-1m42-9 4-8" stroke-width="2.2"/>',
+      [2,1,0].map(k=>'<g transform="translate(7 '+(2+k*31)+')"><path d="m28 54 74-35 75 35v9l-75 36-74-36Z" fill="'+(k===1?'currentColor':shade)+'" stroke-width="1.6"/><path d="M28 54l74-35 75 35-75 36Z" fill="'+(k===1?'currentColor':paper)+'" stroke-width="1.6"/><path d="M102 90v9m-57-53 74 36m-53-46 74 36M85 27l74 36m-95 8 74-34" opacity=".45"/></g>').join('')+'<g fill="currentColor" stroke-width="1.8"><path d="M66 64l37-18 20 9-37 18Z"/><path d="M110 43l20-9 19 9-19 9Z" opacity=".4"/></g><path d="M24 120V67m-8 9 8-9 8 9m160-12v53m-8-9 8 9 8-9" stroke-width="2"/>',
+      '<g transform="translate(34 42) skewY(-11)"><rect x="17" y="7" width="119" height="124" rx="8" fill="'+shade+'" stroke-width="1.6"/><rect width="119" height="124" rx="8" fill="'+paper+'" stroke-width="1.8"/><path d="M14 16h53m-53 9h82" stroke-width="4.3" opacity=".55"/><rect x="13" y="38" width="93" height="70" fill="'+soft+'"/><path d="M13 38h93v14H13Z" fill="currentColor"/><path d="M44 38v70m31-70v70M13 66h93M13 80h93M13 94h93" stroke-width="1.2"/><g transform="translate(32 12)"><rect x="13" y="66" width="93" height="28" rx="2" fill="currentColor"/><path d="M44 66v28m31-28v28M13 80h93" stroke="'+paper+'"/></g></g><g fill="currentColor"><circle cx="159" cy="130" r="21"/><path d="m149 130 7 7 14-15" stroke="'+paper+'" stroke-width="4"/></g>',
+      '<g transform="translate(26 46) skewY(-10)"><rect x="6" y="7" width="150" height="108" rx="9" fill="'+shade+'" stroke-width="1.5"/><rect width="150" height="108" rx="9" fill="'+paper+'" stroke-width="1.8"/><path d="M0 22h150M30 22v86"/><path d="M10 11h1m8 0h1m8 0h1" stroke-width="4"/><path d="M44 40h58M57 51h61m-61 12h26m-39 14h56M44 89h22" stroke-width="5" opacity=".58"/><path d="M12 40h6m-6 12h6m-6 12h6m-6 12h6m-6 12h6" stroke-width="2.6" opacity=".5"/></g><circle cx="158" cy="119" r="30" fill="currentColor" stroke="'+paper+'" stroke-width="3"/><path d="m143 120 10 10 20-23" stroke="'+paper+'" stroke-width="5"/>'
+    ];
+    return '<div class="rd-art" aria-hidden="true"><svg viewBox="0 0 222 185" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 138h12m-6-6v12M180 35h12m-6-6v12M49 167h7m-3.5-3.5v7" opacity=".55"/>'+planes[n]+'</svg></div>';
+  }
+  const topics=[
+    {
+      tag:'智能体',glyph:'pointer',hue:'blue',question:'交接任务时，智能体会漏掉什么？',
+      paper:'2612.40097',title:'交接摘要会改变下一步判断',
+      lead:'研究者让智能体在 360 个任务里传递工作进度。他们发现，摘要有时会把硬性要求写成建议，或把悬而未决的问题写成结论。',
+      finding:'研究团队报告，16.8% 的单次交接出现了缺乏依据的说法变化。即使关键话题都还能找回，接手者的判断也可能改变。',
+      caveat:'把未决事项单列出来有助于遵守限制，也可能让智能体在条件已经满足时继续等待。',
+      test:'用同一批任务对比全文、自由摘要和结构化交接，统计错误执行与不必要的等待。',
+      steps:['准备 10 个含明确限制条件和待确认事项的虚构任务。','保持模型和参数一致，用完整记录、自由摘要和结构化交接各跑一次。','逐条比较行动选择，检查是否把未确认事项当成了事实。'],
+      business:'可以先找需要跨班交接的客服团队。比较人工纠正次数和等待时长，判断保留证据链接是否值得增加操作步骤。'
+    },
+    {
+      tag:'推理部署',glyph:'layers',hue:'teal',question:'长上下文推理能提前取数吗？',
+      paper:'2612.40067',title:'提前预测下一层要读取的缓存',
+      lead:'研究者用前一层的注意力信息预测下一层需要的键，让计算和数据搬运同时进行，减少长文本生成时的等待。',
+      finding:'作者在单张 H100、Gemma 4 31B、32K 上下文的条件下测得，使用主机缓存的方案达到对照组最佳解码吞吐量的 1.6 倍。',
+      caveat:'两项评测的平均得分与对照相差不超过 1.2 分。换模型、显卡或上下文长度后仍需复测。',
+      test:'固定模型和输入，分别记录短文本和长文本的每秒生成量、显存与回答质量。',
+      steps:['固定模型、硬件和解码参数，准备三档不同长度的输入。','记录默认推理方式与缓存优化方式的延迟、吞吐量和显存峰值。','对照回答正确率，确认加速是否同时带来精度下降。'],
+      business:'长文档服务可以按每千次有效回答的成本对比两种部署方式。先确认高峰时段是否真的受缓存带宽限制。'
+    },
+    {
+      tag:'检索文档',glyph:'doc',hue:'violet',question:'长文档问答适合放在本地吗？',
+      paper:'2612.39960',title:'本地长文问答的等待成本',
+      lead:'一项对照研究在 48 GB 内存的 M4 Pro 上部署本地模型，让本地和托管服务回答同一批问题，分别比较准确率与等待时间。',
+      finding:'在一次 32K 文档问答对比中，作者测得本地耗时 70 至 89 秒，托管服务耗时 2.0 至 3.7 秒。',
+      caveat:'这是特定设备与模型组合的结果。短问题上的首次响应速度与长文档的端到端耗时表现不同。',
+      test:'选公开文档，对比整篇输入和先检索再回答，记录准确率、引用页码与总耗时。',
+      steps:['选出 10 份公开文档并标出答案所在页。','在同一设备上比较整篇输入和先检索再回答。','核对引用页码、正确率与处理时长，找出最容易遗漏的内容。'],
+      business:'向有本地部署需求的团队确认可接受的最长等待时间，再用这个约束判断需要怎样的检索和硬件配置。'
+    },
+    {
+      tag:'AI 编程',glyph:'code',hue:'amber',question:'代码迁移后，程序行为还一致吗？',
+      paper:'2612.40054',title:'用行为测试检验代码迁移',
+      lead:'研究人员让 23 个模型迁移命令行程序和旧系统代码，再通过程序接口运行隐藏测试，检查新实现能否保留原有行为。',
+      finding:'该评测涵盖 30 个现代命令行应用和 10 个 COBOL 转 Java 任务。表现最好的模型总体隐藏测试通过率为 55.1%。',
+      caveat:'这个百分比按测试用例计算。它不能直接说明有多少项目可以完整迁移，也不能代表具体业务系统的上线成功率。',
+      test:'选一个公开命令行工具，迁移后逐一核对输出、错误信息和退出码。',
+      steps:['用一组正常输入、边界输入和无效输入记录原程序输出。','迁移核心逻辑，使用同一批用例运行新程序。','核对标准输出、错误输出与退出码，将差异分类。'],
+      business:'旧系统迁移项目可以先试做行为对照报告。询问维护团队哪些差异最耗费验收时间，再判断是否值得独立采购。'
+    }
+  ];
+  const names=['AI 研究','动态库','关注专题','验证清单','来源','GitHub 热榜','工作台','趋势监控','深度研究','精选简报','AI 问答','课题追踪','知识库','信息源管理','模型配置'];
+  const viewHashes={7:'#trends',8:'#research',9:'#digest',10:'#qa',11:'#tracking',12:'#knowledge',13:'#sources',14:'#models'};
+  const ghHashes=['#github-week','#github-total','#github-day','#github-month'];
+  const boards=feed.github;
+  let ghPage=0,ghWeek=0;
+  const metric=feed.summary;
+  const now=Date.parse(feed.asOf);
+  const bySource=new Map(feed.sources.map(s=>[s.name,s]));
+  const kindList=['论文','项目','模型','技术','新闻','产业','文章'];
+  const day=86400000;
+  const within=(r,d)=>now-Date.parse(r.time)<=day*d;
+  const weekly=feed.items.filter(r=>within(r,7));
+  const valid=(n,max)=>Number.isInteger(n)&&n>=0&&n<max;
+  const ui={column:34,details:true,illustration:true};
+  const num=n=>Number(n||0).toLocaleString('zh-CN');
+  const stamp=(iso,short=false)=>iso?iso.slice(5,short?10:16).replace('T',' '):'—';
+  const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+  const button=(cls,action,k,content,props='')=>'<button type="button" class="cursor-interaction '+cls+'" data-action="'+action+'" data-k="'+k+'" '+props+'>'+content+'</button>';
+  const count=n=>'<span class="rd-num">'+num(n)+'</span>';
+  const link=(url,title,cls='')=>/^https?:\/\//i.test(url)?'<a class="'+cls+'" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer nofollow">'+esc(title)+'</a>':esc(title);
+  const piece=(symbol,heading,txt)=>'<div class="rd-piece">'+icon(symbol,17)+'<h3>'+esc(heading)+'</h3><p>'+txt+'</p></div>';
+  const note=(text)=>'<span class="rd-note">'+esc(text)+'</span>';
+  const entryLink=(r)=>link(r.url,r.title,'rd-primary-link');
+  const uniq=arr=>Array.from(new Set(arr));
+  let state, filter={q:'',kind:'',days:7,topic:'',group:'',only:'',status:'',page:0,order:'',floor:''};
+  const rated=feed.scoring,withAI=rated.method==='MiniLM';
+  const byScore=(a,b)=>b.score-a.score||b.time.localeCompare(a.time)||a.uid.localeCompare(b.uid);
+  const scoreFilters=['80 分及以上','70 分及以上','60 分及以上','低于 60 分'];
+  const sortOptions=['高分优先','最新优先'];
+  function rating(r,style=''){
+    if(!r||!r.rating)return '';
+    const info=r.rating;
+    const tier=r.score>=80?'top':r.score>=70?'good':'base';
+    const ai=info.method==='MiniLM',isLead=style==='lead';
+    const caption=style==='small'?'评分依据':ai?'AI 辅助评分':'规则评分';
+    const hint=isLead?'<span class="rd-summary-topic">'+esc(info.interest)+'</span>':'';
+    const parts=rated.dimensions.map(([name,max],i)=>{
+      const points=info.points[i],ratio=Math.round(100*points/max);
+      return '<div class="rd-dimension"><div class="rd-point"><span>'+esc(name)+'</span><span>'+points+' / '+max+'</span><span class="rd-track" aria-hidden="true"><i style="width:'+ratio+'%"></i></span></div><span>'+esc(info.reasons[i])+'</span></div>';
+    }).join('');
+    const method=ai?'本地 MiniLM 比较标题、摘要与研究主题及近期记录的语义，其余分项按规则计算。':'本轮按规则计算，使用关键词和标题匹配。';
+    const grid='<div class="rd-score-grid">'+parts+'<div class="rd-caveat">'+method+(style==='board'?'分数表示阅读优先级，不影响 GitHub 排名。仓库代码未经安全审查。':'分数表示阅读优先级，未对全文或实验结果做核验。')+'</div></div>';
+    const total='<span class="rd-total"><b>'+r.score+'</b>分</span>';
+    if(style==='board'){
+      const id='rd-score-'+r.rank;
+      return button('rd-rating rd-gh-score','gh-score',r.rank,total,'aria-label="'+esc(r.title)+' 的 '+r.score+' 分评分依据" aria-controls="'+id+'" aria-expanded="false" data-tier="'+tier+'" data-score="'+r.score+'"')+'<div id="'+id+'" class="rd-rating rd-gh-details" data-tier="'+tier+'" hidden>'+grid+'</div>';
+    }
+    return '<details class="rd-rating rd-rating-'+style+'" data-tier="'+tier+'" data-score="'+r.score+'"><summary class="cursor-interaction" aria-label="'+r.score+' 分，展开评分依据">'+total+caption+hint+'</summary>'+grid+'</details>';
+  }
+  const localKey='ai-radar.research.2';
+  /*inbox.js*/
+  /*market.js*/
+  /*pulse.js*/
+  /*research.js*/
+  /*digest.js*/
+  /*settings.js*/
+  /*qa.js*/
+  /*tracking.js*/
+  /*knowledge.js*/
+  /*sourcecenter.js*/
+  function read(p){
+    const getIds=v=>Array.isArray(v)?uniq(v.filter(i=>valid(i,topics.length))):[];
+    state={v:valid(p?.v,names.length)?p.v:0,t:valid(p?.t,4)?p.t:0,p:valid(p?.p,3)?p.p:0,watch:getIds(p?.watch),tasks:getIds(p?.tasks),done:topics.map((t,i)=>valid(p?.done?.[i],8)?p.done[i]:0)};
+    state.gh={board:valid(p?.gh?.board,4)?p.gh.board:0,ai:p?.gh?.ai===true,sort:valid(p?.gh?.sort,3)?p.gh.sort:0};
+    if(!p?.workbench||(feed.inline&&state.v>=8))state.v=6;
+    state.workbench=1;
+    inbox.restore(p);
+    ghPage=0;ghWeek=0;
+    filterReset();
+    if(state.v===1){
+      const saved=p?.library;
+      if(scoreFilters.includes(saved?.floor))filter.floor=saved.floor;
+      if(sortOptions.includes(saved?.order))filter.order=saved.order;
+      if(kindList.includes(saved?.kind))filter.kind=saved.kind;
+      if([...Object.keys(feed.counts),'综合动态'].includes(saved?.topic))filter.topic=saved.topic;
+      if(!feed.inline&&[1,7,30].includes(saved?.days))filter.days=saved.days;
+      if(feed.sources.some(s=>s.group===saved?.group))filter.group=saved.group;
+      if(!feed.inline&&bySource.has(saved?.only))filter.only=saved.only;
+    }
+  }
+  function save(){
+    inbox.remember(state);
+    const {floor,order,days,topic,kind,group,only}=filter;
+    state.library=state.v===1?{floor,order,days,topic,kind,group,only}:null;
+    if(feed.inline){
+      const board=state.v===5?{榜单:['GitHub 周榜','GitHub 总榜','GitHub 日榜','GitHub 月榜'][state.gh.board],范围:state.gh.ai?'AI 相关':'全部项目'}:{};
+      if(typeof window.openai?.setWidgetState==='function')window.openai.setWidgetState({modelContent:{专题:topics[state.t].tag,页面:names[state.v],...board,关注:state.watch.map(i=>topics[i].tag),验证:state.tasks.map(i=>topics[i].tag)},privateContent:{research:state}}).catch(()=>{});
+    }else{
+      try{localStorage.setItem(localKey,JSON.stringify(state))}catch{}
+      if(state.v===5||state.v>=7||['#inbox','#stocks',...Object.values(viewHashes),...ghHashes].includes(location.hash)){
+        const hash=state.v===5?ghHashes[state.gh.board]:(viewHashes[state.v]||'');
+        try{history.replaceState(null,'',location.pathname+hash)}catch{}
+      }
+    }
+  }
+  function sourcesFor(r){
+    return r.refs.map(a=>link(a[1],a[0],'rd-origin')).join(' · ');
+  }
+  function evidence(r){
+    return '<div class="rd-evidence">'+entryLink(r)+'<div>'+sourcesFor(r)+' · '+esc(r.label)+' '+stamp(r.time,r.label.endsWith('日'))+'</div>'+rating(r,'small')+'</div>';
+  }
+  function uniquePicks(list,size){
+    const used=new Set(),out=[];
+    for(const r of list){if(!used.has(r.source)&&out.length<size){out.push(r);used.add(r.source)}}
+    return out;
+  }
+  function progress(i){return [1,2,4].filter(bit=>state.done[i]&bit).length}
+  function ids(){return state.v===2?state.watch:state.v===3?state.tasks:[0,1,2,3]}
+  function topicButton(i){
+    const t=topics[i],c=feed.counts[t.tag];
+    const caption=state.v===3?'完成 '+progress(i)+' / 3 步':num(c['论文'])+' 篇论文 · '+num(c['项目'])+' 个项目 · '+num((c['新闻']||0)+(c['产业']||0))+' 条动态';
+    let body='<span class="rd-tagline">'+icon(t.glyph,15)+esc(t.tag)+'<span class="rd-time">'+(state.watch.includes(i)?icon('star',13,true):'')+'</span></span><span class="rd-topic-title">'+t.question+'</span>'+(ui.details?'<span class="rd-types">'+caption+'</span>':'');
+    return button('rd-topic','topic',i,body,'style="--topic:var(--rd-'+t.hue+')" aria-pressed="'+(state.t===i)+'"');
+  }
+  function study(){
+    const pool=ids(),v=state.v;
+    if(pool.length&&!pool.includes(state.t))state.t=pool[0];
+    const i=state.t,t=topics[i],main=byId('main');
+    byId('label').textContent=v===2?'关注的专题':v===3?'验证任务':'本周研读';
+    byId('caption').textContent=v===2?'已关注 '+pool.length+' 个专题':v===3?'共 '+pool.length+' 项 · 已完成 '+pool.filter(x=>progress(x)===3).length+' 项':'近 7 天 · '+num(metric.week)+' 条资料 · 4 个选题';
+    const priority=feed.inline?weekly.filter(r=>r.score>=70).length:metric.priority;
+    byId('list').innerHTML=pool.map(topicButton).join('')+(v===0?button('rd-priority','priority',0,'<span>'+(feed.inline?'精选':'本周')+' 70 分及以上</span><span>'+num(priority)+' 条</span>'+icon('arrow',15)):'');
+    if(v===0)byId('list').insertAdjacentHTML('beforeend','<div class="rd-gh-shortcuts">'+button('','gh-tab',0,icon('star',14)+'GitHub 周榜')+button('','gh-tab',1,icon('layers',14)+'GitHub 总榜')+'</div>');
+    if(!pool.length){
+      main.innerHTML='<div class="rd-empty">'+icon(v===2?'star':'lab',26)+'<h3>'+(v===2?'暂未关注专题':'验证清单为空')+'</h3>'+button('rd-cta','view',0,'浏览研究首页'+icon('arrow',15))+'</div>';
+      return;
+    }
+    const all=weekly.filter(r=>r.tags.includes(t.tag)).sort(byScore);
+    const featured=all.find(r=>r.url.endsWith('/'+t.paper));
+    const lead=featured||all.find(r=>r.kind==='论文')||all[0];
+    const follow=state.watch.includes(i),queued=state.tasks.includes(i);
+    const related=uniquePicks(all.filter(r=>r!==lead&&['项目','技术','新闻','模型'].includes(r.kind)),3);
+    const market=r=>/收购|融资|采购|估值|成本|涨价|企业服务|初创|商业化|创业|定价|growth|acqui[rs]|revenue|enterprise|startup|raises?|investment|funding|million|billion/i.test(r.title);
+    const business=uniquePicks(all.filter(r=>r.kind==='产业').sort((a,b)=>Number(market(b))-Number(market(a))),2);
+    const title=featured?t.title:t.question;
+    const desc=featured?t.lead:lead?lead.title:'近 7 天暂无相关材料，仍可在动态库检索历史记录。';
+    main.style.setProperty('--topic','var(--rd-'+t.hue+')');
+    const ref=featured?'arXiv · '+t.paper:(lead?lead.kind+' · '+stamp(lead.time,true):'研究专题');
+    const cover='<div class="rd-cover"><div class="rd-cover-text"'+(ui.illustration?'':' style="width:100%"')+'><div class="rd-meta">'+esc(ref)+'</div><h1>'+title+'</h1><p>'+esc(desc)+'</p><div class="rd-cover-row">'+button('rd-follow','follow',i,icon('star',14,follow)+(follow?'已关注':'关注进展'),'aria-pressed="'+follow+'"')+(lead?link(lead.url,'阅读原文 ↗','rd-read'):'')+'</div></div>'+(ui.illustration?art(i):'')+'</div>';
+    let bar='<div class="rd-tabs" role="group" aria-label="研究视角">'+['技术研读','相关动态','商业观察'].map((s,j)=>button('','pane',j,s,'aria-pressed="'+(state.p===j)+'"')).join('')+'</div>';
+    let body='',task='';
+    if(v===3){
+      bar='';
+      body=piece('lab','验证目标',t.test)+'<div class="rd-steps">'+t.steps.map((s,j)=>'<label class="rd-step cursor-interaction"><input type="checkbox" class="cursor-interaction" data-step="'+j+'" '+((state.done[i]&(1<<j))?'checked':'')+'><span>'+s+'</span></label>').join('')+'</div>';
+      task='<div><h3>'+icon('check')+'已完成 '+progress(i)+' / 3 步</h3>'+button('rd-remove','remove',i,'移出清单')+'</div>'+button('rd-cta','view',0,'回到研读'+icon('arrow'));
+    }else{
+      if(state.p===0){
+        if(featured)body=piece('book','作者报告的结果',t.finding)+piece('alert','适用边界',t.caveat);
+        else body=lead?piece('book','本周原文摘录',esc(lead.desc||lead.title))+(related[0]?evidence(related[0]):''):note('本周暂无可核实的结果');
+      }else if(state.p===1){
+        body=(related.map(evidence).join('')||note('暂未发现其他动态'))+button('rd-see','related',i,'查看专题资料 '+icon('arrow',14));
+      }else{
+        body=(business.map(evidence).join('')||note('本周暂无单独收录的产业报道'))+piece('idea','待验证的应用假设',t.business);
+      }
+      task='<div><h3>'+icon('lab',17)+'建议实验</h3><p>'+t.test+'</p></div>'+(queued?button('rd-cta','go',i,'查看验证清单'+icon('arrow',14),'data-kind="jump"'):button('rd-cta','add',i,icon('plus',15)+'加入验证清单'));
+    }
+    main.innerHTML=cover+rating(lead,'lead')+(lead?inbox.actions(lead,true):'')+bar+'<div class="rd-body">'+body+'</div><div class="rd-action">'+task+'</div>';
+  }
+  /*githubplus.js*/
+  function pick(key,title,options){
+    return '<select class="cursor-interaction" data-filter="'+key+'" aria-label="'+title+'"><option value="">'+title+'</option>'+options.map(x=>'<option value="'+esc(x)+'" '+(filter[key]===x?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select>';
+  }
+  function browser(){
+    const sources=state.v===4;
+    const title=sources?'采集来源':feed.inline?'本周选读':'全部动态';
+    const subtitle=sources?'最近一次检查通过 '+metric.ok+' / '+metric.total+' 个入口，'+metric.active+' 个提供近 7 天的资料。':feed.inline?'从本周 '+num(metric.week)+' 条资料中抽选 '+num(feed.items.length)+' 条。':'检索标题、摘要、论文编号或来源。时间以最近一次采集为准。';
+    const filters=sources?pick('group','全部分组',uniq(feed.sources.map(s=>s.group)))+pick('status','全部状态',['近 7 天有内容','近 7 天无入选','异常','已暂停']):pick('kind','全部类型',kindList)+pick('topic','全部专题',[...Object.keys(feed.counts),'综合动态'])+(feed.inline?'':'<select data-filter="days" aria-label="时间范围" class="cursor-interaction">'+[1,7,30].map(d=>'<option value="'+d+'" '+(d===filter.days?'selected':'')+'>'+(d===1?'近 24 小时':'近 '+d+' 天')+'</option>').join('')+'</select>')+pick('group','全部分组',uniq(feed.sources.map(s=>s.group)));
+    const query=sources?'查找入口或域名':'检索标题、摘要、论文编号';
+    const detail=sources?(feed.inline?'':button('rd-see','view',13,'管理信息源 '+icon('arrow',14))):('<div class="rd-rank-help"><strong>'+(withAI?'本地 AI 辅助评分':'本轮使用规则评分')+'</strong> · 全库 '+num(rated.total)+' 条已评分。点击分数查看五项依据。</div>');
+    const scoring=sources?'':pick('floor','全部分数',scoreFilters)+pick('order','综合推荐',sortOptions);
+    byId('browse').innerHTML='<h2>'+title+'</h2>'+note(subtitle)+detail+'<div class="rd-filters"><input data-filter="q" type="search" placeholder="'+query+'" aria-label="'+query+'" value="'+esc(filter.q)+'">'+filters+scoring+'</div><div id="rd-results" aria-live="polite"></div>';
+    showResults();
+  }
+  function status(s){return s.status==='paused'?'已暂停':s.status==='error'?'异常':s.count?'近 7 天有内容':'近 7 天无入选'}
+  function showResults(){
+    const sources=state.v===4;
+    const q=filter.q.trim().toLowerCase().split(/\s+/);
+    const group=filter.group;
+    const match=v=>q.every(w=>v.toLowerCase().includes(w));
+    let list;
+    if(sources)list=feed.sources.filter(s=>(!group||s.group===group)&&(!filter.status||status(s)===filter.status)&&match(s.name+' '+s.host+' '+s.group)).sort((a,b)=>Number(b.status==='error')-Number(a.status==='error'));
+    else list=feed.items.filter(r=>(!filter.only||r.refs.some(a=>a[0]===filter.only))&&(!filter.kind||r.kind===filter.kind)&&(!filter.topic||r.tags.includes(filter.topic))&&within(r,filter.days)&&(!group||r.refs.some(a=>bySource.get(a[0])?.group===group))&&match([r.title,r.desc,r.tags.join(' '),r.url,...r.refs.map(a=>a[0])].join(' ')));
+    if(!sources&&filter.floor)list=list.filter(r=>filter.floor==='低于 60 分'?r.score<60:r.score>=parseInt(filter.floor,10));
+    if(!sources&&filter.order==='高分优先')list.sort(byScore);
+    if(!sources&&!filter.order&&!filter.only){
+      const groups=new Map(kindList.map(k=>[k,[]])),seen=new Map();
+      for(const r of list.sort(byScore)){
+        const freq=seen.get(r.source)||0;
+        const value=100-r.score+Math.min(10,freq)*2;
+        groups.get(r.kind).push({r,value});
+        seen.set(r.source,freq+1);
+      }
+      for(const group of groups.values())group.sort((a,b)=>b.value-a.value);
+      const rhythm=['论文','文章','项目','新闻','技术','产业','模型','文章','论文','项目','技术','新闻'];
+      const picked=[];
+      while(picked.length<list.length){
+        for(const k of rhythm){const next=groups.get(k).pop();if(next)picked.push(next.r)}
+      }
+      list=picked;
+    }
+    const per=sources?(feed.inline?8:18):(feed.inline?5:12);
+    const pages=Math.max(1,Math.ceil(list.length/per));
+    filter.page=Math.min(Math.max(0,filter.page),pages-1);
+    const start=filter.page*per;
+    const stats='<div class="rd-line"><strong>'+num(list.length)+(sources?' 个入口':' 条')+'</strong>'+(filter.only?button('rd-see','all',0,esc(filter.only)+' ×'):'')+'<span class="rd-spacer"></span>'+button('rd-pg','page',-1,'上一页',filter.page?'':'disabled')+note((filter.page+1)+' / '+pages)+button('rd-pg','page',1,'下一页',filter.page+1===pages?'disabled':'')+'</div>';
+    const html=list.slice(start,start+per).map(r=>{
+      if(sources){
+        const detail=r.status==='paused'?'已暂停':r.status==='error'?'异常 · '+r.error:r.count?'近 7 天 '+r.count+' 条':'近 7 天无入选';
+        const isBoard=['trending','starboard'].includes(r.mode)&&!(feed.inline&&/since=(daily|monthly)/.test(r.url));
+        const sourceBtn=isBoard?button('rd-see','gh-tab',r.mode==='trending'?(r.url.includes('since=daily')?2:r.url.includes('since=monthly')?3:0):1,'查看榜单 '+icon('arrow',14)):(!feed.inline&&r.count)?button('rd-see','source',feed.sources.indexOf(r),'看条目 '+icon('arrow',14)):'';
+        return '<div class="rd-source"><div><strong>'+esc(r.name)+'</strong>'+note(r.group+' · ')+link(r.url,r.host+' ↗','rd-origin')+'</div><div class="'+(r.status==='error'?'rd-error':'')+'">'+esc(detail)+note('上次成功 '+stamp(r.success)+' · 最近条目 '+stamp(r.latest,true)+(r.status==='cached'?' · 无变化':''))+'</div>'+sourceBtn+'</div>';
+      }
+      const label=esc(r.label)+' '+stamp(r.time,r.label.endsWith('日'));
+      return '<article class="rd-post"><div class="rd-postmeta"><b>'+esc(r.kind)+'</b>'+esc(r.tags.slice(0,2).join(' / '))+'<span class="rd-spacer"></span>'+label+'</div>'+entryLink(r)+rating(r,'item')+inbox.abstract(r,true)+'<div class="rd-by">'+sourcesFor(r)+'</div>'+inbox.actions(r,true)+'</article>';
+    }).join('');
+    byId('results').innerHTML=stats+(html||'<div class="rd-empty">这个范围内没有匹配的记录。</div>');
+  }
+  function paint(){
+    desk.style.setProperty('--rd-width',ui.column+'%');
+    const v=state.v;
+    const views=feed.inline?[6,7,0,5,1,2,3,4]:[6,9,11,8,12,10,5,7];
+    if(!feed.inline){
+      byId('subnav').hidden=false;
+      byId('subnav').innerHTML=[1,0,2,3,4,13,14].map(j=>button('','view',j,names[j]+(j===2&&state.watch.length?count(state.watch.length):j===3&&state.tasks.length?count(state.tasks.length):''),j===v?'aria-current="page"':'')).join('');
+    }
+    byId('nav').innerHTML=views.map(j=>button('','view',j,names[j]+((j===2&&state.watch.length)?count(state.watch.length):(j===3&&state.tasks.length)?count(state.tasks.length):''),j===v?'aria-current="page"':'')).join('');
+    byId('clock').textContent='截至 '+stamp(feed.asOf);
+    byId('split').hidden=[1,4,5,6,7,8,9,10,11,12,13,14].includes(v);byId('browse').hidden=!byId('split').hidden;
+    byId('browse').classList.toggle('rd-holding',v===6);
+    if(byId('split').hidden){byId('main').replaceChildren();byId('list').replaceChildren();if(v===5)githubView();else if(v===6)inbox.view();else if(v===7)trends.view();else if(v===8)investigations.view();else if(v===9)digestView.view();else if(v===10)qa.view();else if(v===11)tracking.view();else if(v===12)knowledge.view();else if(v===13)sourceCenter.view();else if(v===14)modelCenter.view();else browser()}else{byId('browse').replaceChildren();study()}
+    const mode='<span class="rd-manual">手动更新'+(feed.inline?'':' · 点击右上角「更新一次」')+'</span>';
+    byId('footer').innerHTML=mode+button('rd-see','view',4,icon('layers',14)+metric.ok+' / '+metric.total+' 个入口正常')+'<span>'+(withAI?'AI 辅助评分 ':'规则评分 ')+num(rated.total)+' 条</span><span class="rd-spacer"></span><span>'+(feed.inline?'精选快照 · ':'')+esc(feed.asOf.slice(0,16).replace('T',' '))+' 北京时间</span>';
+  }
+  function filterReset(){filter={q:'',kind:'',topic:'',days:7,group:'',status:'',page:0,only:'',order:'',floor:''}}
+  desk.addEventListener('click',e=>{
+    const b=e.target.closest('button[data-action]');
+    if(!b||b.disabled)return;
+    const a=b.dataset.action,k=Number(b.dataset.k);
+    let focus='[data-action="'+a+'"][data-k="'+k+'"]';
+    if(a==='page'){filter.page+=k;showResults();byId('results').querySelector(focus)?.focus({preventScroll:true});return}
+    if(a==='all'){filter.only='';filter.page=0;showResults();save();return}
+    if(a==='view'){if(k===6)inbox.home();state.v=k;state.p=0;filterReset();ghPage=0;ghWeek=0}
+    if(a==='gh-score'){
+      const el=byId('score-'+k);
+      el.hidden=!el.hidden;b.setAttribute('aria-expanded',String(!el.hidden));return;
+    }
+    if(a==='gh-page'){
+      ghPage+=k;githubTable();byId('gh-results').querySelector(focus)?.focus({preventScroll:true});return;
+    }
+    if(a==='gh-filter'){state.gh.ai=!!k;ghPage=0;githubView();save();desk.querySelector(focus)?.focus({preventScroll:true});return}
+    if(a==='gh-tab'){state.v=5;state.gh={board:k,ai:false,sort:0};ghPage=0;ghWeek=0}
+    if(a==='priority'){filterReset();state.v=1;filter.floor='70 分及以上';filter.order='高分优先';focus='[data-action="view"][data-k="1"]'}
+    if(a==='topic'){state.t=k}
+    if(a==='pane'){state.p=k}
+    if(a==='related'||a==='source'){
+      state.v=1;filterReset();
+      if(a==='related')filter.topic=topics[k].tag;
+      else {filter.only=feed.sources[k].name;filter.days=7}
+      focus='[data-action="view"][data-k="1"]';
+    }
+    if(a==='follow'){
+      const on=state.watch.includes(k);
+      state.watch=on?state.watch.filter(x=>x!==k):[k,...state.watch];
+      if(on&&state.v===2)focus='[data-action="view"][data-k="2"]';
+    }
+    if(a==='add'){state.tasks=uniq([k,...state.tasks]);focus='[data-action="go"]'}
+    if(a==='go'){state.v=3;state.p=0;focus='[data-action="view"][data-k="3"]'}
+    if(a==='remove'){state.tasks=state.tasks.filter(x=>x!==k);focus='[data-action="view"][data-k="3"]'}
+    paint();save();desk.querySelector(focus)?.focus({preventScroll:true});
+  });
+  desk.addEventListener('input',e=>{
+    if(e.target.dataset.filter==='q'){filter.q=e.target.value;filter.page=0;showResults()}
+  });
+  desk.addEventListener('change',e=>{
+    if(e.target.id==='rd-gh-sort'){state.gh.sort=Number(e.target.value);ghPage=0;githubTable();save();return}
+    if(e.target.id==='rd-gh-week'){ghWeek=Number(e.target.value);ghPage=0;githubView();byId('gh-week')?.focus({preventScroll:true});return}
+    const f=e.target.dataset.filter;
+    if(f&&f!=='q'){filter[f]=f==='days'?Number(e.target.value):e.target.value;filter.page=0;showResults();if(state.v===1)save();return}
+    const k=Number(e.target.dataset.step);
+    if(!valid(k,3))return;
+    const i=state.t;
+    state.done[i]=e.target.checked?state.done[i]|(1<<k):state.done[i]&~(1<<k);
+    paint();save();desk.querySelector('[data-step="'+k+'"]')?.focus({preventScroll:true});
+  });
+  if(feed.inline){
+    read(window.openai?.widgetState?.privateContent?.research);
+    window.addEventListener('openai:set_globals',e=>{if(e.detail?.globals&&'widgetState' in e.detail.globals){read(e.detail.globals.widgetState?.privateContent?.research);paint()}});
+  }else{
+    try{read(JSON.parse(localStorage.getItem(localKey)))}catch{read()}
+    function readHash(){
+      const target=Object.keys(viewHashes).find(k=>viewHashes[k]===location.hash);
+      if(target){state.v=Number(target);return}
+      if(location.hash==='#inbox'||location.hash==='#stocks'){state.v=6;inbox.home(location.hash==='#stocks'?'股票':'today');return}
+      const board=ghHashes.indexOf(location.hash);
+      if(board===-1)return;
+      if(state.v!==5||board!==state.gh.board)state.gh={board,ai:false,sort:0};
+      state.v=5;ghPage=0;ghWeek=0;
+    }
+    tracking.sync();readHash();window.addEventListener('hashchange',()=>{readHash();paint()});
+  }
+  paint();
+  if(feed.inline&&globalThis.Tweak){
+    const tweak=new Tweak({container:desk,onChange:paint});
+    tweak.addSlider(ui,'column',{label:'选题栏宽度',min:29,max:39,step:1,unit:'%'});
+    tweak.addToggle(ui,'details',{label:'显示资料分类数量'});
+    tweak.addToggle(ui,'illustration',{label:'专题插图'});
+  }
+})();
+</script>

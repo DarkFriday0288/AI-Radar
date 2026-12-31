@@ -1,0 +1,135 @@
+{
+  "groups": {
+    "GitHub 周榜": [
+      ["GitHub Trending · 全球周榜","项目","https://github.com/trending?since=weekly","trending"]
+    ],
+    "GitHub 日榜": [
+      ["GitHub Trending · 全球日榜","项目","https://github.com/trending?since=daily","trending"]
+    ],
+    "GitHub 月榜": [
+      ["GitHub Trending · 全球月榜","项目","https://github.com/trending?since=monthly","trending"]
+    ],
+    "GitHub 总榜": [
+      ["GitHub Stars · 全球总榜","项目","https://api.github.com/search/repositories?q=stars:%3E10000+fork:false&sort=stars&order=desc&per_page=100","starboard"]
+    ],
+    "论文索引": [
+      ["arXiv · AI / 机器学习 / 语言","论文","https://rss.arxiv.org/rss/cs.AI+cs.LG+cs.CL+stat.ML","arxiv"],
+      ["arXiv · 视觉 / 机器人 / 多媒体","论文","https://rss.arxiv.org/rss/cs.CV+cs.RO+cs.MM+cs.SD+eess.AS","arxiv"],
+      ["arXiv · 信息检索 / 多智能体 / 交互","论文","https://rss.arxiv.org/rss/cs.IR+cs.MA+cs.HC+cs.NE","arxiv"],
+      ["Hugging Face · Daily Papers","论文","https://huggingface.co/api/daily_papers?limit=80","papers"],
+      ["OpenAlex · 人工智能","论文","https://api.openalex.org/works?filter=primary_topic.subfield.id:1702,from_publication_date:{week},to_publication_date:{today},is_retracted:false&sort=publication_date:desc&per_page=60&select=id,doi,title,publication_date,primary_location","works"]
+    ],
+    "模型与数据": [
+      ["Hugging Face · 模型","模型","https://huggingface.co/api/models?sort=trendingScore&limit=100","hub"],
+      ["Hugging Face · 数据集","模型","https://huggingface.co/api/datasets?sort=trendingScore&limit=60","hub"],
+      ["Hugging Face · Spaces","项目","https://huggingface.co/api/spaces?sort=trendingScore&limit=50","hub"],
+      ["DeepSeek · 中文更新","模型","https://api-docs.deepseek.com/zh-cn/updates/","deepseek"],
+      ["Ollama · 模型动态","模型","https://ollama.com/blog/rss.xml"]
+    ],
+    "实验室与厂商": [
+      ["OpenAI","技术","https://openai.com/news/rss.xml"],
+      ["Anthropic · 新闻","新闻","https://www.anthropic.com/news","anthropic"],
+      ["Anthropic · 研究","技术","https://www.anthropic.com/research","anthropic"],
+      ["Google DeepMind","技术","https://deepmind.google/blog/rss.xml"],
+      ["Google Research","技术","https://research.google/blog/rss/"],
+      ["Google AI","新闻","https://blog.google/technology/ai/rss/"],
+      ["Microsoft Research","技术","https://www.microsoft.com/en-us/research/feed/"],
+      ["Microsoft AI","新闻","https://www.microsoft.com/en-us/ai/blog/feed/"],
+      ["Apple ML Research","技术","https://machinelearning.apple.com/rss.xml"],
+      ["AWS Machine Learning","技术","https://aws.amazon.com/blogs/machine-learning/feed/"],
+      ["NVIDIA 技术博客","技术","https://developer.nvidia.com/blog/feed/","filter"],
+      ["NVIDIA 官方博客","新闻","https://blogs.nvidia.com/feed/","filter"],
+      ["Hugging Face · Blog","技术","https://huggingface.co/blog/feed.xml"],
+      ["BAIR · 伯克利","技术","https://bair.berkeley.edu/blog/feed.xml"],
+      ["MIT AI","技术","https://news.mit.edu/rss/topic/artificial-intelligence2"],
+      ["AIhub","技术","https://aihub.org/feed/"],
+      ["Databricks","技术","https://www.databricks.com/feed","filter"],
+      ["MarkTechPost","技术","https://www.marktechpost.com/feed/"]
+    ],
+    "中文资讯": [
+      ["量子位","新闻","https://www.qbitai.com/feed","filter"],
+      ["AIBase","新闻","https://www.aibase.com/zh/news","aibase"],
+      ["36氪","产业","https://www.36kr.com/feed","filter"],
+      ["IT之家","新闻","https://www.ithome.com/rss/","filter"],
+      ["InfoQ 中文","技术","https://www.infoq.cn/feed","filter"],
+      ["开源中国","项目","https://www.oschina.net/news/rss","filter"],
+      ["爱范儿","新闻","https://www.ifanr.com/feed","filter"],
+      ["少数派","新闻","https://sspai.com/feed","filter"],
+      ["钛媒体","产业","https://www.tmtpost.com/feed","filter"],
+      ["虎嗅","产业","https://www.huxiu.com/rss/0.xml","filter"],
+      ["iThome 台湾","新闻","https://www.ithome.com.tw/rss","filter"],
+      ["INSIDE","新闻","https://www.inside.com.tw/feed/rss","filter"],
+      ["美团技术团队","技术","https://tech.meituan.com/feed/","filter"],
+      ["阮一峰的网络日志","技术","https://www.ruanyifeng.com/blog/atom.xml","filter"],
+      ["V2EX · 创意分享","项目","https://www.v2ex.com/feed/create.xml","filter"],
+      ["Solidot","新闻","https://www.solidot.org/index.rss","filter"]
+    ],
+    "国际新闻与产业": [
+      ["TechCrunch · AI","产业","https://techcrunch.com/category/artificial-intelligence/feed/"],
+      ["The Verge · AI","新闻","https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"],
+      ["MIT Technology Review","新闻","https://www.technologyreview.com/topic/artificial-intelligence/feed"],
+      ["TechCrunch · 投融资","产业","https://techcrunch.com/category/venture/feed/","filter"],
+      ["WIRED · AI","新闻","https://www.wired.com/feed/tag/ai/latest/rss"],
+      ["Ars Technica · AI","新闻","https://arstechnica.com/ai/feed/"],
+      ["The Decoder","新闻","https://the-decoder.com/feed/"],
+      ["IEEE Spectrum · AI","技术","https://spectrum.ieee.org/feeds/topic/artificial-intelligence.rss"],
+      ["SiliconANGLE · AI","产业","https://siliconangle.com/category/ai/feed/"],
+      ["Crunchbase News","产业","https://news.crunchbase.com/feed/","filter"],
+      ["Sifted","产业","https://sifted.eu/feed","filter"],
+      ["Tech.eu","产业","https://tech.eu/feed/","filter"],
+      ["The Register · AI","新闻","https://www.theregister.com/software/ai_ml/headlines.atom"],
+      ["Techmeme","产业","https://www.techmeme.com/feed.xml","filter"],
+      ["The Next Web","产业","https://thenextweb.com/feed","filter"],
+      ["Rest of World","产业","https://restofworld.org/feed/","filter"],
+      ["GIGAZINE 日本","新闻","https://gigazine.net/news/rss_2.0/","filter"],
+      ["404 Media","新闻","https://www.404media.co/rss/","filter"],
+      ["ZDNET · AI","新闻","https://www.zdnet.com/topic/artificial-intelligence/rss.xml"]
+    ],
+    "工程与社区": [
+      ["GitHub Blog · AI","技术","https://github.blog/ai-and-ml/feed/"],
+      ["GitHub Changelog · Copilot","项目","https://github.blog/changelog/label/copilot/feed/"],
+      ["LangChain Blog","技术","https://www.langchain.com/blog/rss.xml"],
+      ["Cloudflare · AI","技术","https://blog.cloudflare.com/tag/ai/rss/"],
+      ["Docker Blog","技术","https://www.docker.com/blog/feed/","filter"],
+      ["Simon Willison","技术","https://simonwillison.net/atom/everything/","filter"],
+      ["InfoQ 国际","技术","https://www.infoq.com/feed/","filter"],
+      ["Latent Space","技术","https://www.latent.space/feed"],
+      ["Interconnects","技术","https://www.interconnects.ai/feed"],
+      ["Sebastian Raschka","技术","https://magazine.sebastianraschka.com/feed"],
+      ["Import AI","技术","https://importai.substack.com/feed"],
+      ["One Useful Thing","技术","https://www.oneusefulthing.org/feed"],
+      ["Deep Learning Weekly","技术","https://www.deeplearningweekly.com/feed"],
+      ["Hacker News · LLM","技术","https://hn.algolia.com/api/v1/search_by_date?query=LLM&tags=story&numericFilters=points%3E4&hitsPerPage=40","hn"],
+      ["Hacker News · AI Agent","技术","https://hn.algolia.com/api/v1/search_by_date?query=AI%20agent&tags=story&numericFilters=points%3E4&hitsPerPage=40","hn"],
+      ["Hacker News · Show HN","项目","https://hn.algolia.com/api/v1/search_by_date?query=AI&tags=show_hn&numericFilters=points%3E3&hitsPerPage=35","hn"],
+      ["Product Hunt","项目","https://www.producthunt.com/feed","filter"],
+      ["DEV · AI","技术","https://dev.to/feed/tag/ai"],
+      ["Lobsters · AI","技术","https://lobste.rs/t/ai.rss"]
+    ],
+    "政策与标准": [
+      ["欧盟数字战略","产业","https://digital-strategy.ec.europa.eu/en/rss.xml","filter"],
+      ["美国 NIST","产业","https://www.nist.gov/news-events/news/rss.xml","filter"],
+      ["EFF","产业","https://www.eff.org/rss/updates.xml","filter"]
+    ]
+  },
+  "news_queries": [
+    ["国产模型","模型","DeepSeek OR 千问 OR 混元 OR 智谱 OR 豆包 OR MiniMax OR Kimi","CN"],
+    ["中国具身智能","新闻","人形机器人 OR 具身智能 OR 世界模型","CN"],
+    ["国产算力","产业","AI芯片 OR 算力中心 OR 国产GPU","CN"],
+    ["中国投融资","产业","AI 融资 OR 人工智能 并购","CN"],
+    ["中国政策","产业","人工智能 监管 OR 人工智能 标准","CN"],
+    ["中文技术媒体","技术","AI (site:jiqizhixin.com OR site:leiphone.com OR site:geekpark.net OR site:zhidx.com)","CN"],
+    ["国际政策","产业","AI regulation OR AI governance","US"],
+    ["欧美创业","产业","AI startup funding OR AI acquisition","US"],
+    ["日本","新闻","生成AI OR 大規模言語モデル","JP"],
+    ["韩国","新闻","생성형 AI OR 인공지능 반도체","KR"],
+    ["欧洲","新闻","artificial intelligence Europe startup OR AI Act","GB"],
+    ["印度","新闻","India AI startup OR India large language model","IN"]
+  ],
+  "github_discovery": ["llm","ai-agents","rag","machine-learning","computer-vision","generative-ai","mcp"],
+  "github_releases": [
+    "vllm-project/vllm","sgl-project/sglang","ggml-org/llama.cpp","ollama/ollama","huggingface/transformers","huggingface/diffusers","huggingface/peft","pytorch/pytorch","ml-explore/mlx","unslothai/unsloth","hiyouga/LlamaFactory","modelscope/ms-swift",
+    "langchain-ai/langchain","langchain-ai/langgraph","run-llama/llama_index","langgenius/dify","infiniflow/ragflow","open-webui/open-webui","microsoft/autogen","google/adk-python","openai/openai-agents-python","openai/codex","anthropics/claude-code","google-gemini/gemini-cli","browser-use/browser-use","modelcontextprotocol/python-sdk","BerriAI/litellm",
+    "Comfy-Org/ComfyUI","PaddlePaddle/PaddleOCR","docling-project/docling","opendatalab/MinerU","QwenLM/Qwen-Agent","deepseek-ai/DeepEP","milvus-io/milvus","qdrant/qdrant"
+  ]
+}
