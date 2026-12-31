@@ -17,7 +17,7 @@
 
 以「端侧大模型推理最近有哪些进展？手机实测时有没有报告功耗？」为例。
 
-1. 在 Windows 项目目录运行一次 `python -I -X utf8 -B workbench_link.py --install`，用同一目录生成的 `ai-radar.html` 打开工作台。允许浏览器按提示调用本机应用。注册情况可以用 `python -I -X utf8 -B workbench_link.py --verify` 检查。
+1. 在 Windows 上，从仓库根目录运行一次 `python -I -X utf8 -B src/workbench_link.py --install`，用同一目录生成的 `ai-radar.html` 打开工作台。允许浏览器按提示调用本机应用。注册情况可以用 `python -I -X utf8 -B src/workbench_link.py --verify` 检查。
 2. 在「领域深度研究」输入问题，选「近 30 天」和「多轮核验」。想先检查现有资料就用「仅查本地」，需要补充公开资料和尝试获取原文时选「联网查新」。
 3. 点击「开始研究」。完成后先展开「检索范围与来源」，检查本地库截止日期、成功响应的入口、联网入选数与正文覆盖情况。即使检索入口正常返回，也可能没有一条新资料入选。
 4. 在「交叉核对与反方证据」里查找有没有同类设备、同一负载和测量时长的对照。点结论旁的 `[n]` 回到「证据时间线」，展开原文笔记。假如只看到内存下降，缺少设备功耗或续航数据，应保留「耗电是否下降尚待核实」。
@@ -34,7 +34,7 @@
 
 ## 执行流程与数据结构
 
-`research.js` 负责表单、进度、历史和导出。[`workbench_link.py`](../workbench_link.py) 校验来自页面的请求并取得与更新共用的单写入锁。[`research.run()`](../research.py) 读取资料并返回一个字典。研究不会把一次性的检索结果并入主动态库。
+`desktop/js/research.js` 负责表单、进度、历史和导出。[`src/workbench_link.py`](../src/workbench_link.py) 校验来自页面的请求并取得与更新共用的单写入锁。[`research.run()`](../src/research.py) 读取资料并返回一个字典。研究不会把一次性的检索结果并入主动态库。
 
 ```mermaid
 flowchart TD
@@ -56,6 +56,9 @@ flowchart TD
 ### Python 调用
 
 ```python
+import sys
+
+sys.path.insert(0, "src")
 import research
 
 def progress(stage, done, total):
@@ -94,9 +97,9 @@ for evidence in report["evidence"]:
 
 ### 从问题得到候选资料
 
-[`research.planning()`](../research.py) 先识别规范的 GitHub 仓库名，再检查普通问题中的邮箱、密钥样式、长数字、部分本机路径和链接。命中敏感模式时停止构造公开检索词，仍可在本地筛选。这个检查只能识别部分明显模式，**不要把内部课题、凭证或个人身份信息填入公开检索问题**。
+[`research.planning()`](../src/research.py) 先识别规范的 GitHub 仓库名，再检查普通问题中的邮箱、密钥样式、长数字、部分本机路径和链接。命中敏感模式时停止构造公开检索词，仍可在本地筛选。这个检查只能识别部分明显模式，**不要把内部课题、凭证或个人身份信息填入公开检索问题**。
 
-普通问题优先保留已知的双语主题词，合并本机模型产生的中英文短语、别称和规则回退词，清理后最多保留 4 个。公开入口从中选择中文和英文查询，各入口的参数和日期字段由 [`research_sources.py`](../research_sources.py) 生成。
+普通问题优先保留已知的双语主题词，合并本机模型产生的中英文短语、别称和规则回退词，清理后最多保留 4 个。公开入口从中选择中文和英文查询，各入口的参数和日期字段由 [`src/research_sources.py`](../src/research_sources.py) 生成。
 
 | 首轮入口 | 时间和内容口径 |
 | --- | --- |
@@ -110,7 +113,7 @@ for evidence in report["evidence"]:
 
 ### 研究排序与去重
 
-[`research_rank.py`](../research_rank.py) 先核对时间、主题和限定词，再做语义重排。研究排序服务于当前问题，与首页资讯分数分开计算。
+[`src/research_rank.py`](../src/research_rank.py) 先核对时间、主题和限定词，再做语义重排。研究排序服务于当前问题，与首页资讯分数分开计算。
 
 1. 归一化中英文别名，保留强主题及必要的限定词。例如明确问「端侧大模型推理」时，仅提到端侧视觉模型的条目可能被排除。标题或简介开头必须包含关键主题。
 2. 常规主题得分为 `round(35 × 命中概念比例 + 25 × 标题命中概念比例)`。再加入新鲜度 `18 × 0.5^(资料年龄天数 / max(3, days × 0.3))` 与简介长度加分 `min(14, 简介长度 / 24)`。榜单快照、弱匹配和偏题的数据集会被扣分。完整匹配指定仓库名的 GitHub 项目有额外优先级。
@@ -120,7 +123,7 @@ for evidence in report["evidence"]:
 
 ### 第二轮如何核验
 
-[`research_rounds.py`](../research_rounds.py) 使用固定的补查方向。单轮最多 18 条。多轮模式第一轮最多 12 条，第二轮最多新增 6 条，首轮编号不变。没有首轮材料时不会扩大检索。
+[`src/research_rounds.py`](../src/research_rounds.py) 使用固定的补查方向。单轮最多 18 条。多轮模式第一轮最多 12 条，第二轮最多新增 6 条，首轮编号不变。没有首轮材料时不会扩大检索。
 
 以「端侧大模型」为例，首轮若提及功耗或电池寿命，核验方向可以是「能耗 实测」或 `energy benchmark`。项目评测侧重「使用 反馈」。首轮材料决定检查哪个方向，补查词来自经过约束的原主题和固定词表，避免直接拼接文中的任意指令。没有合适的公开词时只在本地补查。
 
@@ -135,7 +138,7 @@ for evidence in report["evidence"]:
 
 ### 从 URL 到可读文字
 
-[`fulltext_fetch.py`](../fulltext_fetch.py) 负责访问和下载，[`fulltext_parse.py`](../fulltext_parse.py) 负责从字节提取正文。
+[`src/fulltext_fetch.py`](../src/fulltext_fetch.py) 负责访问和下载，[`src/fulltext_parse.py`](../src/fulltext_parse.py) 负责从字节提取正文。
 
 | 材料 | 读取方式与可能缺失的内容 |
 | --- | --- |
@@ -158,7 +161,7 @@ for evidence in report["evidence"]:
 
 ### 从文字到可核对的笔记
 
-[`research_read.enrich()`](../research_read.py) 分开统计获取、阅读和用于报告三个环节。
+[`research_read.enrich()`](../src/research_read.py) 分开统计获取、阅读和用于报告三个环节。
 
 1. 最多 4 个抓取工作线程，按段落和句子切块，目标块大小为 10,800 个 UTF-8 字节。超长段落继续切分，保留页码和段号。
 2. 每轮从可读资料中优先选择最多 9 份。根据问题词、实验结果、限制、方法和指标排序，参考文献密集的段落降权。先给每份分配一个重点块，再按文档优先级补读，单轮最多安排 27 个块，最多并行 3 个阅读任务。单块内部可能重试，27 是块预算。
@@ -181,7 +184,7 @@ for evidence in report["evidence"]:
 
 在研究输入框使用规范的 `owner/repo`、`https://github.com/owner/repo` 或 `owner/repo 项目评测`。使用公开仓库名，避免加入子路径、查询参数、授权信息和私人仓库名。
 
-[`research_project.py`](../research_project.py) 对仓库名做严格匹配。联网时并发请求三个公开接口，超时 6 秒，单响应最多 1 MiB。即使无法确认公开状态，仓库名也已经发送到 GitHub。确认失败会跳过向其他索引发送该项目名的检索步骤。
+[`src/research_project.py`](../src/research_project.py) 对仓库名做严格匹配。联网时并发请求三个公开接口，超时 6 秒，单响应最多 1 MiB。即使无法确认公开状态，仓库名也已经发送到 GitHub。确认失败会跳过向其他索引发送该项目名的检索步骤。
 
 | 路径，相对 `https://api.github.com/repos/{owner}/{repo}` | 用途 |
 | --- | --- |
@@ -195,7 +198,7 @@ for evidence in report["evidence"]:
 
 ## 本机生成与模型配置
 
-「模型配置」的检测功能读取文件和配置状态。可用选项由 [`modelcenter.py`](../modelcenter.py) 枚举，保存到 `data/model-settings.json`。以下为默认配置示意。
+「模型配置」的检测功能读取文件和配置状态。可用选项由 [`src/modelcenter.py`](../src/modelcenter.py) 枚举，保存到 `data/model-settings.json`。以下为默认配置示意。
 
 ```json
 {
@@ -220,7 +223,7 @@ for evidence in report["evidence"]:
 3. 支持从 `OLLAMA_MODELS` 或用户默认 Ollama 模型目录发现模型。自动模式优先读取 `RADAR_GGUF`，未指定时尝试 `qwen3.5:2b`。仅把文件复制到 `.engine/gguf/` 后，请在「检测本机配置」中选择对应文件并保存。
 4. 选择具体文件时，标识由解析后的文件路径、大小和修改时间生成。更换或移动文件后需要重新检测并保存。若通过 Windows 协议启动的进程找不到环境变量，检查变量对启动浏览器的用户会话是否可见。
 
-[`summarizer.local_engine()`](../summarizer.py) 在研究期间启动一个仅监听 `127.0.0.1` 随机端口的进程，使用临时认证值并从子进程环境中移除 `DEEPSEEK_API_KEY`。研究请求 3 个并发槽、每槽 8,192 上下文，总参数 `-c 24576`。等待健康检查最多约 65 秒，结束时回收进程。研究调用 `/v1/chat/completions`，使用 JSON Schema、温度 0 和分任务输出预算。请求超时、截断、格式不符或缺少足够证据时，报告会保留能核对的部分。
+[`summarizer.local_engine()`](../src/summarizer.py) 在研究期间启动一个仅监听 `127.0.0.1` 随机端口的进程，使用临时认证值并从子进程环境中移除 `DEEPSEEK_API_KEY`。研究请求 3 个并发槽、每槽 8,192 上下文，总参数 `-c 24576`。等待健康检查最多约 65 秒，结束时回收进程。研究调用 `/v1/chat/completions`，使用 JSON Schema、温度 0 和分任务输出预算。请求超时、截断、格式不符或缺少足够证据时，报告会保留能核对的部分。
 
 逐项分析最多选取 9 条重点证据，分别绑定来源 ID。综合阶段按同类材料分组，每段最多比较 3 条，引用编号由程序附上。`grounded()` 检查数字和部分强断言，`explain()` 尝试生成「一句话讲清楚」「有什么用」「还差什么」。这些校验可拦截部分新增数字、来源错置和过度外推，但仍需人工核对主张是否由引用材料支持。
 
@@ -228,14 +231,14 @@ for evidence in report["evidence"]:
 
 ### 用户操作和发送范围
 
-1. 在项目目录运行 `python -X utf8 -B deepseek_qa.py`，或在页面点「设置密钥」。Windows 客户端使用当前用户的 DPAPI 将凭证保存至 `data/.deepseek.dpapi`。程序优先尝试该文件，失败或不存在时再读取 `DEEPSEEK_API_KEY`。移除本机密钥文件不会删除环境变量。
+1. 在仓库根目录运行 `python -X utf8 -B src/deepseek_qa.py`，或在页面点「设置密钥」。Windows 客户端使用当前用户的 DPAPI 将凭证保存至 `data/.deepseek.dpapi`。程序优先尝试该文件，失败或不存在时再读取 `DEEPSEEK_API_KEY`。移除本机密钥文件不会删除环境变量。
 2. 进入「AI 问答」选择动态库、我的收藏、私人笔记、研究报告、知识库或通用问答。点「检索资料」只做浏览器内排序。标题、来源或标签、正文命中分别使用 4、2、1 的权重，再考虑词的稀有程度、条目分数和时间。最多展示 12 个候选。
 3. 动态库检索默认勾选前 5 条。直接从报告或知识库跳转时会预选传入的前 8 条。从单份报告进入，通常有 1 条报告摘要和最多 7 条原文笔记、摘录或简介。从「对比上次研究」进入时，使用两份报告摘录。**展开预览并取消不希望发送的条目。**
 4. 点「发送给 DeepSeek」发起一次请求。「继续追问」会附上上一轮问答摘录并重新勾选上轮资料，可用「去掉前文」和勾选框调整。选择通用问答时不传资料，仍可能包含界面显示的前文。
 
 ### 浏览器和 Python 的交接
 
-[`qa.js`](../qa.js) 利用本机协议传递任务 ID 和一次性随机值。Python 通过 `data/qa-progress.js` 通知页面本次回环端口。页面对 `http://127.0.0.1:<临时端口>/ask` 发送一次 JSON POST，带 `X-Radar-Once` 请求头，不带浏览器凭证。`deepseek_qa.serve()` 检查路径、Host、`Origin: null`、请求类型、一次性值和请求体长度。等待交接的默认窗口约 45 秒。通过外层校验的 POST 即使正文不合法，也会结束本次交接。
+[`desktop/js/qa.js`](../desktop/js/qa.js) 利用本机协议传递任务 ID 和一次性随机值。Python 通过 `data/qa-progress.js` 通知页面本次回环端口。页面对 `http://127.0.0.1:<临时端口>/ask` 发送一次 JSON POST，带 `X-Radar-Once` 请求头，不带浏览器凭证。`deepseek_qa.serve()` 检查路径、Host、`Origin: null`、请求类型、一次性值和请求体长度。等待交接的默认窗口约 45 秒。通过外层校验的 POST 即使正文不合法，也会结束本次交接。
 
 以下是浏览器到 Python 的业务数据示例，只用于说明格式，示例材料为虚构数据。
 
@@ -255,7 +258,7 @@ for evidence in report["evidence"]:
 }
 ```
 
-[`deepseek_qa.check_payload()`](../deepseek_qa.py) 要求字段集合严格匹配，问题最多 1,600 字符，前文最多 3,500 字符。材料最多 8 条，每条标题、来源、日期和文本分别限制为 350、110、24 和 2,600 字符。回环请求体总上限为 112 KiB。
+[`deepseek_qa.check_payload()`](../src/deepseek_qa.py) 要求字段集合严格匹配，问题最多 1,600 字符，前文最多 3,500 字符。材料最多 8 条，每条标题、来源、日期和文本分别限制为 350、110、24 和 2,600 字符。回环请求体总上限为 112 KiB。
 
 Python 为所选材料重新分配从 1 开始的 ID，将问题、材料和前文序列化为消息内容，请求 `https://api.deepseek.com/chat/completions`。密钥放在授权请求头中。该调用不提供浏览或执行工具，使用非流式响应，`temperature=0.2`、`max_tokens=2400`，请求超时参数 110 秒，响应体上限 1 MiB。
 
@@ -263,7 +266,7 @@ Python 为所选材料重新分配从 1 开始的 ID，将问题、材料和前�
 
 ## 知识库与资料关联
 
-[`knowledge.js`](../knowledge.js) 的 `collect()` 将当前浏览器中的笔记、收藏、稍后读、研究报告、追踪课题和已保存卡片构造成统一视图。原始数据仍由各功能管理。使用「保留快照」后，即使来源从历史列表退出，仍可查阅保存时的快照。
+[`desktop/js/knowledge.js`](../desktop/js/knowledge.js) 的 `collect()` 将当前浏览器中的笔记、收藏、稍后读、研究报告、追踪课题和已保存卡片构造成统一视图。原始数据仍由各功能管理。使用「保留快照」后，即使来源从历史列表退出，仍可查阅保存时的快照。
 
 - 检索使用标题、正文、来源、标签及引用标题。知识库中的空格分隔词要求全部命中。研究报告和追踪条目在构建知识库视图时各最多保留 12,000 字符，转交问答时仍按每条 2,600 字符截取。
 - 「可能相关」按共同出处加 80 分、两条收件箱记录的首个语义近邻关系加 30 分、每个共同标签加 12 分、共同词按长度加 1 或 4 分。分数超过 1 才参与排序，最多展示 5 个，已关联的条目不再重复建议。
@@ -295,6 +298,9 @@ Python 为所选材料重新分配从 1 开始的 ID，将问题、材料和前�
 from datetime import datetime, timedelta
 from unittest.mock import patch
 
+import sys
+
+sys.path.insert(0, "src")
 import feeds
 import research
 
@@ -331,21 +337,21 @@ print(result["evidence"][0]["basis"])
 ### 运行针对性测试
 
 ```shell
-python -B -X utf8 -m unittest -v test_research test_research_rank test_research_sources test_research_rounds
-python -B -X utf8 -m unittest -v test_fulltext_fetch test_fulltext_parse test_research_read
-python -B -X utf8 -m unittest -v test_research_bridge test_deepseek_qa test_models
+python -X utf8 -B -m unittest -v tests.test_research tests.test_research_rank tests.test_research_sources tests.test_research_rounds
+python -X utf8 -B -m unittest -v tests.test_fulltext_fetch tests.test_fulltext_parse tests.test_research_read
+python -X utf8 -B -m unittest -v tests.test_research_bridge tests.test_deepseek_qa tests.test_models
 ```
 
 测试通过模拟数据验证检索、回退和 API 请求格式。一次性问答交接测试会在本机开临时回环端口。未安装 PDF 引擎时，依赖 `.engine/fulltext/pypdf` 的测试会跳过。需要覆盖 PDF 解析时，可在有网络且允许安装依赖的环境中先执行下列命令，再运行解析测试。
 
 ```shell
 python -m pip install --target .engine/fulltext -r requirements-pdf.txt
-python -B -X utf8 -m unittest -v test_fulltext_parse
+python -X utf8 -B -m unittest -v tests.test_fulltext_parse
 ```
 
 | 现象 | 建议先检查 |
 | --- | --- |
-| 点研究后未收到本机确认 | 重新运行 `python -I -X utf8 -B workbench_link.py --install`，确认打开的是同一目录中的本地页面，允许浏览器启动应用。约 90 秒未收到首次确认或约 10 分钟进度不变时，页面会停止等待。停止等待不保证 Python 任务已退出 |
+| 点研究后未收到本机确认 | 重新运行 `python -I -X utf8 -B src/workbench_link.py --install`，确认打开的是同一目录中的本地页面，允许浏览器启动应用。约 90 秒未收到首次确认或约 10 分钟进度不变时，页面会停止等待。停止等待不保证 Python 任务已退出 |
 | 提示已有研究或更新 | 两者共享写入锁，请等当前任务结束。另开标签页不会绕开该锁 |
 | 检索成功，报告仍主要引用旧资料 | 对比 `cached`、`checks`、`stats.online` 和 `rounds[].added`，缩短问题中的限定词或扩大时间范围。看日期标签区分首次发表、报道和近期推送 |
 | 拿到论文摘要却没有正文 | 看对应条目的 `fetchIssue` 和 `reading`，检查是否只有索引页、访问受限、文件过大、扫描件或缺少 PDF 引擎 |

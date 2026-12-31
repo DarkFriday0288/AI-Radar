@@ -5,12 +5,12 @@ from contextlib import redirect_stdout, redirect_stderr
 from pathlib import Path
 from types import SimpleNamespace
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 LINK = DATA / 'workbench-link.js'
 SCHEME = 'radar-desk-' + hashlib.sha256(str(ROOT).casefold().encode()).hexdigest()[:12]
 CLASSES = 'Software\\Classes\\' + SCHEME
-OWNER = str(ROOT / 'workbench_link.py')
+OWNER = str(Path(__file__).resolve())
 ASSIGN = 'window.radarButton='
 ID = re.compile(r'[0-9a-f]{32}')
 PROGRESS = ('sources','market','score','summary','publish')
@@ -236,7 +236,7 @@ def main(args):
         qa=None if uid or request else validate_qa(args[1])
         if not uid and not request and not qa:return 2
         os.chdir(ROOT)
-        sys.path.insert(0,str(ROOT))
+        sys.path.insert(0,str(ROOT / 'src'))
         with open(os.devnull,'w',encoding='utf8') as log,redirect_stdout(log),redirect_stderr(log):
             if qa:return qa_once(*qa)
             import radar

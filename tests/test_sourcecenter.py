@@ -23,6 +23,7 @@ class CenterTests(unittest.TestCase):
         tmp = TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
+        (self.root / 'config').mkdir()
         self.path = self.root / 'data' / 'subscriptions.json'
         self.patch(feeds, 'ROOT', self.root)
         self.patch(sub, 'FILE', self.path)
@@ -35,7 +36,7 @@ class CenterTests(unittest.TestCase):
                                                   {'enabled': False}]]})
 
     def write(self, name, data):
-        (self.root / name).write_text(json.dumps(data), encoding='utf8')
+        (self.root / 'config' / name).write_text(json.dumps(data), encoding='utf8')
 
     def patch(self, target, key, *args, **kwargs):
         fixture = patch.object(target, key, *args, **kwargs)

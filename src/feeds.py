@@ -11,7 +11,7 @@ from urllib.error import HTTPError, URLError
 from xml.etree import ElementTree as ET
 import gzip, io, json, os, re, ssl, subprocess, threading, time
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 TZ = timezone(timedelta(hours=8))
 UA = 'AI-Radar/1.1 (personal RSS reader; metadata only)'
 LIMIT = 14 * 1024 * 1024
@@ -34,7 +34,7 @@ def fmt(t): return t.astimezone(TZ).isoformat(timespec='seconds')
 CHANNELS=('科技','商业','产品设计','科学','学习','股票')
 
 def builtin_sources(now):
-    spec=json.loads((ROOT/'sources.json').read_text(encoding='utf-8-sig'))
+    spec=json.loads((ROOT/'config'/'sources.json').read_text(encoding='utf-8-sig'))
     groups=spec['groups']
     languages={'CN':'zh-Hans','US':'en','GB':'en','IN':'en','JP':'ja','KR':'ko'}
     groups['区域新闻索引']=[]
@@ -54,7 +54,7 @@ def builtin_sources(now):
             url=url.format(today=str(now.date()),week=str(now.date()-timedelta(days=7)),month=str(now.date()-timedelta(days=29))).replace('>','%3E')
             if urlsplit(url).scheme!='https' or not urlsplit(url).hostname:raise ValueError('无效地址 '+url)
             sources.append(dict(name=name,kind=kind,group=group,url=url,mode=m[0] if m else 'feed'))
-    for catalog in (ROOT/'channels.json',ROOT/'stocks.json'):
+    for catalog in (ROOT/'config'/'channels.json',ROOT/'config'/'stocks.json'):
         if not catalog.exists():continue
         groups=json.loads(catalog.read_text(encoding='utf-8-sig'))
         for channel,entries in groups.items():
@@ -62,7 +62,7 @@ def builtin_sources(now):
             for name,url in entries:
                 if urlsplit(url).scheme!='https' or not urlsplit(url).hostname:raise ValueError('无效地址 '+url)
                 sources.append(dict(name=name,kind='文章',group=channel,channel=channel,url=url,mode='feed'))
-    extra=ROOT/'horizon_sources.json'
+    extra=ROOT/'config'/'horizon_sources.json'
     if extra.is_file():
         from horizon_sources import catalog
         sources.extend(catalog(extra,now,include_disabled=True))

@@ -12,7 +12,7 @@ import unicodedata
 import pulse
 
 
-PROFILES = json.loads(Path(__file__).with_name('digest_profiles.json').read_text('utf8'))
+PROFILES = json.loads((Path(__file__).resolve().parents[1] / 'config' / 'digest_profiles.json').read_text('utf8'))
 SIGNALS = {key: [re.compile(pattern, re.I) for pattern in profile['signals']]
            for key, profile in PROFILES.items()}
 NOTICE = re.compile(r'征稿|青年编委|文献清单|编委招募|call for papers', re.I)

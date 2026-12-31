@@ -28,7 +28,7 @@ def batch():
 
 class ChannelChecks(unittest.TestCase):
     def test_profiles(self):
-        profiles=json.loads((semantic.ROOT/'channel_interests.json').read_text(encoding='utf-8'))
+        profiles=json.loads((semantic.ROOT/'config'/'channel_interests.json').read_text(encoding='utf-8'))
         self.assertEqual(set(profiles),set(scoring.CHANNEL_RULES))
         self.assertEqual(set(profiles),semantic.CHANNELS)
         self.assertEqual(sum(n for _,n in scoring.DIMENSIONS),100)
@@ -105,7 +105,7 @@ class ChannelChecks(unittest.TestCase):
                 if r.get('channel'):
                     self.assertTrue(info['interest'].startswith(r['channel']+' · '),info)
             self.assertNotIn('channel',original)
-            self.assertIn(original['rating']['interest'],json.loads((semantic.ROOT/'interests.json').read_text(encoding='utf-8')))
+            self.assertIn(original['rating']['interest'],json.loads((semantic.ROOT/'config'/'interests.json').read_text(encoding='utf-8')))
             self.assertGreater(second['repeat'][2],.99)
 
 if __name__=='__main__':unittest.main()

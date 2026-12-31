@@ -87,7 +87,7 @@ def attach_previous(ret,prior):
 # counters come exclusively from the current GitHub response. New repos use topic guidance.
 def load_notes():
     try:
-        notes=json.loads((feeds.ROOT/'repo_notes.json').read_text(encoding='utf-8-sig'))
+        notes=json.loads((feeds.ROOT/'config'/'repo_notes.json').read_text(encoding='utf-8-sig'))
         return {k.casefold():v for k,v in notes.items() if isinstance(v,list) and 2<=len(v)<=3 and all(isinstance(x,str) for x in v)}
     except (OSError,ValueError,AttributeError):
         return {}

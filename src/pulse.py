@@ -10,7 +10,7 @@ import re
 import unicodedata
 
 TZ = timezone(timedelta(hours=8))
-RUNS = Path(__file__).resolve().parent / 'data' / 'runs.jsonl'
+RUNS = Path(__file__).resolve().parents[1] / 'data' / 'runs.jsonl'
 DAY = timedelta(days=1)
 
 # An item can be relevant to more than one sector. Keep the sector definitions

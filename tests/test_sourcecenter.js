@@ -1,7 +1,7 @@
-// Local DOM and bridge doubles only. Run with node --test test_sourcecenter.js.
+// Local DOM and bridge doubles only. Run with node --test tests/test_sourcecenter.js.
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm');
-const source=require('node:fs').readFileSync(require('node:path').join(__dirname,'sourcecenter.js'),'utf8');
+const source=require('node:fs').readFileSync(require('node:path').join(__dirname,'..','desktop','js','sourcecenter.js'),'utf8');
 function launch(stored=null){
   const listeners={},boxes={},browse={},calls=[];
   const el=name=>boxes[name]??(boxes[name]={dataset:{},focus(){},scrollIntoView(){}});

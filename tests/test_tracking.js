@@ -1,7 +1,7 @@
-// node test_tracking.js  — in-memory snapshots only
+// node --test tests/test_tracking.js  — in-memory snapshots only
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm');
-const source=require('node:fs').readFileSync(require('node:path').join(__dirname,'tracking.js'),'utf8');
+const source=require('node:fs').readFileSync(require('node:path').join(__dirname,'..','desktop','js','tracking.js'),'utf8');
 const day=n=>new Date(Date.UTC(2026,0,n,8)).toISOString();
 const row=(id,title='Codex Cloud',extra={})=>({uid:String(id),title,url:'https://example.test/'+id,
   time:day(1),desc:'First version',score:70,source:'Test',...extra});

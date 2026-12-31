@@ -66,7 +66,7 @@ function pythonExecutable() {
 export function collect(translateOnly=false) {
   if (running()) return progress();
   const before = snapshot().status.asOf;
-  const task = translateOnly ? ['chinese_reader.py','--progress'] : ['radar.py','--progress','--chinese'];
+  const task = translateOnly ? ['src/chinese_reader.py','--progress'] : ['src/radar.py','--progress','--chinese'];
   const child = spawn(pythonExecutable(), ['-X','utf8','-B', ...task], {
     cwd: root, windowsHide: true, shell: false, stdio: ['ignore','pipe','ignore']
   });

@@ -190,7 +190,7 @@
           if(active())statusBox();
         }
         if(Date.now()-(row?.at||job.start)>(row?600000:90000)){
-          stop(row?'进度暂未更新，可稍后重新研究。':'未收到本机确认。请允许浏览器打开应用，或在项目目录运行「python -I -X utf8 -B workbench_link.py --install」后刷新页面。');return;
+          stop(row?'进度暂未更新，可稍后重新研究。':'未收到本机确认。请允许浏览器打开应用，或在项目目录运行「python -I -X utf8 -B src/workbench_link.py --install」后刷新页面。');return;
         }
         timer=setTimeout(poll,950);
       }finally{waiting=false}
@@ -198,7 +198,7 @@
     function start(){
       if(job||!question.trim())return;
       if(!connection){
-        notice='请用本机浏览器打开工作台。若尚未连接，请在项目目录运行「python -I -X utf8 -B workbench_link.py --install」后刷新页面。';statusBox();return;
+        notice='请用本机浏览器打开工作台。若尚未连接，请在项目目录运行「python -I -X utf8 -B src/workbench_link.py --install」后刷新页面。';statusBox();return;
       }
       const clean=question.replace(/\s+/gu,' ').replace(/[\p{Cc}\p{Cf}\p{Cs}]/gu,'').trim();
       if(!clean||clean.length>180){notice='请填写 1 至 180 个字符的研究问题。';statusBox();return}

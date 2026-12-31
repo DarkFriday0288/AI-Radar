@@ -4,7 +4,7 @@
 
 ## 初次使用
 
-面向 Windows，使用 Node.js 24.22.1 或更新版本、npm 和 Python 3.10 以上。已验证 Node.js 26。安装命令均从项目根目录执行。
+面向 Windows，使用 Node.js 24.22.1 或更新版本、npm 和 Python 3.10 以上。已验证 Node.js 26。先在仓库根目录打开终端，第一条命令会进入 `website/`。下文的 npm 和 Node.js 命令均在此目录执行，Python 命令则在仓库根目录执行。
 
 ```powershell
 Set-Location website
@@ -24,8 +24,8 @@ npm start
 - 界面显示的「机译」来自本机模型或旧摘要缓存。短文缺乏足够信息时，可能只有中文标题。数值、专有名词和引述可能出错，请核对原始报道。中文繁简转换使用 OpenCC。
 - 「手动更新」采集后会尝试翻译至多 320 条。要继续翻译旧资料，进入全部语言后按「补译中文」。它不会更新来源、改动原始时间、触发付费模型或创建定时任务。若没有本机模型，仍可阅读原生中文、已有译稿和全部原文。
 - 本地模型使用现有的 llama-server 与模型中心设置。可通过 `RADAR_LLAMA_SERVER` 指定程序路径，通过 `RADAR_GGUF` 指定兼容的模型文件，也可在模型设置中选择。将模型放在项目根目录的 `.engine/gguf/qwen3.5-2b.gguf` 时可以自动选择。关闭生成后保留旧缓存，模型文件不纳入版本管理。
-- 本地标题、摘要和校订稿分别保存于 data/reader-zh.json、data/reader-edits.json，均位于项目根目录下，按 uid 关联。修改前可先备份。校订稿的单条值由 sourceTitle、title、summary 和可选的 reason 组成。只有 sourceTitle 与当前原始标题一致时才采用校订。缓存和校订不修改原始采集记录、评分与链接。
-- 命令行可从项目根目录执行 python -X utf8 -B chinese_reader.py --limit 100，仅补译已有资料。采集和补译共用写锁。
+- 本地标题、摘要和校订稿分别保存于仓库根目录下的 `data/reader-zh.json` 和 `data/reader-edits.json`，按 uid 关联。修改前可先备份。校订稿的单条值由 sourceTitle、title、summary 和可选的 reason 组成。只有 sourceTitle 与当前原始标题一致时才采用校订。缓存和校订不修改原始采集记录、评分与链接。
+- 命令行可从项目根目录执行 `python -X utf8 -B src/chinese_reader.py --limit 100`，仅补译已有资料。采集和补译共用写锁。
 
 ### 主题与历史时间线
 
@@ -42,9 +42,9 @@ npm start
 ### 数据从哪里来
 
 - 已有 `../data/items.json` 与 `../data/status.json` 时直接读取这两份结果。首次安装可在空白页面点「手动更新」。打开、刷新、搜索、查看排行榜都不会触发采集。不会安装计划任务。
-- 在全新的测试目录可先用 `python -X utf8 -B radar.py --snapshot examples/demo-snapshot.json` 生成演示数据。命令需在项目根目录运行。不要用演示快照覆盖日常数据。
-- 来源由 [项目根目录的配置](../sources.json)及个人订阅管理。使用本地评分模型时会显示相应结果，无模型时沿用规则评分。未接入线上 AIHOT 的私有信源、账号、模型服务和已发布的数据。个别记录只有原文摘要，标题与摘要可能保留源语言。全文检索仅覆盖已经保存到条目的正文。
-- 研究、问答、模型设置和资料管理复用 [离线工作台](../使用说明.md)，在专用浏览器配置里打开。第一次使用需要生成 `../ai-radar.html`。网页收藏保存在当前浏览器和端口下，和离线工作台各自独立。切换浏览器前可在收藏页导出。分享链接指向本机，在另一台设备上无法直接读取本机资料。
+- 在全新的测试目录可先用 `python -X utf8 -B src/radar.py --snapshot examples/demo-snapshot.json` 生成演示数据。命令需在项目根目录运行。不要用演示快照覆盖日常数据。
+- 来源由 [内置信息源配置](../config/sources.json) 及个人订阅管理。使用本地评分模型时会显示相应结果，无模型时沿用规则评分。未接入线上 AIHOT 的私有信源、账号、模型服务和已发布的数据。个别记录只有原文摘要，标题与摘要可能保留源语言。全文检索仅覆盖已经保存到条目的正文。
+- 研究、问答、模型设置和资料管理复用 [离线工作台](../docs/使用说明.md)，在专用浏览器配置里打开。第一次使用需要生成 `../ai-radar.html`。网页收藏保存在当前浏览器和端口下，和离线工作台各自独立。切换浏览器前可在收藏页导出。分享链接指向本机，在另一台设备上无法直接读取本机资料。
 
 ## 实现和数据流
 
@@ -69,7 +69,7 @@ npm start
 
 ### 手动更新与本机控制
 
-读取 `GET /_radar/update` 只返回状态。点击按钮才会向同一路径发送带同源标记的 POST。服务器直接调用 Python，采集时执行 `radar.py --progress --chinese`，补译时执行 `chinese_reader.py --progress`。Python 使用 `data/refresh.lock` 防止并发写入。更新时保留旧快照，界面在任务进行中查询阶段和进度。正常结束且快照时间变化后重新载入页面。采集异常时可检查 `data/last-error.json` 及本机运行环境。
+读取 `GET /_radar/update` 只返回状态。点击按钮才会向同一路径发送带同源标记的 POST。服务器直接调用 Python，采集时执行 `src/radar.py --progress --chinese`，补译时执行 `src/chinese_reader.py --progress`。Python 使用 `data/refresh.lock` 防止并发写入。更新时保留旧快照，界面在任务进行中查询阶段和进度。正常结束且快照时间变化后重新载入页面。采集异常时可检查 `data/last-error.json` 及本机运行环境。
 
 `POST /_radar/open` 只接受预设工具名，无法传入文件路径或命令。网页不会获取启动台密钥。启动台验证服务使用随机挑战与签名，忙碌时停止请求返回 409。仅在成功绑定 18750 后写入当前用户目录下的控制凭据。勿把这个个人工作台直接用反向代理暴露到公网。
 
@@ -82,6 +82,6 @@ npm run build
 node local/preview-check.mjs
 ```
 
-网页检查使用本机 Chrome 和临时端口 19753，要求已有 AI 频道资料和 GitHub 榜单。可设置 `CHROME_PATH` 指向浏览器。测试会拦截联网请求，并模拟更新按钮的进度。截图写入忽略目录 `../work/website-check/`。在上一级目录执行 `python -X utf8 -B -m unittest discover -v` 可运行 Python 采集、处理和研究测试。
+网页检查使用本机 Chrome 和临时端口 19753，要求已有 AI 频道资料和 GitHub 榜单。可设置 `CHROME_PATH` 指向浏览器。测试会拦截联网请求，并模拟更新按钮的进度。截图写入忽略目录 `../work/website-check/`。在仓库根目录执行 `python -X utf8 -B -m unittest discover -v` 可运行 Python 采集、处理和研究测试。
 
 启动后可看 [服务状态](http://127.0.0.1:18750/api/health)。无法启动时请确认已构建且端口空闲。若手动更新失败，检查 Python 环境、网络和订阅，可通过 `RADAR_PY` 指定解释器。若研究窗口打不开，确认已生成离线页且已安装 Edge 或 Chrome。

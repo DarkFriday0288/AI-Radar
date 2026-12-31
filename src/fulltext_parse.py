@@ -16,7 +16,7 @@ MAX_MARKUP = 16 * 1024 * 1024
 MAX_TEXT = 600_000
 MAX_PAGES = 180
 PDF_TIMEOUT = 12
-ENGINE = Path(__file__).resolve().parent / ".engine" / "fulltext"
+ENGINE = Path(__file__).resolve().parents[1] / ".engine" / "fulltext"
 
 # Exclude access notices even if the rest of the page is a lengthy teaser.
 _GATE = re.compile(

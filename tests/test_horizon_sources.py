@@ -28,7 +28,7 @@ class HorizonSourceTests(unittest.TestCase):
         self.assertTrue(feeds.relevant(dict(mode='index',name='Bluesky · 开源大模型'),'New open source LLMs'))
 
     def test_catalog_integrated_without_network_or_duplicate_urls(self):
-        extra = horizon_sources.catalog(Path(__file__).with_name('horizon_sources.json'), NOW)
+        extra = horizon_sources.catalog(Path(__file__).resolve().parents[1] / 'config' / 'horizon_sources.json', NOW)
         with patch.object(feeds, 'fetch') as fetch:
             sources = feeds.load_sources(NOW, include_custom=False)
             fetch.assert_not_called()

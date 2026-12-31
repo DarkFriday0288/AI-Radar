@@ -2,8 +2,8 @@
     const scopes={feed:'动态库',saved:'我的收藏',notes:'私人笔记',report:'研究报告',knowledge:'知识库',open:'通用问答'};
     const examples=['本周有哪些开源项目值得试用？','最近的 AI 论文有哪些实际用途？','芯片行业有哪些新动向？'];
     const messages={saved:'密钥已加密保存，可以发送问题了。',removed:'已移除本机密钥。',cancelled:'已取消设置。',environment:'已移除本地文件，仍可使用环境变量中的密钥。',
-      missing:'请先点击「设置密钥」配置 DeepSeek API Key，再手动发送。',auth:'密钥验证失败，请重新设置。',balance:'DeepSeek 余额不足，请在开放平台检查账户。',denied:'DeepSeek 拒绝访问，请检查账户权限。',rate:'调用过于频繁，请稍后重试。',network:'未能收到 DeepSeek 的回复，请检查网络。',input:'请求未通过校验，请精简问题或减少资料。',format:'DeepSeek 返回的内容无法解析。',service:'DeepSeek 服务暂时不可用。',error:'本机程序运行失败，请检查 Python，或在项目目录运行「python -X utf8 -B deepseek_qa.py」设置密钥。',
-      bridge:'未能连接本机问答程序。请允许浏览器启动本地应用、访问本地网络，并确认没有其他页面同时提问。',timeout:'没有收到本机回应。请允许浏览器打开本地应用，或在项目目录运行「python -I -X utf8 -B workbench_link.py --install」后刷新页面。'};
+      missing:'请先点击「设置密钥」配置 DeepSeek API Key，再手动发送。',auth:'密钥验证失败，请重新设置。',balance:'DeepSeek 余额不足，请在开放平台检查账户。',denied:'DeepSeek 拒绝访问，请检查账户权限。',rate:'调用过于频繁，请稍后重试。',network:'未能收到 DeepSeek 的回复，请检查网络。',input:'请求未通过校验，请精简问题或减少资料。',format:'DeepSeek 返回的内容无法解析。',service:'DeepSeek 服务暂时不可用。',error:'本机程序运行失败，请检查 Python，或在项目目录运行「python -X utf8 -B src/deepseek_qa.py」设置密钥。',
+      bridge:'未能连接本机问答程序。请允许浏览器启动本地应用、访问本地网络，并确认没有其他页面同时提问。',timeout:'没有收到本机回应。请允许浏览器打开本地应用，或在项目目录运行「python -I -X utf8 -B src/workbench_link.py --install」后刷新页面。'};
     const el=id=>document.getElementById('qa-'+id);
     const cut=(x,n)=>String(x||'').slice(0,n).replace(/[\uD800-\uDBFF]$/,'');
     const uniqueText=arr=>uniq(arr.filter(Boolean)).join('\n');
@@ -103,7 +103,7 @@
        (scope==='open'?'':action('search',icon('search',15)+(searched?'重新检索':'检索资料'),'qa-alt'))+'<i></i><select id="qa-model" aria-label="DeepSeek 模型"'+lock+'><option value="deepseek-flash">Flash</option><option value="deepseek-v4-pro" '+(model.endsWith('pro')?'selected':'')+'>V4 Pro</option></select></div>'+
        '<div class="qa-tip">仅在发送时调用 DeepSeek API，可能产生费用。发送问题、所选片段和显示的前文。未主动保存的对话仅保留在当前页面。</div>'+
        '<div class="qa-row">'+action('reset','新对话')+'<i></i>'+action('send',busy?'正在处理…':'发送给 DeepSeek '+icon('arrow',16),'qa-primary')+'</div>'+
-       '<div role="status" aria-live="polite" id="qa-status">'+esc(notice||(!connection?'首次使用请在项目目录运行「python -I -X utf8 -B workbench_link.py --install」后刷新页面。':''))+'</div>'+
+       '<div role="status" aria-live="polite" id="qa-status">'+esc(notice||(!connection?'首次使用请在项目目录运行「python -I -X utf8 -B src/workbench_link.py --install」后刷新页面。':''))+'</div>'+
        answer()+(!result&&!searched&&scope==='feed'?'<div class="qa-suggest"><b>试着问问</b>'+examples.map((q,i)=>action('sample'+i,q)).join('')+'</div>':'')+
        '</section><aside><h3>'+(pinned?'所选资料':scopes[scope])+'</h3>'+preview()+'</aside></div></div>';
     }
@@ -130,7 +130,7 @@
     }
     const random=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),x=>x.toString(16).padStart(2,'0')).join('');
     async function launch(action){
-      if(!connection){say('请先在项目目录运行「python -I -X utf8 -B workbench_link.py --install」后刷新页面。');return}
+      if(!connection){say('请先在项目目录运行「python -I -X utf8 -B src/workbench_link.py --install」后刷新页面。');return}
       const refs=found.filter((_,i)=>picked.has(i)),q=query.trim(),setup=action==='setup';
       if(!setup&&!q){say('请先输入你的问题。');el('q').focus();return}
       if(!setup&&scope!=='open'&&!refs.length){say('请先检索并勾选资料，或改选「通用问答」。');return}

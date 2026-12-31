@@ -22,11 +22,13 @@ npm start
 
 ### 已有启动台和本地数据
 
+旧版把 `radar.py` 放在根目录，新版将它移到了 `src/`。已有旧版时，建议在独立目录安装新版，保留原有启动路径和数据。若要在原目录升级，先备份 `data/` 和自行修改的配置，已连接离线页按钮的用户需在升级前执行 `python -I -X utf8 -B workbench_link.py --remove`。升级后按下方说明重新连接，原有启动脚本里的 Python 文件路径也需加上 `src/`。
+
 安装了像素启动台 1.5.1 的电脑，选择「资讯雷达」后点击「启动」或「打开」，进入[中文精选](http://127.0.0.1:18750/)。在[全部 AI 动态](http://127.0.0.1:18750/all)中点标题可切换个人频道，点「中文」可切换到全部语言并补译现有资料。在「GitHub 榜单」里选周榜、总榜、日榜或月榜。只有按下「手动更新」才会发起一轮采集。
 
 网页版直接使用 [AIHOT 的开源前端](https://github.com/KKKKhazix/AIHOT)，沿用本项目的本地采集、去重、评分及数据文件。首次从源码安装需先按[网页构建与接口说明](website/README.md)完成构建。离线工作台仍提供深度研究、知识库及问答，下面的截图和操作说明对应这个独立窗口。
 
-[快速体验](#快速体验) · [用户手册](使用说明.md) · [系统架构](docs/architecture.md) · [采集与评分](docs/collection-and-ranking.md) · [深度研究与问答](docs/research-and-qa.md)
+[快速体验](#快速体验) · [目录结构](#目录结构) · [用户手册](docs/使用说明.md) · [系统架构](docs/architecture.md) · [采集与评分](docs/collection-and-ranking.md) · [深度研究与问答](docs/research-and-qa.md)
 
 ![用合成数据生成的资讯雷达首页，左侧为八个频道，中间为今日速览、行业趋势和带评分的资料卡片](docs/workbench.png)
 
@@ -43,7 +45,7 @@ npm start
 ```powershell
 git clone https://github.com/DarkFriday0288/AI-Radar.git
 cd AI-Radar
-python -X utf8 -B radar.py --snapshot examples/demo-snapshot.json --open
+python -X utf8 -B src/radar.py --snapshot examples/demo-snapshot.json --open
 ```
 
 已下载 ZIP 的用户可解压后直接在项目根目录执行最后一行。命令成功后会打开 `ai-radar.html`。浏览器没有自动弹出时，直接双击这个文件。
@@ -61,10 +63,10 @@ python -X utf8 -B radar.py --snapshot examples/demo-snapshot.json --open
 直接运行以下命令即可完整更新一次。首次使用也可以跳过示例，从这里开始。
 
 ```powershell
-python -X utf8 -B radar.py --open
+python -X utf8 -B src/radar.py --open
 ```
 
-在 Windows 上，首次使用 `ai-radar.html` 的更新、研究或问答按钮前，先在项目根目录运行 `python -I -X utf8 -B workbench_link.py --install`，再重新打开页面。连接只对当前 Windows 用户生效。移动目录或更换 Python 后需要重新连接。网页服务的「手动更新」和「补译中文」可以直接使用。
+在 Windows 上，首次使用 `ai-radar.html` 的更新、研究或问答按钮前，先在项目根目录运行 `python -I -X utf8 -B src/workbench_link.py --install`，再重新打开页面。连接只对当前 Windows 用户生效。移动目录或更换 Python 后需要重新连接。网页服务的「手动更新」和「补译中文」可以直接使用。
 
 **所有订阅采集均由用户手动触发。** 打开网页、按 F5、启动浏览器都不会在后台更新订阅。一次任务开始后，即使关闭网页，它也会继续运行到结束。无需常驻 Web 服务或定时任务。
 
@@ -80,7 +82,7 @@ python -X utf8 -B radar.py --open
 | 组织个人资料 | 收件箱、知识库 | 收藏、稍后读、笔记、手动关联、保存资料快照，按需导出 |
 | 跨资料提问 | AI 问答 | 选择材料并核对预览后再发送给 DeepSeek。未配置密钥时仍能使用本地阅读流程 |
 
-随仓库提供 **228 个采集入口，默认启用 226 个**，覆盖科技、商业、产品设计、科学、学习、股票、AI 和 GitHub。入口包括同一机构的多个栏目和主题检索，成功数量取决于当次访问情况。参考 [Horizon 来源对照](来源对照.md) 和 [内置配置统计方法](docs/collection-and-ranking.md#来源清单如何展开)。
+随仓库提供 **228 个采集入口，默认启用 226 个**，覆盖科技、商业、产品设计、科学、学习、股票、AI 和 GitHub。入口包括同一机构的多个栏目和主题检索，成功数量取决于当次访问情况。参考 [Horizon 来源对照](docs/来源对照.md) 和 [内置配置统计方法](docs/collection-and-ranking.md#来源清单如何展开)。
 
 ## 处理流程
 
@@ -106,16 +108,16 @@ flowchart LR
 
 | 功能 | 配置 | 缺少依赖时 |
 | --- | --- | --- |
-| 多语言语义评分 | 运行 `python -X utf8 -B install_model.py` | 自动采用规则评分，可在分项里查看实际方式 |
+| 多语言语义评分 | 运行 `python -X utf8 -B src/install_model.py` | 自动采用规则评分，可在分项里查看实际方式 |
 | 网页与论文阅读 | HTML 解析内置。PDF 引擎按下面命令安装 | 仍可检索标题、摘要和可读网页。扫描件没有内置 OCR |
 | 本地摘要、研究解读 | 兼容的 `llama-server` 和 GGUF 模型，在「模型配置」里选择 | 保留已有摘要，研究可使用关键词和原文摘录 |
-| DeepSeek 问答 | Windows 上运行 `python -X utf8 -B deepseek_qa.py`，或使用 `DEEPSEEK_API_KEY` 环境变量 | 不会发起付费问答请求 |
+| DeepSeek 问答 | Windows 上运行 `python -X utf8 -B src/deepseek_qa.py`，或使用 `DEEPSEEK_API_KEY` 环境变量 | 不会发起付费问答请求 |
 
 ```powershell
 python -m pip install --target .engine/fulltext -r requirements-pdf.txt
 ```
 
-评分安装器将模型文件和 Python 依赖放在 `.engine/`，校验下载文件的大小和 SHA-256。量化模型使用 AVX2，安装前请检查处理器和 Python 环境。安装完成后可用 `python -X utf8 -B radar.py --build` 重算已采集资料。
+评分安装器将模型文件和 Python 依赖放在 `.engine/`，校验下载文件的大小和 SHA-256。量化模型使用 AVX2，安装前请检查处理器和 Python 环境。安装完成后可用 `python -X utf8 -B src/radar.py --build` 重算已采集资料。
 
 | 可选环境变量 | 用途 |
 | --- | --- |
@@ -129,38 +131,54 @@ python -m pip install --target .engine/fulltext -r requirements-pdf.txt
 
 | 命令 | 作用 |
 | --- | --- |
-| `python radar.py` | 联网更新一次，生成文件后退出 |
-| `python radar.py --build` | 以已有采集时间重建工作台、简报、榜单，不重新采集 |
-| `python radar.py --build --summarize` | 重建时调用本地生成模型补齐缺失摘要 |
-| `python subscriptions.py` | 管理自定义订阅。验证新订阅会访问对应地址 |
-| `python -X utf8 -B radar.py --progress --chinese` | 采集一轮，优先生成中文标题和摘要，并记录进度 |
-| `python -X utf8 -B chinese_reader.py --progress` | 补译已有资料，每轮最多 320 条 |
-| `python -I -X utf8 -B workbench_link.py --install` | 为当前 Windows 用户连接离线页按钮 |
-| `python -I -X utf8 -B workbench_link.py --remove` | 解除当前目录的离线页按钮连接，保留已有资料 |
+| `python -X utf8 -B src/radar.py` | 联网更新一次，生成文件后退出 |
+| `python -X utf8 -B src/radar.py --build` | 以已有采集时间重建工作台、简报、榜单，不重新采集 |
+| `python -X utf8 -B src/radar.py --build --summarize` | 重建时调用本地生成模型补齐缺失摘要 |
+| `python -X utf8 -B src/subscriptions.py` | 管理自定义订阅。验证新订阅会访问对应地址 |
+| `python -X utf8 -B src/radar.py --progress --chinese` | 采集一轮，优先生成中文标题和摘要，并记录进度 |
+| `python -X utf8 -B src/chinese_reader.py --progress` | 补译已有资料，每轮最多 320 条 |
+| `python -I -X utf8 -B src/workbench_link.py --install` | 为当前 Windows 用户连接离线页按钮 |
+| `python -I -X utf8 -B src/workbench_link.py --remove` | 解除当前目录的离线页按钮连接，保留已有资料 |
 
 打开 `ai-radar.html` 阅读工作台。Markdown 输出包括 `今日速览.md`、`本周简报.md`、`GitHub周榜.md` 和 `GitHub总榜.md`。排查结果时先看 `data/status.json`，再用 `data/ratings.json` 中的 `uid` 关联 `data/items.json` 和所有原始出处。
+
+## 目录结构
+
+包含 `src/`、`config/` 和 `website/` 的目录就是仓库根目录。Python 命令都在这里运行，网页的 npm 命令在 `website/` 中运行。
+
+| 目录 | 内容 |
+| --- | --- |
+| [src/](src/) | Python 采集、评分、翻译、研究和问答，主入口为 [radar.py](src/radar.py) |
+| [config/](config/) | 内置信息源、频道、兴趣偏好和评分配置 |
+| [website/](website/) | 新版中文网页和本地服务，安装与测试见[网页说明](website/README.md) |
+| [desktop/](desktop/) | 离线页的 HTML 模板，脚本在 `desktop/js/`，样式在 `desktop/css/` |
+| [docs/](docs/) | 使用说明、来源对照、技术文档和截图 |
+| [examples/](examples/) | 离线演示快照 |
+| [tests/](tests/) | Python 测试和离线页的 JavaScript 测试 |
+
+运行后，`data/` 保存本机数据，`.engine/` 存放可选模型和依赖。生成的 `ai-radar.html`、Markdown 简报和榜单都在仓库根目录。
 
 ## 代码导读与技术文档
 
 | 想了解的问题 | 从这里读起 |
 | --- | --- |
-| 如何使用各页面、订阅、备份和迁移？ | [用户手册](使用说明.md) |
-| 一轮更新怎样执行？数据写到哪里？Windows 浏览器怎样调用 Python？ | [系统架构、数据契约与交互时序](docs/architecture.md) · [radar.py](radar.py) · [workbench_link.py](workbench_link.py) |
-| 怎么添加信息源、手算一条评分、解释榜单名次？ | [采集、评分与榜单](docs/collection-and-ranking.md) · [feeds.py](feeds.py) · [scoring.py](scoring.py) · [weekly.py](weekly.py) |
-| 怎样判断研究实际读了多少全文？哪些内容会发给模型？ | [深度研究、全文阅读与问答](docs/research-and-qa.md) · [research.py](research.py) · [deepseek_qa.py](deepseek_qa.py) |
-| 在哪里改前端？ | [页面模板](desk.html) · [收件箱](inbox.js) · [追踪](tracking.js) · [知识库](knowledge.js)。修改模板或脚本后用 `--build` 重新生成页面 |
+| 如何使用各页面、订阅、备份和迁移？ | [用户手册](docs/使用说明.md) |
+| 一轮更新怎样执行？数据写到哪里？Windows 浏览器怎样调用 Python？ | [系统架构、数据契约与交互时序](docs/architecture.md) · [src/radar.py](src/radar.py) · [src/workbench_link.py](src/workbench_link.py) |
+| 怎么添加信息源、手算一条评分、解释榜单名次？ | [采集、评分与榜单](docs/collection-and-ranking.md) · [src/feeds.py](src/feeds.py) · [src/scoring.py](src/scoring.py) · [src/weekly.py](src/weekly.py) |
+| 怎样判断研究实际读了多少全文？哪些内容会发给模型？ | [深度研究、全文阅读与问答](docs/research-and-qa.md) · [src/research.py](src/research.py) · [src/deepseek_qa.py](src/deepseek_qa.py) |
+| 在哪里改前端？ | [页面模板](desktop/desk.html) · [收件箱](desktop/js/inbox.js) · [追踪](desktop/js/tracking.js) · [知识库](desktop/js/knowledge.js)。修改模板或脚本后用 `python -X utf8 -B src/radar.py --build` 重新生成页面 |
 
 ## 开发与验证
 
 新版网页在 `website` 目录安装依赖后运行 `npm test` 和 `npm run typecheck`。完整的浏览器检查见[网页测试说明](website/README.md#验证与排查)。
 
-离线工作台的测试从独立工作副本的根目录运行。下面两项前端测试使用 Node.js 内置测试运行器，无需安装 npm 依赖。
+请在全新副本的仓库根目录执行以下验证，避免演示快照覆盖已有资料。离线页的 JavaScript 测试使用 Node.js 内置测试运行器，无需安装 npm 依赖。
 
 ```powershell
-python -X utf8 -B radar.py --snapshot examples/demo-snapshot.json
-python -X utf8 -B radar.py --build
+python -X utf8 -B src/radar.py --snapshot examples/demo-snapshot.json
+python -X utf8 -B src/radar.py --build
 python -X utf8 -B -m unittest discover -v
-node --test test_sourcecenter.js test_tracking.js
+node --test tests/*.js
 ```
 
 测试覆盖采集异常、重复资料、排名、评分、正文解析、问答桥接和浏览器状态恢复。缺少快照、模型、PDF 引擎或 Windows 专用能力时，部分测试会标记为跳过。测试使用模拟响应，不能据此推断所有外部来源当前都能访问。

@@ -5,7 +5,7 @@
 如果刚克隆仓库，建议先在**没有个人数据的新目录**里体验离线流程。下文命令从仓库根目录执行，示例数据见 [demo-snapshot.json](../examples/demo-snapshot.json)。
 
 ```shell
-python -X utf8 -B radar.py --snapshot examples/demo-snapshot.json --open
+python -X utf8 -B src/radar.py --snapshot examples/demo-snapshot.json --open
 ```
 
 这条命令会生成工作台，也会写入 `data/state.json`。示例数据使用合成内容，页面日期来自示例中的采集时间。不要在一直使用的工作目录执行示例导入，快照中缺少的来源会退出当前归档。
@@ -15,7 +15,7 @@ python -X utf8 -B radar.py --snapshot examples/demo-snapshot.json --open
 ```mermaid
 flowchart TD
     CLI["命令行或网页手动更新"] --> R["radar.refresh"]
-    UI["浏览器中的 ai-radar.html"] -->|手动点击| B["Windows 协议桥 workbench_link.py"]
+    UI["浏览器中的 ai-radar.html"] -->|手动点击| B["Windows 协议桥 src/workbench_link.py"]
     B -->|refresh| R
     B -->|research| Q["research.run"]
     B -->|sources / models| C["来源设置与模型设置"]
@@ -41,14 +41,14 @@ flowchart TD
 
 | 责任 | 入口 | 主要产物 |
 | --- | --- | --- |
-| 编排与持久化 | [radar.py](../radar.py) 的 `main`、`refresh`、`publish` | 归档、页面、统计、Markdown、运行记录 |
-| 来源装配与请求 | [feeds.py](../feeds.py)、[horizon_sources.py](../horizon_sources.py)、[subscriptions.py](../subscriptions.py) | 按来源名称索引的采集结果 |
-| 来源与模型配置 | [sourcecenter.py](../sourcecenter.py)、[modelcenter.py](../modelcenter.py) | 可校验的配置和面板展示数据 |
-| 评分及摘要 | [scoring.py](../scoring.py)、[semantic.py](../semantic.py)、[summarizer.py](../summarizer.py) | 每条内容的评分依据、可选摘要、SQLite 缓存 |
-| 多视角聚合 | [weekly.py](../weekly.py)、[pulse.py](../pulse.py)、[digest.py](../digest.py)、[markets.py](../markets.py)、[community.py](../community.py) | GitHub 榜单、趋势、简报、行情和社区观点 |
-| 本机交互 | [workbench_link.py](../workbench_link.py)、[manual-update.html](../manual-update.html) | 用户触发的一次性操作、进度和结果 |
-| 研究与问答 | [research.py](../research.py)、[deepseek_qa.py](../deepseek_qa.py) | 研究报告、问答结果 |
-| 页面渲染 | [desk.html](../desk.html)、[shell.html](../shell.html) 和同目录的 JS、CSS | 带内嵌数据的离线工作台 |
+| 编排与持久化 | [src/radar.py](../src/radar.py) 的 `main`、`refresh`、`publish` | 归档、页面、统计、Markdown、运行记录 |
+| 来源装配与请求 | [src/feeds.py](../src/feeds.py)、[src/horizon_sources.py](../src/horizon_sources.py)、[src/subscriptions.py](../src/subscriptions.py) | 按来源名称索引的采集结果 |
+| 来源与模型配置 | [src/sourcecenter.py](../src/sourcecenter.py)、[src/modelcenter.py](../src/modelcenter.py) | 可校验的配置和面板展示数据 |
+| 评分及摘要 | [src/scoring.py](../src/scoring.py)、[src/semantic.py](../src/semantic.py)、[src/summarizer.py](../src/summarizer.py) | 每条内容的评分依据、可选摘要、SQLite 缓存 |
+| 多视角聚合 | [src/weekly.py](../src/weekly.py)、[src/pulse.py](../src/pulse.py)、[src/digest.py](../src/digest.py)、[src/markets.py](../src/markets.py)、[src/community.py](../src/community.py) | GitHub 榜单、趋势、简报、行情和社区观点 |
+| 本机交互 | [src/workbench_link.py](../src/workbench_link.py)、[desktop/manual-update.html](../desktop/manual-update.html) | 用户触发的一次性操作、进度和结果 |
+| 研究与问答 | [src/research.py](../src/research.py)、[src/deepseek_qa.py](../src/deepseek_qa.py) | 研究报告、问答结果 |
+| 页面渲染 | [desktop/desk.html](../desktop/desk.html)、[desktop/shell.html](../desktop/shell.html) 及 [desktop/js/](../desktop/js/)、[desktop/css/](../desktop/css/) | 带内嵌数据的离线工作台 |
 
 ## 2. 从触发到发布
 
@@ -66,7 +66,7 @@ flowchart TD
 
 ### 2.2 来源如何加入采集队列
 
-1. `feeds.builtin_sources(now)` 读取 [sources.json](../sources.json)，展开新闻检索、GitHub 发现和版本订阅。它还会读取存在的频道、股票与扩展来源清单，检查内置名称和地址是否重复。
+1. `feeds.builtin_sources(now)` 读取 [config/sources.json](../config/sources.json)，展开新闻检索、GitHub 发现和版本订阅。它还会读取存在的频道、股票与扩展来源清单，检查内置名称和地址是否重复。
 2. `feeds.load_sources` 读取 `data/subscriptions.json`，把开关按来源名称合并。配置兼容旧式自订来源数组和包含 `version: 1`、`builtin`、`custom` 的对象。来源中心导出的文件带 `format` 标记，应通过导入界面合并，别直接覆盖工作文件。
 3. `feeds.collect` 使用最多 10 个工作线程。不同域名可并行，同一主机按 `pace` 预留下一次请求时段。默认间距 0.4 秒，部分站点单独配置。完成顺序决定进度通知，返回映射按配置顺序重排。
 4. `feeds.process` 对部分超时、连接错误和 HTTP 502、503、504 等临时故障等待 1.5 秒后再试一次。单个来源失败会写入它的 `error`，其他来源继续。
@@ -162,7 +162,7 @@ print({"raw": raw, "unique": len(items), "merged": raw - len(items)})
 若只改了模板、HTML 损坏或输出时间不一致，先保留原目录副本，确认 `state.json` 可读，再执行以下命令。重建会沿用该状态的时间基准。
 
 ```shell
-python -X utf8 -B radar.py --build
+python -X utf8 -B src/radar.py --build
 ```
 
 如果状态本身损坏，先恢复备份。仅凭 `items.json` 无法还原完整的来源状态和条件请求信息。首次使用且没有状态时，需要先正常采集或在新目录导入示例快照。
@@ -171,9 +171,9 @@ python -X utf8 -B radar.py --build
 
 ### 4.1 渲染与加载
 
-`radar.render` 读取 `desk.html`，把 JS、CSS 模块写入对应注释占位符，再将紧凑 JSON 写入唯一的 `/*RADAR_PAYLOAD*/` 位置。嵌入时会转义尖括号、`&`、行分隔符等字符，避免标题中的标记提前结束脚本。完整页面还会把工作台和手动更新模板装入 `shell.html`。
+`radar.render` 读取 `desktop/desk.html`，把 JS、CSS 模块写入对应注释占位符，再将紧凑 JSON 写入唯一的 `/*RADAR_PAYLOAD*/` 位置。嵌入时会转义尖括号、`&`、行分隔符等字符，避免标题中的标记提前结束脚本。完整页面还会把工作台和手动更新模板装入 `desktop/shell.html`。
 
-修改前端时编辑源模板和模块，随后执行 `--build`。直接编辑生成的 `ai-radar.html` 会在下次发布时被覆盖。工作台的主数据已经内嵌在页面中，只替换相邻的 `items.json` 不会更新浏览器里的列表。
+修改前端时编辑源模板和模块，随后在仓库根目录执行 `python -X utf8 -B src/radar.py --build`。直接编辑生成的 `ai-radar.html` 会在下次发布时被覆盖。工作台的主数据已经内嵌在页面中，只替换 `data/items.json` 不会更新浏览器里的列表。
 
 `--fragment` 额外生成精简预览。它对展示条目抽样，省略研究、设置和知识库等完整模块，限制渲染片段不超过 990,000 字节。写入后会校验文件内容并返回物理路径。预览可能仍包含来源信息，不能当作脱敏导出。
 
@@ -183,12 +183,12 @@ python -X utf8 -B radar.py --build
 
 | 浏览器键 | 维护模块 | 内容与迁移行为 |
 | --- | --- | --- |
-| `ai-radar.research.2` | [desk.html](../desk.html) | 当前页面、专题、筛选、任务状态和榜单偏好 |
-| `radar.personal.v1` | [inbox.js](../inbox.js) | 收藏、稍后读、链接、笔记、关键词及已读状态。导入个人 JSON 时按标识合并，已有资料优先 |
-| `radar.reports.1` | [research.js](../research.js) | 最近 10 份研究报告，可逐份导出 Markdown |
-| `radar.tracking.v1` | [tracking.js](../tracking.js) | 课题、命中资料和个人结论。导入前需要确认，确认后替换现有追踪记录 |
-| `radar.knowledge.v1` | [knowledge.js](../knowledge.js) | 知识卡片与关联。导入时合并快照，不能替代持续追踪规则的备份 |
-| `radar.models.v1`、`ai-radar.source-center.v1.` 加路径 | [settings.js](../settings.js)、[sourcecenter.js](../sourcecenter.js) | 页面缓存。来源和模型的持久配置仍由 Python 读写工作目录 |
+| `ai-radar.research.2` | [desktop/desk.html](../desktop/desk.html) | 当前页面、专题、筛选、任务状态和榜单偏好 |
+| `radar.personal.v1` | [desktop/js/inbox.js](../desktop/js/inbox.js) | 收藏、稍后读、链接、笔记、关键词及已读状态。导入个人 JSON 时按标识合并，已有资料优先 |
+| `radar.reports.1` | [desktop/js/research.js](../desktop/js/research.js) | 最近 10 份研究报告，可逐份导出 Markdown |
+| `radar.tracking.v1` | [desktop/js/tracking.js](../desktop/js/tracking.js) | 课题、命中资料和个人结论。导入前需要确认，确认后替换现有追踪记录 |
+| `radar.knowledge.v1` | [desktop/js/knowledge.js](../desktop/js/knowledge.js) | 知识卡片与关联。导入时合并快照，不能替代持续追踪规则的备份 |
+| `radar.models.v1`、`ai-radar.source-center.v1.` 加路径 | [desktop/js/settings.js](../desktop/js/settings.js)、[desktop/js/sourcecenter.js](../desktop/js/sourcecenter.js) | 页面缓存。来源和模型的持久配置仍由 Python 读写工作目录 |
 
 上表为 `localStorage`。另有 `sessionStorage` 保存当前标签页的 `radar.update.v1`、`radar.research.pending` 和 `radar.research.draft`，用于页面重载后恢复等待状态或输入内容。浏览器配额不足、用户清理站点数据、无痕模式结束都可能影响持久化。
 
@@ -198,14 +198,14 @@ python -X utf8 -B radar.py --build
 
 ### 5.1 连接与解除
 
-`workbench_link.py --install` 根据项目根目录生成协议名称，并将其注册到当前用户的 `HKCU\Software\Classes` 下。命令使用本机的 `pythonw.exe` 和 `workbench_link.py --from-page`。协议桥记录所属脚本路径，避免修改其他应用拥有的同名入口。
+`src/workbench_link.py --install` 根据项目根目录生成协议名称，并将其注册到当前用户的 `HKCU\Software\Classes` 下。命令使用本机的 `pythonw.exe` 和 `src/workbench_link.py --from-page`。协议桥记录所属脚本路径，避免修改其他应用拥有的同名入口。
 
 ```powershell
-python -I -X utf8 -B workbench_link.py --install
-python -I -X utf8 -B workbench_link.py --verify
+python -I -X utf8 -B src/workbench_link.py --install
+python -I -X utf8 -B src/workbench_link.py --verify
 ```
 
-验证时使用安装连接时的同一个解释器。迁移目录或 Python 环境前，先从原目录执行 `python -I -X utf8 -B workbench_link.py --remove`，迁移后在新目录重新连接。解除操作会停用本地连接文件中的凭据并移除属于当前安装的注册项，已有页面和资料仍可用。
+验证时使用安装连接时的同一个解释器。迁移目录或 Python 环境前，先从原目录执行 `python -I -X utf8 -B src/workbench_link.py --remove`，迁移后在新目录重新连接。解除操作会停用本地连接文件中的凭据并移除属于当前安装的注册项，已有页面和资料仍可用。
 
 ### 5.2 更新和研究通过本地文件返回结果
 
@@ -269,9 +269,9 @@ DeepSeek 的调用由本机 Python 发出，发送的是经校验的问题、所
 修改采集、存储、协议桥或页面后，可按模块运行回归测试。下列用例使用测试输入和模拟对象，不需要自己的 API 密钥。
 
 ```shell
-python -X utf8 -B -m unittest -v test_radar test_progress test_workbench_link test_research_bridge
-python -X utf8 -B -m unittest -v test_subscriptions test_sourcecenter test_deepseek_qa
-node --test test_sourcecenter.js test_tracking.js
+python -X utf8 -B -m unittest -v tests.test_radar tests.test_progress tests.test_workbench_link tests.test_research_bridge
+python -X utf8 -B -m unittest -v tests.test_subscriptions tests.test_sourcecenter tests.test_deepseek_qa
+node --test tests/*.js
 ```
 
 新增解析器时，先用最小公开样例测试 `feeds.parse`，覆盖正常数据、空列表、重复链接、未来时间和非预期 HTML。再验证首轮成功、次轮 304、单源失败、全源失败这四条路径。最后在干净目录重建页面，运行第 3 节的计数检查，确认原始出处和合并条目仍能双向追溯。

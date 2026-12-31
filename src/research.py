@@ -9,7 +9,7 @@ from pathlib import Path
 import feeds,research_rank,research_sources,research_read,summarizer
 import research_project,research_rounds
 
-DATA=Path(__file__).resolve().parent/'data'
+DATA=Path(__file__).resolve().parents[1]/'data'
 TEXT={'type':'string'}
 
 def record(**fields):

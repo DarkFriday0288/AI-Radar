@@ -7,7 +7,7 @@ from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from urllib.request import build_opener, ProxyHandler, Request
 
-ROOT=Path(__file__).resolve().parent
+ROOT=Path(__file__).resolve().parents[1]
 CACHE=ROOT/'data'/'summaries.sqlite3'
 MODEL='qwen3.5:2b'
 VERSION='qwen-summary-v1'

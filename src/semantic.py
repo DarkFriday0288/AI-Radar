@@ -5,7 +5,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from install_model import ENGINE, LIB, VERSION, FILES, valid_file
 
-ROOT=Path(__file__).resolve().parent
+ROOT=Path(__file__).resolve().parents[1]
 CACHE=ROOT/'data'/'vectors.sqlite3'
 STAMP='minilm-v1-128-'+VERSION
 DIM=384
@@ -113,9 +113,9 @@ def analyze(items,cache=CACHE):
         groups.setdefault(channel if channel in CHANNELS else '',[]).append(pos)
     profiles={}
     if '' in groups:
-        profiles['']=json.loads((ROOT/'interests.json').read_text(encoding='utf-8-sig'))
+        profiles['']=json.loads((ROOT/'config'/'interests.json').read_text(encoding='utf-8-sig'))
     if CHANNELS.intersection(groups):
-        profiles.update(json.loads((ROOT/'channel_interests.json').read_text(encoding='utf-8-sig')))
+        profiles.update(json.loads((ROOT/'config'/'channel_interests.json').read_text(encoding='utf-8-sig')))
     prompts=[];spans={}
     for channel in groups:
         start=len(prompts)

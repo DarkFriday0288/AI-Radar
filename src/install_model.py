@@ -3,7 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 import sys, subprocess, os, hashlib, urllib.request, time, platform, shutil
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 ENGINE = ROOT / '.engine'
 LIB = ENGINE / ('py%d%d' % sys.version_info[:2])
 MODEL = 'sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2'

@@ -26,6 +26,7 @@ test("manual refresh starts once, shows progress, retains the old snapshot until
   const spawn = t.mock.method(childProcess, "spawn", (exe,args,options) => {
     assert.equal(exe,python);
     assert.equal(options.shell,false);
+    assert.ok(fs.existsSync(join(root, args[3])), "Python entry point must ship with the website");
     assert.equal(options.cwd,root);
     assert.equal(options.windowsHide,true);
     return child;
@@ -41,7 +42,7 @@ test("manual refresh starts once, shows progress, retains the old snapshot until
   assert.equal(progress().asOf,date);
   assert.equal(spawn.mock.callCount(),0);
   assert.equal(collect().state,"running");
-  assert.deepEqual(spawn.mock.calls[0].arguments[1],["-X","utf8","-B","radar.py","--progress","--chinese"]);
+  assert.deepEqual(spawn.mock.calls[0].arguments[1],["-X","utf8","-B","src/radar.py","--progress","--chinese"]);
   child.stdout.write("RADAR sources 4 29\n");
   assert.equal(collect().at,4);
   assert.equal(spawn.mock.callCount(),1);
@@ -58,7 +59,7 @@ test("manual refresh starts once, shows progress, retains the old snapshot until
   child.stdout.end();
   child.stdout = new PassThrough();
   assert.equal(collect(true).stage,"translate");
-  assert.deepEqual(spawn.mock.calls[2].arguments[1],["-X","utf8","-B","chinese_reader.py","--progress"]);
+  assert.deepEqual(spawn.mock.calls[2].arguments[1],["-X","utf8","-B","src/chinese_reader.py","--progress"]);
   child.stdout.write("TRANSLATED 3\n");
   child.emit("close",0);
   assert.equal(progress().state,"done");

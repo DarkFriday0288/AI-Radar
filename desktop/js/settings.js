@@ -10,7 +10,7 @@
     });
     return async(action,data)=>{
       if(!['sources','models'].includes(action))throw Error('无效设置');
-      if(!link)throw Error('请先在项目目录运行「python -I -X utf8 -B workbench_link.py --install」后刷新页面。');
+      if(!link)throw Error('请先在项目目录运行「python -I -X utf8 -B src/workbench_link.py --install」后刷新页面。');
       if(active)throw Error('正在处理另一项设置，请稍后再试。');
       const job=hex(16),secret=hex(32),until=Date.now()+55000;
       active=true;
@@ -61,7 +61,7 @@
         select('research','深度研究','本地生成或按关键词摘录原文。需要云端解读时请在报告中主动提问。',local())+
         '</div><div class="mc-bar">'+act('save','保存配置','mc-primary')+act('reset','填入默认值')+button('','view',10,'前往 AI 问答')+'</div><div class="mc-msg" role="status">'+esc(status)+'</div>'+
         '<details><summary>本地模型与评分说明</summary><p>将可信、适配对话的 GGUF 放到项目的 .engine/gguf/ 目录，或在 Ollama 中安装可用模型，再点击「检测本机配置」。默认优先读取 RADAR_GGUF，其次寻找 qwen3.5:2b。需要本机 llama-server 和足够的内存。检测结果只确认文件存在，不代表模型已通过推理测试。更换模型后请重新选择并保存。</p>'+
-        '<p>分类评分保持五项总分 100。各频道使用独立线索和时效半衰期，详见项目内 digest_profiles.json。最近快照使用 '+esc(feed.scoring.method)+' 评分，已生成摘要 '+num(feed.aiSummary.covered)+' 条。</p></details></div>';
+        '<p>分类评分保持五项总分 100。各频道使用独立线索和时效半衰期，详见项目内 config/digest_profiles.json。最近快照使用 '+esc(feed.scoring.method)+' 评分，已生成摘要 '+num(feed.aiSummary.covered)+' 条。</p></details></div>';
     }
     desk.addEventListener('change',e=>{
       const key=e.target.dataset.mchoice;

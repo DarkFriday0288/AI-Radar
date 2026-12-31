@@ -108,7 +108,8 @@ class SubscriptionTests(unittest.TestCase):
 
     def test_load_only_enabled(self):
         catalog={'groups':{},'news_queries':[],'github_discovery':[],'github_releases':[]}
-        (self.root/'sources.json').write_text(json.dumps(catalog),encoding='utf8')
+        (self.root/'config').mkdir()
+        (self.root/'config'/'sources.json').write_text(json.dumps(catalog),encoding='utf8')
         sub.save_entries([ROW,dict(ROW,name='暂停',url='https://example.org/2',enabled=False)],[])
         with patch.object(feeds,'ROOT',self.root):
             self.assertEqual(feeds.load_sources(NOW,include_custom=False),[])

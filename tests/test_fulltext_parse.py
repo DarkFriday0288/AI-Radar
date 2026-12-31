@@ -163,7 +163,7 @@ class PdfTest(unittest.TestCase):
                "result=fulltext_parse.parse(sys.stdin.buffer.read(),'application/pdf','https://example.org/');"
                "sys.stdout.buffer.write(json.dumps(result).encode())")
         result = subprocess.run([str(PYTHONW), "-B", "-X", "utf8", "-c", cmd], input=pdf([EN]),
-                                capture_output=True, cwd=Path(__file__).parent, timeout=30, check=True)
+                                capture_output=True, cwd=Path(parser.__file__).resolve().parent, timeout=30, check=True)
         self.assertEqual(json.loads(result.stdout), [dict(page=1, text=EN)])
 
 

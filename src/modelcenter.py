@@ -3,7 +3,7 @@ from __future__ import annotations
 import json,os,re,shutil,hashlib,secrets
 from pathlib import Path
 
-ROOT=Path(__file__).resolve().parent
+ROOT=Path(__file__).resolve().parents[1]
 FILE=ROOT/'data'/'model-settings.json'
 DEFAULTS=dict(qa='deepseek-flash',summary='auto',research='auto',scoring='minilm')
 FIXED=dict(qa=('deepseek-flash','deepseek-v4-pro'),scoring=('minilm','rules'))

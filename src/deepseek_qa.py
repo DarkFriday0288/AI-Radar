@@ -9,7 +9,7 @@ from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import build_opener, HTTPRedirectHandler, Request
 
-ROOT=Path(__file__).resolve().parent
+ROOT=Path(__file__).resolve().parents[1]
 SECRET=ROOT/'data'/'.deepseek.dpapi'
 MODELS=('deepseek-flash','deepseek-v4-pro')
 ENDPOINT='https://api.deepseek.com/chat/completions'

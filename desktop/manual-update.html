@@ -107,7 +107,7 @@
     }
     if(row.stage==='error'){
       reset();
-      const msg=row.reason==='paused'?'全部来源已暂停，请到「信息源管理」恢复至少一个来源。':row.reason==='network'?'没有获得可用资料，请检查网络。':row.reason==='files'?'工作台文件无法写入，请检查目录权限。':'请稍后重试，或在项目目录运行「python -X utf8 -B radar.py --open」查看详细提示。';
+      const msg=row.reason==='paused'?'全部来源已暂停，请到「信息源管理」恢复至少一个来源。':row.reason==='network'?'没有获得可用资料，请检查网络。':row.reason==='files'?'工作台文件无法写入，请检查目录权限。':'请稍后重试，或在项目目录运行「python -X utf8 -B src/radar.py --open」查看详细提示。';
       message('problem','更新未完成',msg,'关闭');return;
     }
     const title={starting:'正在准备',sources:'采集信息源',market:'更新市场行情',score:'计算阅读评分',summary:'生成中文摘要',publish:'生成工作台和简报'}[row.stage]||'正在更新';
@@ -139,7 +139,7 @@
       if(!job)return;
       const elapsed=Date.now()-(received||job.start);
       if(!received&&elapsed>60000){
-        reset();message('problem','未收到启动确认','如已取消，请再次点击「更新一次」。若没有弹窗，请在项目目录运行「python -I -X utf8 -B workbench_link.py --install」后刷新页面。','关闭');return;
+        reset();message('problem','未收到启动确认','如已取消，请再次点击「更新一次」。若没有弹窗，请在项目目录运行「python -I -X utf8 -B src/workbench_link.py --install」后刷新页面。','关闭');return;
       }
       if(received&&elapsed>600000){
         reset();message('problem','进度暂时中断','请稍后刷新查看最新结果，或重新尝试一次。','关闭');return;
@@ -155,7 +155,7 @@
   refresh.addEventListener('click',e=>{
     if(!e.isTrusted||job)return;
     if(!connected){
-      message('problem','需要连接本机','请在项目目录运行「python -I -X utf8 -B workbench_link.py --install」后刷新页面。也可以直接运行「python -X utf8 -B radar.py --open」更新。','知道了');return;
+      message('problem','需要连接本机','请在项目目录运行「python -I -X utf8 -B src/workbench_link.py --install」后刷新页面。也可以直接运行「python -X utf8 -B src/radar.py --open」更新。','知道了');return;
     }
     const id=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
     job={id,start:Date.now()};remember(job);waiting();

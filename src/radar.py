@@ -15,6 +15,7 @@ ROOT=feeds.ROOT
 DATA=ROOT/'data'
 STATE=DATA/'state.json'
 DASH=ROOT/'ai-radar.html'
+DESKTOP=ROOT/'desktop'
 TZ=feeds.TZ
 TOPICS={
     '智能体':r'agent(?:s|ic)?\b|tool.use|tool.call|智能体|智能體|AI代理|多代理|mcp\b|openclaw|browser.use|autogen|langgraph',
@@ -236,15 +237,19 @@ def inline_data(payload):
         if row['uid'] in active_ids:chosen[row['uid']]=row
     return dict(payload,digest=None,community={},catalog=None,modelPlan=None,inline=True,github=github,pulse=activity,items=sorted(chosen.values(),key=lambda r:r['time'],reverse=True))
 
+def desktop_asset(name):
+    folder = Path(name).suffix.lstrip('.')
+    return (DESKTOP / folder / name).read_text(encoding='utf-8')
+
 def render(payload):
-    template=(ROOT/'desk.html').read_text(encoding='utf-8')
+    template=(DESKTOP/'desk.html').read_text(encoding='utf-8')
     for part in ('inbox.css','inbox.js','pulse.js','pulse.css','market.js','market.css','githubplus.css','githubplus.js'):
         marker='/*'+part+'*/'
-        if marker in template:template=template.replace(marker,(ROOT/part).read_text(encoding='utf-8'))
+        if marker in template:template=template.replace(marker,desktop_asset(part))
     for part in ('research.css','research.js','digest.css','digest.js','qa.css','qa.js',
                  'settings.js','settings.css','sourcecenter.js','sourcecenter.css',
                  'tracking.js','tracking.css','knowledge.js','knowledge.css'):
-        replacement=(ROOT/part).read_text(encoding='utf8') if not payload['inline'] else ('const investigations=null;' if part=='research.js' else '')
+        replacement=desktop_asset(part) if not payload['inline'] else ('const investigations=null;' if part=='research.js' else '')
         template=template.replace('/*'+part+'*/',replacement)
     assert template.count('/*RADAR_PAYLOAD*/')==1 and template.rstrip().endswith('</script>')
     data=compact(payload).replace('&',r'\u0026').replace('<',r'\u003c').replace('>',r'\u003e').replace('\u2028',r'\u2028').replace('\u2029',r'\u2029')
@@ -254,8 +259,8 @@ def render(payload):
     if payload['inline']:
         if len(fragment.encode())>990000:raise ValueError('会话预览超过 990 KB')
         return fragment
-    header=(ROOT/'shell.html').read_text(encoding='utf-8')
-    controls=(ROOT/'manual-update.html').read_text(encoding='utf-8')
+    header=(DESKTOP/'shell.html').read_text(encoding='utf-8')
+    controls=(DESKTOP/'manual-update.html').read_text(encoding='utf-8')
     return header.replace('<!--MANUAL-UPDATE-->',controls).replace('<!--DESK-->',fragment)
 
 def daily_brief(payload):
